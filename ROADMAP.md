@@ -15,12 +15,12 @@ Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64
 - [x] Review all changed first-party code/configuration; pass 173 Flutter tests and 28 script tests with platform skips.
 - [x] Reject unavailable folder selections without sharing the parent; handle cancelled and disposed picker callbacks safely.
 - [x] Rewrite both READMEs and capture six actual English/Chinese simulator screenshots.
-- [ ] Complete the running 4h02m native endurance test and record final results.
+- [x] Complete native endurance: 4h02m, 485 cycles, zero failures; descriptors remain at seven. See [stability verification](STABILITY_VERIFICATION.md).
 - [x] Complete all nine CI jobs, including five native macOS capability tests and one local StoreKit repeat-purchase test on GitHub's Apple runner; local Reims-go StoreKitTest remains blocked.
 - [ ] Validate signed iPhone, external Files permissions after relaunch and background/screen-lock behavior.
 - [ ] Configure App Store Connect products, agreements and signing; validate Mac App Store sandbox/folder access.
 
-See [iOS verification](IOS_VERIFICATION.md), [review report](REVIEW_REPORT.md) and [StoreKit setup](STOREKIT_SETUP.md). Development is on `work/ios-simulator`, separate from the release candidate.
+See [iOS verification](IOS_VERIFICATION.md), [review report](REVIEW_REPORT.md), [stability verification](STABILITY_VERIFICATION.md) and [StoreKit setup](STOREKIT_SETUP.md). The development branch is prepared for integration into the 0.5.14 candidate.
 
 ### v0.5.x Released
 - [x] **v0.5.1** (2026-08-22): full code review batch, Android quick-settings tile, notification enhancements

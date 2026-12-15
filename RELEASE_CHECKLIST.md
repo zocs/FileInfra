@@ -73,7 +73,7 @@
 | 文档与展示 | 中英文 README 重写；六张实际模拟器截图及 iOS metadata；变更代码审查报告和 ROADMAP 更新 |
 | 内购 | 本机 StoreKitTest 阻塞；GitHub Apple runner 实际执行 1 项、0 失败，三个商品和重复购买通过；正式商品、签名与 Sandbox/TestFlight 待验证 |
 | 最终 Apple 开发 CI | [49653061873](https://github.com/zocs/FileInfra/actions/runs/49653061873) 必需 9/9 成功，五项 macOS 原生权限／窗口测试通过 |
-| 持续稳定性 | 4 小时 2 分钟原生循环仍在运行，最终结果待完成后记录 |
+| 持续稳定性 | 实际 14,520.03 秒，485 次循环，0 失败，描述符始终为 7；见 STABILITY_VERIFICATION.md |
 
 ## v0.5.13 执行记录（2026-11-09）
 

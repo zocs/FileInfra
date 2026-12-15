@@ -87,8 +87,9 @@ re-audited; generated lockfiles and integration references were checked.
 - Final development CI [49653061873](https://github.com/zocs/FileInfra/actions/runs/49653061873):
   all nine required jobs passed. Five native macOS capability tests and one
   StoreKit test passed, confirming all three consumables and a repeat purchase.
-- Four-hour native endurance test: running; final report will be recorded
-  after its requested 14,520 seconds have actually elapsed.
+- Native endurance: **14,520.03 seconds, 485 cycles, zero failures**, descriptors
+  stayed at seven. See [stability verification](STABILITY_VERIFICATION.md) for
+  raw data, library provenance and test limits.
 
 ## Remaining release limits
 

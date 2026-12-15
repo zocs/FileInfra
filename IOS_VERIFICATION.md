@@ -1,7 +1,8 @@
 # iOS development verification
 
-This work is isolated on `work/ios-simulator` in `/Users/zocs/Devs/FileInfra-ios`,
-based on the 0.5.14 release candidate. It is not merged into that release.
+Developed and verified on `work/ios-simulator`, based on the 0.5.14 release
+candidate. The final code passed all required CI jobs and is prepared for
+integration into 0.5.14.
 
 ## Implementation
 

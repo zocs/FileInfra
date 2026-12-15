@@ -72,6 +72,6 @@ Use Flutter **3.47.0** and Rust **1.99.1**. Apple builds need full Xcode and Coc
 
 Build scripts also support macOS aarch64 and unsigned iOS device apps. Other targets: [native core](scripts/build_dufs.sh), [Linux](scripts/build_linux.sh), [Android Docker](scripts/docker_build_android.sh). Android releases require the existing keystore; FILEINFRA_UNSIGNED_RELEASE=1 explicitly disables signing.
 
-Verification: [macOS](MACOS_VERIFICATION.md) · [iOS](IOS_VERIFICATION.md) · [change review](REVIEW_REPORT.md) · [release checklist](RELEASE_CHECKLIST.md). CI builds all targets; releases wait for required checks. [Report bugs](https://github.com/zocs/FileInfra/issues).
+Verification: [macOS](MACOS_VERIFICATION.md) · [iOS](IOS_VERIFICATION.md) · [change review](REVIEW_REPORT.md) · [4-hour stability](STABILITY_VERIFICATION.md) · [release checklist](RELEASE_CHECKLIST.md). CI builds all targets; releases wait for required checks. [Report bugs](https://github.com/zocs/FileInfra/issues).
 
 MIT © zocs. Thanks to the [dufs](https://github.com/sigoden/dufs) contributors.
