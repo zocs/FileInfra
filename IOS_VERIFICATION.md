@@ -1,8 +1,8 @@
 # iOS development verification
 
 Developed and verified on `work/ios-simulator`, based on the 0.5.14 release
-candidate. The final code passed all required CI jobs and is prepared for
-integration into 0.5.14.
+candidate. The final code passed all required CI jobs and is integrated
+into the 0.5.14 candidate.
 
 ## Implementation
 

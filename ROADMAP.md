@@ -20,7 +20,7 @@ Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64
 - [ ] Validate signed iPhone, external Files permissions after relaunch and background/screen-lock behavior.
 - [ ] Configure App Store Connect products, agreements and signing; validate Mac App Store sandbox/folder access.
 
-See [iOS verification](IOS_VERIFICATION.md), [review report](REVIEW_REPORT.md), [stability verification](STABILITY_VERIFICATION.md) and [StoreKit setup](STOREKIT_SETUP.md). The development branch is prepared for integration into the 0.5.14 candidate.
+See [iOS verification](IOS_VERIFICATION.md), [review report](REVIEW_REPORT.md), [stability verification](STABILITY_VERIFICATION.md) and [StoreKit setup](STOREKIT_SETUP.md). The verified development branch is integrated into the 0.5.14 candidate.
 
 ### v0.5.x Released
 - [x] **v0.5.1** (2026-08-22): full code review batch, Android quick-settings tile, notification enhancements
