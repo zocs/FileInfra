@@ -94,7 +94,7 @@ Builds:
   - versionName: 0.5.14
     versionCode: 59
     # Pin a previously published source commit to avoid a self-referencing SHA.
-    commit: 30d759b866c56383ce010ac5fdeda7ec84a4d0a7  # source 0.5.14+59
+    commit: a74448489222b189c5cb8a7b10a701bb54fe22cf  # source 0.5.14+59
     sudo:
       - apt-get update
       # Native compilation needs a C toolchain. The 0.47 fork uses ring;
