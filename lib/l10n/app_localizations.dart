@@ -16,6 +16,7 @@ class AppLocalizations {
 
   static const Map<String, Map<String, String>> _translations = {
     'zh': {
+      'home.pickFailed': '无法打开文件选择器，请重试或选择 FileInfra 可访问的位置。',
       'support.privacy':
           'App Store 版本提供可选的一次性赞助。付款由 Apple 处理；FileInfra 不接收支付卡、银行或账单信息。打开赞助页面时才查询商品，共享文件和剪贴板不会作为购买数据发送给 Apple。',
       'help.iosForeground': '传输时请保持应用在前台；切到后台或锁屏后，iOS 可能暂停文件服务。',
@@ -165,6 +166,8 @@ class AppLocalizations {
       'help.tip2': '建议锁定 App 后台和调整省电策略为无限制，\n以保证传输稳定。',
     },
     'en': {
+      'home.pickFailed':
+          'Could not open the file picker. Try again or choose a location accessible to FileInfra.',
       'support.privacy':
           'App Store builds offer optional one-time tips. Apple processes payment; FileInfra does not receive card, bank or billing details. Product information is requested when you open support. Shared files and clipboard text are not sent to Apple as purchase data.',
       'help.iosForeground':
@@ -339,6 +342,7 @@ class AppLocalizations {
           'Consider pinning the app to background and setting battery optimization to unrestricted,\nto keep transfers stable.',
     },
     'zhTW': {
+      'home.pickFailed': '無法開啟檔案選擇器，請重試或選擇 FileInfra 可存取的位置。',
       'support.privacy':
           'App Store 版本提供可選的一次性贊助。付款由 Apple 處理；FileInfra 不接收支付卡、銀行或帳單資訊。開啟贊助頁面時才查詢商品，共享檔案和剪貼簿不會作為購買資料傳送給 Apple。',
       'help.iosForeground': '傳輸時請保持應用程式在前景；切到背景或鎖定螢幕後，iOS 可能暫停檔案服務。',

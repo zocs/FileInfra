@@ -53,6 +53,8 @@ class _HomePageState extends State<HomePage>
   Timer? _portSaveDebounce;
 
   AppLocalizations get l10n => AppLocalizations(_config.language);
+  String get _pickerFailureMessage =>
+      l10n.t(Platform.isLinux ? 'home.pickDirFailed' : 'home.pickFailed');
 
   @override
   void initState() {
@@ -244,7 +246,7 @@ class _HomePageState extends State<HomePage>
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.t('home.pickDirFailed'))));
+      ).showSnackBar(SnackBar(content: Text(_pickerFailureMessage)));
     }
   }
 
@@ -329,7 +331,7 @@ class _HomePageState extends State<HomePage>
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.t('home.pickDirFailed'))));
+      ).showSnackBar(SnackBar(content: Text(_pickerFailureMessage)));
       return;
     }
     final pickedPath = picked?.path;

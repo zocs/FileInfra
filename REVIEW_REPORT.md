@@ -47,6 +47,10 @@ re-audited; generated lockfiles and integration references were checked.
 7. **StoreKit alone does not make a distributable store app.** Direct macOS
    ZIPs hide purchases. Store setup documents product review, agreements,
    signing, sandbox permissions and security-scoped folder access.
+8. **Picker failures on Apple/Windows/Android showed Linux portal guidance.**
+   Keep portal instructions on Linux and use a localized retry/access message
+   elsewhere. Screenshot automation also reads the installed package version
+   to avoid retaining an old version label on future captures.
 
 ## Validation
 

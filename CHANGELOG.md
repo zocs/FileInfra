@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+- 修正文件选择失败提示：仅 Linux 显示 XDG portal 指引，其他平台显示重试及访问位置说明；截图自动化读取实际安装版本。
+
 - iOS / Mac App Store：在关于区域加入 StoreKit 2 一次性咖啡赞助入口，显示 Apple 的本地价格；处理验证、取消与等待批准，不解锁功能。GitHub macOS ZIP 隐藏内购入口。正式商品仍需 App Store Connect 配置。
 - 精简中英文 README；更新当前应用的实际截图，替换旧品牌展示素材。
 
