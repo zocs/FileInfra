@@ -36,7 +36,7 @@ Flutter 3.47.0 and Rust 1.99.1 installed in an isolated toolchain directory.
   crate type, deployment version, SDK selection and output names.
 - Unit tests cover missing static exports as a retryable error, cancellation
   before native startup, Apple platform defaults and persisted-port migration.
-- Analysis passed with no issues. The full suite passed 169 tests with one
+- Analysis passed with no issues. The full suite passed 173 tests with one
   platform-specific skip after the final log-fallback regression was added.
   The latest iOS lifecycle/support regression suite passed 12 tests, including
   an unavailable log path reaching native startup without `--log-file`.

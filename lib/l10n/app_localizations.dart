@@ -16,6 +16,7 @@ class AppLocalizations {
 
   static const Map<String, Map<String, String>> _translations = {
     'zh': {
+      'home.dirUnavailable': '所选目录已不可用，请重新选择目录。',
       'home.pickFailed': '无法打开文件选择器，请重试或选择 FileInfra 可访问的位置。',
       'support.privacy':
           'App Store 版本提供可选的一次性赞助。付款由 Apple 处理；FileInfra 不接收支付卡、银行或账单信息。打开赞助页面时才查询商品，共享文件和剪贴板不会作为购买数据发送给 Apple。',
@@ -166,6 +167,8 @@ class AppLocalizations {
       'help.tip2': '建议锁定 App 后台和调整省电策略为无限制，\n以保证传输稳定。',
     },
     'en': {
+      'home.dirUnavailable':
+          'The selected folder is unavailable. Please choose another folder.',
       'home.pickFailed':
           'Could not open the file picker. Try again or choose a location accessible to FileInfra.',
       'support.privacy':
@@ -342,6 +345,7 @@ class AppLocalizations {
           'Consider pinning the app to background and setting battery optimization to unrestricted,\nto keep transfers stable.',
     },
     'zhTW': {
+      'home.dirUnavailable': '所選目錄已無法使用，請重新選擇目錄。',
       'home.pickFailed': '無法開啟檔案選擇器，請重試或選擇 FileInfra 可存取的位置。',
       'support.privacy':
           'App Store 版本提供可選的一次性贊助。付款由 Apple 處理；FileInfra 不接收支付卡、銀行或帳單資訊。開啟贊助頁面時才查詢商品，共享檔案和剪貼簿不會作為購買資料傳送給 Apple。',

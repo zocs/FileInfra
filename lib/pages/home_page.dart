@@ -237,7 +237,7 @@ class _HomePageState extends State<HomePage>
       debugPrint('pickDirectory failed: $e');
       pickerFailed = true;
     }
-    if (result != null) {
+    if (result != null && result.isNotEmpty) {
       await _applyDirPath(result);
       return;
     }
@@ -251,11 +251,24 @@ class _HomePageState extends State<HomePage>
   }
 
   Future<void> _applyDirPath(String path) async {
-    // 若 portal 返回文件路径而非目录（directory:true 被忽略），取父目录。
-    // 注意：这是兜底猜测，原生工具路径下通常不会触发。
-    final dir = await Directory(path).exists() ? path : p.dirname(path);
+    // Never broaden a selected share to its parent if it disappears or a
+    // picker returns a file instead of the requested folder.
+    if (path.isEmpty) return;
+    bool available;
+    try {
+      available = await Directory(path).exists();
+    } on FileSystemException {
+      available = false;
+    }
+    if (!mounted) return;
+    if (!available) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.t('home.dirUnavailable'))));
+      return;
+    }
     setState(() {
-      _config.path = dir;
+      _config.path = path;
       _config.shareSingleFile = false;
     });
     await _saveConfig();
@@ -334,6 +347,7 @@ class _HomePageState extends State<HomePage>
       ).showSnackBar(SnackBar(content: Text(_pickerFailureMessage)));
       return;
     }
+    if (!mounted) return;
     final pickedPath = picked?.path;
     if (pickedPath != null && pickedPath.isNotEmpty) {
       setState(() {
@@ -1677,7 +1691,7 @@ class _HomePageState extends State<HomePage>
                 ),
                 _buildServerTransitionIndicator(),
                 // Restart hint
-                if (!service.isRunning && !_isServerTransitioning)
+                if (!_isServerTransitioning)
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,

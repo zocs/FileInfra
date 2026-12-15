@@ -12,7 +12,8 @@ Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64
 - [x] Replace iOS child-process startup with static FFI; build Intel simulator and unsigned ARM64 device apps for iOS 15+.
 - [x] Verify authenticated simulator transfers, tools clipboard, three restarts and released-port rebind.
 - [x] Add StoreKit 2 consumable support UI with Apple prices, verified results and cancellation/pending handling.
-- [x] Review all changed first-party code/configuration; pass 169 Flutter tests and 28 script tests with platform skips.
+- [x] Review all changed first-party code/configuration; pass 173 Flutter tests and 28 script tests with platform skips.
+- [x] Reject unavailable folder selections without sharing the parent; handle cancelled and disposed picker callbacks safely.
 - [x] Rewrite both READMEs and capture six actual English/Chinese simulator screenshots.
 - [ ] Complete the running 4h02m native endurance test and record final results.
 - [ ] Complete CI, including native StoreKit testing on a supported Apple host; local Reims-go StoreKitTest is blocked.

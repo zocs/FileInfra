@@ -65,11 +65,11 @@
 | 检查 | 实际状态 |
 |---|---|
 | 发布候选 | `0.5.14+59`，`release/v0.5.14`，草稿 PR #1 |
-| 发布 CI | [49627841885](https://github.com/zocs/FileInfra/actions/runs/49627841885)，8 项成功，ARM64 原生能力验证仍在运行 |
+| 发布 CI | [49627841885](https://github.com/zocs/FileInfra/actions/runs/49627841885)，原始运行 8 项成功、最小化测试超时；修正后的 [49639531519](https://github.com/zocs/FileInfra/actions/runs/49639531519) 必需 9/9 成功 |
 | 草稿附件 | 已下载并上传 19 个 CI 包及 checksums.txt；20 个附件的 GitHub SHA-256 与本地一致；ARM64 macOS 附件待 CI 完成 |
 | 下载的 Intel macOS 包 | 签名、架构、真实窗口启动、认证 GET/PUT/MOVE/COPY 与三次重启通过 |
 | iOS 开发 | 独立 `work/ios-simulator` / 草稿 PR #2；静态 FFI、模拟器前台传输、无签名 ARM64 app 构建通过 |
-| 开发回归 | 静态分析无问题；169 Flutter 测试成功，1 跳过；28 Python 测试成功，1 跳过 |
+| 开发回归 | 静态分析无问题；173 Flutter 测试成功，1 跳过；28 Python 测试成功，1 跳过 |
 | 文档与展示 | 中英文 README 重写；六张实际模拟器截图及 iOS metadata；变更代码审查报告和 ROADMAP 更新 |
 | 内购 | StoreKit 2 代码和 UI 回归已完成；本机 StoreKitTest 阻塞，商品、签名与 Sandbox/TestFlight 待验证 |
 | 持续稳定性 | 4 小时 2 分钟原生循环仍在运行，最终结果待完成后记录 |

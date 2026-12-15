@@ -51,10 +51,18 @@ re-audited; generated lockfiles and integration references were checked.
    Keep portal instructions on Linux and use a localized retry/access message
    elsewhere. Screenshot automation also reads the installed package version
    to avoid retaining an old version label on future captures.
+9. **Unavailable folder selections could expose their parent instead.**
+   Reject missing folders and unexpected file paths without changing the
+   previous share. Treat an empty result as cancellation and ignore results
+   after page disposal. Four real widget callbacks cover these cases.
+   The restart hint is now visible while running, making deferred configuration
+   changes clear.
 
 ## Validation
 
-- Flutter analysis: no issues; full suite: **169 passed, one platform skip**.
+- Flutter analysis: no issues; full suite: **173 passed, one platform skip**.
+  Four file-picker callback tests run on Apple/Windows; Linux's separate native
+  chooser is outside those cases and is skipped there.
 - Python script suite: **28 tests, one platform skip, successful** (PyYAML
   installed in an isolated local environment).
 - Actual iOS simulator test: authenticated GET/PUT/MOVE/COPY/DELETE, clipboard
