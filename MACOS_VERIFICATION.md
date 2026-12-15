@@ -138,3 +138,19 @@ now cross-compiles the ARM64 package on macOS 26 Intel, verifies all ARM64
 slices/signatures, and exercises the same pinned core as an Intel host build.
 Native ARM64 execution remains a device-test limitation; it is not reported
 as covered by the host FFI test. All Apple builds use available Intel runners.
+
+## Release CI follow-up (2026-12-16)
+
+Run 49627841885 passed eight platform/regression jobs. The ARM64 package and
+host core built, and four of five native capability tests passed; minimizing
+and restoring the window exceeded the test's synchronous five-second waits.
+The native tests now run AppKit calls on the main actor and await expectations
+asynchronously, with fifteen-second animation waits and cleanup. Host tests
+compile only the runner's architecture and check that five tests really pass.
+The corrected CI run must pass before release preparation is marked complete.
+
+Downloaded CI's Intel ZIP passed local signature/architecture checks, a real
+visible-window startup and authenticated GET/PUT/MOVE/COPY with three restarts.
+Nineteen CI packages and checksums were uploaded to the release draft; all
+twenty attachments match GitHub's server SHA-256 values. The ARM64 macOS
+attachment remains pending successful native CI validation. No tag is published.

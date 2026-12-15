@@ -5,7 +5,8 @@ import XCTest
 
 class RunnerTests: XCTestCase {
   // Wait for Dart's window_manager initialization, not just Cocoa nib loading.
-  private func readyWindow() throws -> NSWindow {
+  @MainActor
+  private func readyWindow() async throws -> NSWindow {
     let ready = NSPredicate { _, _ in
       NSApplication.shared.windows.contains { window in
         window.contentViewController is FlutterViewController &&
@@ -14,15 +15,15 @@ class RunnerTests: XCTestCase {
       }
     }
     let expectation = XCTNSPredicateExpectation(predicate: ready, object: nil)
-    XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 25), .completed,
-                   "Dart must show the window with the native title bar")
+    await fulfillment(of: [expectation], timeout: 25)
     return try XCTUnwrap(NSApplication.shared.windows.first {
       $0.contentViewController is FlutterViewController && $0.isVisible
     })
   }
 
-  func testNativeTrafficLightsAreVisibleAndEnabled() throws {
-    let window = try readyWindow()
+  @MainActor
+  func testNativeTrafficLightsAreVisibleAndEnabled() async throws {
+    let window = try await readyWindow()
     XCTAssertTrue(window.styleMask.contains(.titled))
     XCTAssertFalse(window.styleMask.contains(.fullSizeContentView))
     for kind in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
@@ -32,8 +33,9 @@ class RunnerTests: XCTestCase {
     }
   }
 
-  func testFilePickerCapabilityIsSignedIntoTheApp() throws {
-    _ = try readyWindow()
+  @MainActor
+  func testFilePickerCapabilityIsSignedIntoTheApp() async throws {
+    _ = try await readyWindow()
     var code: SecCode?
     XCTAssertEqual(SecCodeCopySelf([], &code), errSecSuccess)
     var staticCode: SecStaticCode?
@@ -47,8 +49,9 @@ class RunnerTests: XCTestCase {
     XCTAssertEqual(entitlements["com.apple.security.app-sandbox"] as? Bool, false)
   }
 
-  func testLoginKeychainRoundTripWithAdHocSigning() throws {
-    _ = try readyWindow()
+  @MainActor
+  func testLoginKeychainRoundTripWithAdHocSigning() async throws {
+    _ = try await readyWindow()
     let query: [String: Any] = [
       kSecClass as String: kSecClassGenericPassword,
       kSecAttrService as String: "fileinfra-macos-verification",
@@ -67,28 +70,32 @@ class RunnerTests: XCTestCase {
     XCTAssertEqual(result as? Data, value)
   }
 
-  func testNativeMinimizeAndRestore() throws {
-    let window = try readyWindow()
+  @MainActor
+  func testNativeMinimizeAndRestore() async throws {
+    let window = try await readyWindow()
+    defer { window.deminiaturize(nil); window.makeKeyAndOrderFront(nil) }
     window.miniaturize(nil)
     let minimized = XCTNSPredicateExpectation(
       predicate: NSPredicate { _, _ in window.isMiniaturized }, object: nil)
-    XCTAssertEqual(XCTWaiter.wait(for: [minimized], timeout: 5), .completed)
+    await fulfillment(of: [minimized], timeout: 15)
     window.deminiaturize(nil)
+    window.makeKeyAndOrderFront(nil)
     let restored = XCTNSPredicateExpectation(
       predicate: NSPredicate { _, _ in !window.isMiniaturized && window.isVisible }, object: nil)
-    XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 5), .completed)
+    await fulfillment(of: [restored], timeout: 15)
   }
 
-  func testNativeZoomAndRestore() throws {
-    let window = try readyWindow()
+  @MainActor
+  func testNativeZoomAndRestore() async throws {
+    let window = try await readyWindow()
     let original = window.frame
     window.zoom(nil)
     let zoomed = XCTNSPredicateExpectation(
       predicate: NSPredicate { _, _ in !NSEqualRects(window.frame, original) }, object: nil)
-    XCTAssertEqual(XCTWaiter.wait(for: [zoomed], timeout: 5), .completed)
+    await fulfillment(of: [zoomed], timeout: 15)
     window.zoom(nil)
     let restored = XCTNSPredicateExpectation(
       predicate: NSPredicate { _, _ in NSEqualRects(window.frame, original) }, object: nil)
-    XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 5), .completed)
+    await fulfillment(of: [restored], timeout: 15)
   }
 }
