@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:file_infra/app.dart';
 import 'package:file_infra/l10n/app_localizations.dart';
@@ -15,7 +16,7 @@ void main() {
     tester,
   ) async {
     await tester.runAsync(() async {
-      appVersion = '0.5.14';
+      appVersion = (await PackageInfo.fromPlatform()).version;
       final documents = await getApplicationDocumentsDirectory();
       final output = await Directory(
         '${documents.path}/Screenshots',

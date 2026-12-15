@@ -3,6 +3,8 @@
 Captured on 2026-12-16 from the actual Flutter application on an iPhone 17 Pro
 simulator running iOS 26.5. The host is macOS 26.7.3 x86_64 under Reims-go.
 Both languages use the light teal theme and FileInfra 0.5.14.
+The capture test reads the app's package version so future screenshots do not
+retain a hard-coded version label.
 
 - `en/` contains English home, file-server QR and settings screens.
 - `zh/` contains the same screens in Simplified Chinese.
