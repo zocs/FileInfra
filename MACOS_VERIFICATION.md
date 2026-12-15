@@ -154,3 +154,9 @@ visible-window startup and authenticated GET/PUT/MOVE/COPY with three restarts.
 Nineteen CI packages and checksums were uploaded to the release draft; all
 twenty attachments match GitHub's server SHA-256 values. The ARM64 macOS
 attachment remains pending successful native CI validation. No tag is published.
+
+Corrected release CI [49639531519](https://github.com/zocs/FileInfra/actions/runs/49639531519)
+passed all nine required jobs. Its result-count guard confirms five native
+AppKit/capability tests actually passed. All twenty platform packages and
+checksums are prepared in the draft; twenty-one server SHA-256 values match
+the downloaded artifacts. The release remains unpublished.
