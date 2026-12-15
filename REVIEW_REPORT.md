@@ -84,6 +84,9 @@ re-audited; generated lockfiles and integration references were checked.
 - Endurance tooling now records the library SHA-256 and UTC start time,
   validates descriptor sampling and avoids a negative wait at the duration
   boundary. A ten-second accelerated script check passed with 21 cycles.
+- Final development CI [49653061873](https://github.com/zocs/FileInfra/actions/runs/49653061873):
+  all nine required jobs passed. Five native macOS capability tests and one
+  StoreKit test passed, confirming all three consumables and a repeat purchase.
 - Four-hour native endurance test: running; final report will be recorded
   after its requested 14,520 seconds have actually elapsed.
 
@@ -92,8 +95,10 @@ re-audited; generated lockfiles and integration references were checked.
 Native StoreKitTest execution reached the test but the Reims-go host returned
 `SKInternalErrorDomain Code=3` configuring its local store. Hosted XCTest also
 had an IDE-session connection problem. This is recorded as blocked, not a
-passing purchase test. Sandbox/TestFlight verification and App Store Connect
-product configuration remain necessary.
+passing local-host purchase test. The same native test subsequently passed
+on GitHub's Apple runner with one actual test and zero failures.
+Sandbox/TestFlight verification and App Store Connect product configuration
+remain necessary.
 
 Physical iPhone transfers, screen lock/background behavior, persisted access
 to external Files providers, native Apple Silicon execution and signed Mac

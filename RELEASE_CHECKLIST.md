@@ -71,7 +71,8 @@
 | iOS 开发 | 独立 `work/ios-simulator` / 草稿 PR #2；静态 FFI、模拟器前台传输、无签名 ARM64 app 构建通过 |
 | 开发回归 | 静态分析无问题；173 Flutter 测试成功，1 跳过；28 Python 测试成功，1 跳过 |
 | 文档与展示 | 中英文 README 重写；六张实际模拟器截图及 iOS metadata；变更代码审查报告和 ROADMAP 更新 |
-| 内购 | StoreKit 2 代码和 UI 回归已完成；本机 StoreKitTest 阻塞，商品、签名与 Sandbox/TestFlight 待验证 |
+| 内购 | 本机 StoreKitTest 阻塞；GitHub Apple runner 实际执行 1 项、0 失败，三个商品和重复购买通过；正式商品、签名与 Sandbox/TestFlight 待验证 |
+| 最终 Apple 开发 CI | [49653061873](https://github.com/zocs/FileInfra/actions/runs/49653061873) 必需 9/9 成功，五项 macOS 原生权限／窗口测试通过 |
 | 持续稳定性 | 4 小时 2 分钟原生循环仍在运行，最终结果待完成后记录 |
 
 ## v0.5.13 执行记录（2026-11-09）

@@ -45,7 +45,9 @@ Flutter 3.47.0 and Rust 1.99.1 installed in an isolated toolchain directory.
   foreground-only iOS help. See `assets/screenshots/README.md`.
 
 StoreKit purchase verification has a separate environment limitation, recorded
-in `STOREKIT_SETUP.md`. No real payment or App Store readiness is claimed.
+in `STOREKIT_SETUP.md`. The native StoreKit test passed on GitHub's Apple
+runner, alongside all nine final CI jobs. No real payment or App Store
+readiness is claimed.
 
 The SDK download initially failed on this network. A temporary loopback-only
 bridge fetched the official Flutter artifacts over certificate-verified TLS

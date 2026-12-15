@@ -59,6 +59,14 @@ passed. Flutter UI tests verify cancellation, pending state, errors and
 duplicate-request prevention without charging an account. Run the native
 test on a supported Apple host before enabling purchases for distribution.
 
+GitHub CI [49653061873](https://github.com/zocs/FileInfra/actions/runs/49653061873)
+subsequently passed the native test on an Intel Apple runner: **one test, zero
+failures**. It loaded all three localized consumables, purchased each through
+the plugin, finished the verified transactions and purchased the first one
+again. The separate capability suite passed five tests. Result-count guards
+check the actual XCTest reports. This verifies local StoreKit configuration;
+it does not charge an account or verify production/Sandbox products.
+
 Use Sandbox/TestFlight to verify the final signed build, purchase cancellation,
 Ask to Buy approval, storefront prices and account restrictions before
 shipping. Local tests do not replace App Store review or sandbox testing.

@@ -16,7 +16,7 @@ Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64
 - [x] Reject unavailable folder selections without sharing the parent; handle cancelled and disposed picker callbacks safely.
 - [x] Rewrite both READMEs and capture six actual English/Chinese simulator screenshots.
 - [ ] Complete the running 4h02m native endurance test and record final results.
-- [ ] Complete CI, including native StoreKit testing on a supported Apple host; local Reims-go StoreKitTest is blocked.
+- [x] Complete all nine CI jobs, including five native macOS capability tests and one local StoreKit repeat-purchase test on GitHub's Apple runner; local Reims-go StoreKitTest remains blocked.
 - [ ] Validate signed iPhone, external Files permissions after relaunch and background/screen-lock behavior.
 - [ ] Configure App Store Connect products, agreements and signing; validate Mac App Store sandbox/folder access.
 
