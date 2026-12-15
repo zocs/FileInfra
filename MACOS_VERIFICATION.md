@@ -132,3 +132,9 @@ Linux variants and analysis/regressions. All three Apple jobs were cancelled
 before receiving a runner: GitHub reported ARM64 hosted-runner capacity
 constraints. CI now uses macOS 15 ARM64 with Xcode 26.3 for the ARM64 app,
 and macOS 26 Intel runners for Intel macOS and iOS builds.
+
+The ARM64 pool also failed a second allocation attempt. The release workflow
+now cross-compiles the ARM64 package on macOS 26 Intel, verifies all ARM64
+slices/signatures, and exercises the same pinned core as an Intel host build.
+Native ARM64 execution remains a device-test limitation; it is not reported
+as covered by the host FFI test. All Apple builds use available Intel runners.
