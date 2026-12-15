@@ -4,10 +4,15 @@ Verification dates: 2026-12-12 and 2026-12-15/16. Host: Intel x86_64,
 macOS 26.7.3 (25G342), running through Reims-go on Windows.
 Repository baseline: d5bb4de, FileInfra 0.5.13+58.
 Release candidate: 0.5.14+59 on release/v0.5.14.
+Source preparation commit: 30d759b866c56383ce010ac5fdeda7ec84a4d0a7.
 
 The current source builds and packages locally using Xcode 26.6 Universal
 (17F113), Flutter 3.47.0, portable Ruby 3.4.5 and CocoaPods 1.17.0.
 The release-candidate Intel package is build/macos/output/FileInfra-0.5.14-macos-x64.zip.
+Its native signature/ZIP round-trip, window startup and HTTP transfer/restart
+checks passed locally with version 0.5.14. Release-candidate ZIP SHA-256:
+
+    503cbf0acae9b7b5e6957f266fa31ebdf2233819706a63f34b8fa3c58ce00375
 The packaging script checks every Mach-O slice, framework symlink and native
 signature, including after extracting the finished ZIP.
 
