@@ -5,6 +5,13 @@
 
 ## [Unreleased]
 
+- iOS / Mac App Store：在关于区域加入 StoreKit 2 一次性咖啡赞助入口，显示 Apple 的本地价格；处理验证、取消与等待批准，不解锁功能。GitHub macOS ZIP 隐藏内购入口。正式商品仍需 App Store Connect 配置。
+- 精简中英文 README；更新当前应用的实际截图，替换旧品牌展示素材。
+
+- iOS 开发分支：核心改为静态链接 FFI，移除不可用于正常 iOS 应用的子进程启动；模拟器已通过认证文件传输、剪贴板和三次启停验证。最低 iOS 版本对齐 Flutter 的 15.0 要求。真机和后台运行仍待验证。
+- iOS 默认端口与 macOS 统一为 5010，工具页为 7010；旧默认值一次性迁移，保留其他自定义端口。
+- iOS development: statically linked FFI replaces child-process startup. Authenticated file transfers, clipboard and three restarts pass on the simulator. Minimum iOS is 15.0; device and background behavior remain unverified. The iOS default port is 5010, matching macOS, with one-time migration preserving other custom ports.
+
 ## [v0.5.14] (准备发布 / Pending release)
 
 **中文：**

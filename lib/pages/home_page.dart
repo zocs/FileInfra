@@ -445,6 +445,9 @@ class _HomePageState extends State<HomePage>
 
   Widget _buildDirPicker() {
     final isSingleFile = _config.shareSingleFile;
+    final displayPath = Theme.of(context).platform == TargetPlatform.iOS
+        ? p.basename(_config.path)
+        : _config.path;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -476,7 +479,7 @@ class _HomePageState extends State<HomePage>
                             ? (isSingleFile
                                   ? l10n.t('home.selectFile')
                                   : l10n.t('home.selectDir'))
-                            : _config.path,
+                            : displayPath,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: _config.path.isEmpty
                               ? Theme.of(context).colorScheme.outline

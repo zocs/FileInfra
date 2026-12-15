@@ -16,6 +16,20 @@ class AppLocalizations {
 
   static const Map<String, Map<String, String>> _translations = {
     'zh': {
+      'support.privacy':
+          'App Store 版本提供可选的一次性赞助。付款由 Apple 处理；FileInfra 不接收支付卡、银行或账单信息。打开赞助页面时才查询商品，共享文件和剪贴板不会作为购买数据发送给 Apple。',
+      'help.iosForeground': '传输时请保持应用在前台；切到后台或锁屏后，iOS 可能暂停文件服务。',
+      'help.desktop': '传输时请保持电脑唤醒，并允许 FileInfra 通过防火墙。',
+      'support.title': '请我喝杯咖啡',
+      'support.description': '自愿支持 FileInfra 的开发。一次性赞助，不解锁功能，也不会自动续费。',
+      'support.small': '小杯咖啡',
+      'support.medium': '大杯咖啡',
+      'support.large': '咖啡与点心',
+      'support.unavailable': '暂时无法获取 App Store 商品，请稍后重试。',
+      'support.purchased': '感谢你的支持！',
+      'support.pending': '购买正在等待 Apple 批准，请勿重复付款。',
+      'support.failed': '购买未完成，请稍后重试。',
+      'support.retry': '重试',
       'app.name': 'FileInfra',
       'app.slogan': '让文件分发更轻松。',
       'window.minimize': '最小化',
@@ -25,7 +39,8 @@ class AppLocalizations {
       'nav.settings': '设置',
       'home.selectDir': '选择分享目录',
       'home.selectFile': '选择分享文件',
-      'home.pickDirFailed': '无法打开文件选择器：当前环境缺少桌面门户（XDG portal）。请安装 xdg-desktop-portal 或改用终端手动分享。',
+      'home.pickDirFailed':
+          '无法打开文件选择器：当前环境缺少桌面门户（XDG portal）。请安装 xdg-desktop-portal 或改用终端手动分享。',
       'home.chooseFolder': '选目录',
       'home.chooseFile': '选文件',
       'home.permissionPreset': '权限预设',
@@ -106,7 +121,8 @@ class AppLocalizations {
       'srv.parentGone': '文件所在目录已不存在',
       'srv.dirGone': '分享目录已不存在，可能被移动或删除',
       'srv.dirNotReadable': '系统拒绝读取该目录，浏览器只会收到 403 Forbidden，请换一个目录试试',
-      'srv.dirNotReadableAndroid': 'Android 10/EMUI 的分区存储不允许列出内存卡或 Android/data 下的目录：请改选内部存储的公共目录（如 Documents），或在系统设置授予「所有文件访问权限」',
+      'srv.dirNotReadableAndroid':
+          'Android 10/EMUI 的分区存储不允许列出内存卡或 Android/data 下的目录：请改选内部存储的公共目录（如 Documents），或在系统设置授予「所有文件访问权限」',
       'srv.fileNotReadable': '系统拒绝读取该文件，浏览器只会收到 403 Forbidden，请换一个位置试试',
       'settings.themeMode': '主题模式',
       'settings.themeSystem': '跟随系统',
@@ -145,11 +161,28 @@ class AppLocalizations {
       'help.step1': '点击「选目录」/「选文件」以指定分享目标',
       'help.step2': '按下「启动服务」按钮，呈现二维码和访问地址',
       'help.step3': '用其他设备扫描二维码即可进行文件上传和下载',
-      'help.tip':
-          '建议优先使用稳定的本地局域网进行传输；\n远程组网环境初步测试可用。',
+      'help.tip': '建议优先使用稳定的本地局域网进行传输；\n远程组网环境初步测试可用。',
       'help.tip2': '建议锁定 App 后台和调整省电策略为无限制，\n以保证传输稳定。',
     },
     'en': {
+      'support.privacy':
+          'App Store builds offer optional one-time tips. Apple processes payment; FileInfra does not receive card, bank or billing details. Product information is requested when you open support. Shared files and clipboard text are not sent to Apple as purchase data.',
+      'help.iosForeground':
+          'Keep the app in the foreground during transfers. iOS may suspend sharing when you switch apps or lock the screen.',
+      'help.desktop':
+          'Keep your computer awake during transfers and allow FileInfra through the firewall.',
+      'support.title': 'Buy me a coffee',
+      'support.description':
+          'An optional, one-time tip to support development. No features are unlocked and there is no subscription.',
+      'support.small': 'Small coffee',
+      'support.medium': 'Large coffee',
+      'support.large': 'Coffee and a snack',
+      'support.unavailable':
+          'App Store products are unavailable. Please try again later.',
+      'support.purchased': 'Thank you for your support!',
+      'support.pending': 'Waiting for Apple approval. Please do not pay again.',
+      'support.failed': 'The purchase did not complete. Please try again.',
+      'support.retry': 'Retry',
       'app.name': 'FileInfra',
       'app.slogan': 'File sharing made easy.',
       'window.minimize': 'Minimize',
@@ -159,7 +192,8 @@ class AppLocalizations {
       'nav.settings': 'Settings',
       'home.selectDir': 'Select Share Directory',
       'home.selectFile': 'Select Share File',
-      'home.pickDirFailed': 'Could not open the file picker: no desktop portal (XDG portal) available. Install xdg-desktop-portal or share via a terminal instead.',
+      'home.pickDirFailed':
+          'Could not open the file picker: no desktop portal (XDG portal) available. Install xdg-desktop-portal or share via a terminal instead.',
       'home.chooseFolder': 'Folder',
       'home.chooseFile': 'File',
       'home.permissionPreset': 'Permission Preset',
@@ -204,7 +238,8 @@ class AppLocalizations {
       'home.setDefault': 'Set as Default',
       'home.qrCode': 'QR Code',
       'home.clipboard': 'Tools',
-      'home.clipboardHint': 'Scan to access, synced in real time with all connected devices',
+      'home.clipboardHint':
+          'Scan to access, synced in real time with all connected devices',
       'home.clipboardNoPort': 'Clipboard service unavailable',
       'home.dropHint': 'Drop files or folders here',
       'home.dropSet': 'Share directory set',
@@ -228,7 +263,8 @@ class AppLocalizations {
       'log.copyPath': 'Path Copied',
       'log.openFailed': 'Failed to open',
       'log.fileGone': 'File no longer exists',
-      'log.isDir': 'That is a folder \u2014 browse it on the shared page instead',
+      'log.isDir':
+          'That is a folder \u2014 browse it on the shared page instead',
       'log.noApp': 'No installed app can handle this file type',
       'srv.orphanKilled':
           'Leftover dufs process found and stopped, using port {port}',
@@ -239,10 +275,12 @@ class AppLocalizations {
           'All-Files Access is required to list files. Enable it in system settings and retry.',
       'srv.startFailed': 'Failed to start server',
       'srv.notListening': 'Server did not start listening on port {port}',
-      'srv.notResponding': 'Server started but did not respond to HTTP requests — port may be held by another program',
+      'srv.notResponding':
+          'Server started but did not respond to HTTP requests — port may be held by another program',
       'srv.dufsMissing':
           'dufs server component missing, please reinstall. Path: {path}',
-      'srv.exitedDuringStart': 'dufs exited immediately after start (code {code})',
+      'srv.exitedDuringStart':
+          'dufs exited immediately after start (code {code})',
       'srv.exitedUnexpectedly': 'dufs exited unexpectedly (code {code})',
       'srv.noDir': 'Pick a folder to share first',
       'srv.fileGone': 'The shared file no longer exists (moved or deleted)',
@@ -282,7 +320,8 @@ class AppLocalizations {
       'settings.closeTray': 'Minimize to tray',
       'settings.closeExit': 'Exit directly',
       'settings.notifClipboard': 'Clipboard buttons in notification',
-      'settings.notifClipboardHint': 'Show “Send clipboard / Pull clipboard” buttons in the notification',
+      'settings.notifClipboardHint':
+          'Show “Send clipboard / Pull clipboard” buttons in the notification',
       'about.description':
           'A friendly file-sharing tool — zero configuration, zero barrier.',
       'about.privacy': 'Privacy Policy',
@@ -300,6 +339,20 @@ class AppLocalizations {
           'Consider pinning the app to background and setting battery optimization to unrestricted,\nto keep transfers stable.',
     },
     'zhTW': {
+      'support.privacy':
+          'App Store 版本提供可選的一次性贊助。付款由 Apple 處理；FileInfra 不接收支付卡、銀行或帳單資訊。開啟贊助頁面時才查詢商品，共享檔案和剪貼簿不會作為購買資料傳送給 Apple。',
+      'help.iosForeground': '傳輸時請保持應用程式在前景；切到背景或鎖定螢幕後，iOS 可能暫停檔案服務。',
+      'help.desktop': '傳輸時請保持電腦喚醒，並允許 FileInfra 通過防火牆。',
+      'support.title': '請我喝杯咖啡',
+      'support.description': '自願支持 FileInfra 的開發。一次性贊助，不解鎖功能，也不會自動續費。',
+      'support.small': '小杯咖啡',
+      'support.medium': '大杯咖啡',
+      'support.large': '咖啡與點心',
+      'support.unavailable': '暫時無法取得 App Store 商品，請稍後重試。',
+      'support.purchased': '感謝你的支持！',
+      'support.pending': '購買正在等待 Apple 核准，請勿重複付款。',
+      'support.failed': '購買未完成，請稍後重試。',
+      'support.retry': '重試',
       'app.name': 'FileInfra',
       'app.slogan': '讓檔案分發更輕鬆。',
       'window.minimize': '最小化',
@@ -309,7 +362,8 @@ class AppLocalizations {
       'nav.settings': '設定',
       'home.selectDir': '選擇分享目錄',
       'home.selectFile': '選擇分享檔案',
-      'home.pickDirFailed': '無法開啟檔案選擇器：目前環境缺少桌面入口（XDG portal）。請安裝 xdg-desktop-portal 或改用終端手動分享。',
+      'home.pickDirFailed':
+          '無法開啟檔案選擇器：目前環境缺少桌面入口（XDG portal）。請安裝 xdg-desktop-portal 或改用終端手動分享。',
       'home.chooseFolder': '選目錄',
       'home.chooseFile': '選檔案',
       'home.permissionPreset': '權限預設',
@@ -390,7 +444,8 @@ class AppLocalizations {
       'srv.parentGone': '檔案所在目錄已不存在',
       'srv.dirGone': '分享目錄已不存在，可能被移動或刪除',
       'srv.dirNotReadable': '系統拒絕讀取該目錄，瀏覽器只會收到 403 Forbidden，請換一個目錄試試',
-      'srv.dirNotReadableAndroid': 'Android 10/EMUI 的區隔儲存不允許列出記憶體卡或 Android/data 下的目錄：請改選內部儲存的公共目錄（如 Documents），或在系統設定授予「所有檔案存取權限」',
+      'srv.dirNotReadableAndroid':
+          'Android 10/EMUI 的區隔儲存不允許列出記憶體卡或 Android/data 下的目錄：請改選內部儲存的公共目錄（如 Documents），或在系統設定授予「所有檔案存取權限」',
       'srv.fileNotReadable': '系統拒絕讀取該檔案，瀏覽器只會收到 403 Forbidden，請換一個位置試試',
       'settings.themeMode': '主題模式',
       'settings.themeSystem': '跟隨系統',
@@ -429,8 +484,7 @@ class AppLocalizations {
       'help.step1': '點擊「選目錄」/「選檔案」以指定分享目標',
       'help.step2': '按下「啟動服務」按鈕，呈現 QR 碼與存取位址',
       'help.step3': '用其他裝置掃描 QR 碼即可上傳和下載檔案',
-      'help.tip':
-          '建議優先使用穩定的本地區域網路進行傳輸；\n遠端組網環境初步測試可用。',
+      'help.tip': '建議優先使用穩定的本地區域網路進行傳輸；\n遠端組網環境初步測試可用。',
       'help.tip2': '建議鎖定 App 後台和調整省電策略為無限制，\n以保證傳輸穩定。',
     },
   };

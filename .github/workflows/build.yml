@@ -445,11 +445,26 @@ jobs:
           bash scripts/build_dufs.sh macos-x86_64
           python3 scripts/verify_dufs_ffi.py assets/dufs/libdufs-macos-x86_64.dylib
       - name: Verify native macOS controls and capabilities
+        timeout-minutes: 10
         run: |
           xcodebuild test -workspace macos/Runner.xcworkspace -scheme Runner \
             -configuration Release -destination "platform=macOS,arch=$(uname -m)" \
-            -derivedDataPath build/macos/native-tests -parallel-testing-enabled NO \
-            -only-testing:RunnerTests
+            -derivedDataPath build/macos/native-tests -resultBundlePath build/macos/native-tests.xcresult \
+            -parallel-testing-enabled NO \
+            -only-testing:RunnerTests \
+            -skip-testing:RunnerTests/RunnerTests/testStoreKitConsumablesCanBePurchasedRepeatedly
+          xcrun xcresulttool get test-results summary --path build/macos/native-tests.xcresult > build/macos/native-tests-summary.json
+          python3 -c 'import json; r=json.load(open("build/macos/native-tests-summary.json")); assert r["passedTests"] == 5 and r["failedTests"] == 0, r'
+      - name: Verify local StoreKit consumable purchases
+        timeout-minutes: 10
+        run: |
+          xcodebuild test -workspace macos/Runner.xcworkspace -scheme Runner \
+            -configuration Debug -destination "platform=macOS,arch=$(uname -m)" \
+            -derivedDataPath build/macos/storekit-tests -resultBundlePath build/macos/storekit-tests.xcresult \
+            -parallel-testing-enabled NO \
+            -only-testing:RunnerTests/RunnerTests/testStoreKitConsumablesCanBePurchasedRepeatedly
+          xcrun xcresulttool get test-results summary --path build/macos/storekit-tests.xcresult > build/macos/storekit-tests-summary.json
+          python3 -c 'import json; r=json.load(open("build/macos/storekit-tests-summary.json")); assert r["passedTests"] == 1 and r["failedTests"] == 0, r'
       - uses: actions/upload-artifact@v7
         with:
           name: macos-arm64
@@ -517,8 +532,9 @@ jobs:
       - name: Build iOS (no codesign)
         run: |
           flutter build ios --release --no-codesign
-          install -m 755 ios/Frameworks/dufs build/ios/iphoneos/Runner.app/dufs
-          test -x build/ios/iphoneos/Runner.app/dufs
+          nm -gU build/ios/iphoneos/Runner.app/Runner | grep -E ' _dufs_start$'
+          nm -gU build/ios/iphoneos/Runner.app/Runner | grep -E ' _dufs_stop$'
+          nm -gU build/ios/iphoneos/Runner.app/Runner | grep -E ' _dufs_is_running$'
           mkdir -p build/ios/output
           APP_NAME="FileInfra"
           VERSION=$(grep 'version:' pubspec.yaml | head -1 | awk '{print $2}' | awk -F'+' '{print $1}')

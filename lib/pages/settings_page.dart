@@ -6,6 +6,8 @@ import '../l10n/app_localizations.dart';
 import '../models/server_config.dart';
 import '../app.dart' show presetColors, appVersion;
 import '../widgets/color_picker_dialog.dart';
+import '../widgets/support_dialog.dart';
+import '../services/support_store.dart';
 
 class SettingsPage extends StatefulWidget {
   final ServerConfig config;
@@ -35,6 +37,7 @@ class _SettingsPageState extends State<SettingsPage> {
   static const _ch = MethodChannel(kMethodChannel);
   // Cache permission state across page rebuilds
   bool? _cachedStorageGranted;
+  bool _supportAvailable = false;
 
   bool get _isCustomColor => widget.config.colorScheme == 'custom';
 
@@ -50,6 +53,9 @@ class _SettingsPageState extends State<SettingsPage> {
     // Reset static cache on each app lifecycle start
     _cachedStorageGranted = null;
     _checkStorage();
+    SupportStore().available().then((available) {
+      if (mounted && available) setState(() => _supportAvailable = true);
+    });
   }
 
   /// 打开色盘选择自定义主题色
@@ -150,6 +156,17 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                if (_supportAvailable)
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.coffee_outlined),
+                    label: Text(l10n.t('support.title')),
+                    onPressed: () => showDialog<void>(
+                      context: context,
+                      barrierDismissible: false,
+                      builder: (_) =>
+                          SupportDialog(language: widget.config.language),
+                    ),
+                  ),
                 Wrap(
                   alignment: WrapAlignment.center,
                   children: [
@@ -253,7 +270,14 @@ class _SettingsPageState extends State<SettingsPage> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            l10n.t('help.tip2'),
+                            l10n.t(
+                              Theme.of(context).platform == TargetPlatform.iOS
+                                  ? 'help.iosForeground'
+                                  : Theme.of(context).platform ==
+                                        TargetPlatform.android
+                                  ? 'help.tip2'
+                                  : 'help.desktop',
+                            ),
                             style: Theme.of(
                               context,
                             ).textTheme.bodySmall?.copyWith(height: 1.5),
@@ -707,7 +731,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         content: SingleChildScrollView(
           child: Text(
-            l10n.t('privacy.content'),
+            '${l10n.t('privacy.content')}\n\n${l10n.t('support.privacy')}',
             style: const TextStyle(height: 1.6),
           ),
         ),

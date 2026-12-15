@@ -38,7 +38,7 @@ def write(path, text, executable=False):
 CARGO_BOUNDARY = r'''#!/usr/bin/env python3
 import json, os, pathlib, subprocess, sys
 args = sys.argv[1:]
-assert args[0] == 'build'
+assert args[0] in ('build', 'rustc')
 target = args[args.index('--target') + 1]
 root = pathlib.Path.cwd()
 record = {
@@ -49,12 +49,14 @@ record = {
     'shim': (root / 'src/lib.rs').read_text(),
     'config': (root / '.cargo/config.toml').read_text() if (root / '.cargo/config.toml').exists() else None,
     'cc': os.environ.get('CC'),
+    'deployment_target': os.environ.get('IPHONEOS_DEPLOYMENT_TARGET'),
+    'sdkroot': os.environ.get('SDKROOT'),
 }
 with open(os.environ['FI_CARGO_LOG'], 'a') as log:
     log.write(json.dumps(record) + '\n')
 release = root / 'target' / target / 'release'
 release.mkdir(parents=True, exist_ok=True)
-for name in ['dufs', 'dufs.dll', 'libdufs.so', 'libdufs.dylib']:
+for name in ['dufs', 'dufs.dll', 'libdufs.so', 'libdufs.dylib', 'libdufs.a']:
     (release / name).write_text(json.dumps(record))
 '''
 
@@ -85,12 +87,14 @@ class BuildDufsTest(unittest.TestCase):
         targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu",
                    "aarch64-linux-android", "armv7-linux-androideabi", "x86_64-linux-android",
                    "x86_64-pc-windows-gnu", "x86_64-pc-windows-msvc",
-                   "aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-apple-ios"]
+                   "aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-apple-ios",
+                   "aarch64-apple-ios-sim", "x86_64-apple-ios"]
         for target in targets:
             (self.sysroot / f"lib/rustlib/{target}/lib").mkdir(parents=True)
         write(self.root / "bin/cargo", CARGO_BOUNDARY, True)
         write(self.root / "bin/rustc", '#!/bin/bash\n[[ "$*" == "--print sysroot" ]] || exit 1\nprintf "%s\\n" "$FI_RUST_SYSROOT"\n', True)
         write(self.root / "bin/rustup", "#!/bin/bash\nexit 0\n", True)
+        write(self.root / "bin/xcrun", '#!/bin/bash\nprintf "%s\\n" "$FI_APPLE_SDK"\n', True)
         # Package installation only supplies cross compiler toolchains, which
         # the Cargo boundary above substitutes; never mutate host packages.
         write(self.root / "bin/sudo", '#!/bin/bash\n[[ "$1" == apt-get ]] || exit 1\n', True)
@@ -104,6 +108,7 @@ class BuildDufsTest(unittest.TestCase):
                         TMPDIR=str(self.checkout_temp), FI_CARGO_LOG=str(self.log),
                         FI_RUST_SYSROOT=str(self.sysroot), ANDROID_NDK_HOME=str(self.ndk))
         self.env.pop("DUFS_NO_DEFAULT_FEATURES", None)
+        self.env['FI_APPLE_SDK'] = str(self.root / 'apple-sdk')
         self.env.pop("ANDROID_API", None)
         write(self.project / "scripts/dufs-ffi/lib.rs", "// fixture FFI shim\n")
         # Remove only this fixture's unique legacy caches, never sweep /tmp.
@@ -194,7 +199,9 @@ class BuildDufsTest(unittest.TestCase):
             "windows-x86_64": "assets/dufs/dufs-windows-x86_64.dll",
             "macos-arm64": "assets/dufs/libdufs-macos-arm64.dylib",
             "macos-x86_64": "assets/dufs/libdufs-macos-x86_64.dylib",
-            "ios-arm64": "ios/Frameworks/dufs",
+            "ios-arm64": "ios/Native/device/libdufs-arm64.a",
+            "ios-simulator-arm64": "ios/Native/simulator/libdufs-arm64.a",
+            "ios-simulator-x86_64": "ios/Native/simulator/libdufs-x86_64.a",
             "android-arm64": "android/app/src/main/jniLibs/arm64-v8a/libdufs.so",
             "android-arm": "android/app/src/main/jniLibs/armeabi-v7a/libdufs.so",
             "android-x86_64": "android/app/src/main/jniLibs/x86_64/libdufs.so",
@@ -205,7 +212,12 @@ class BuildDufsTest(unittest.TestCase):
                 record = self.records()[-1]
                 self.assertIn("--locked", record["args"])
                 self.assertEqual(json.loads((self.project / output).read_text())["head"], self.first)
-                self.assertEqual("--no-default-features" in record["args"], platform == "ios-arm64")
+                self.assertEqual("--no-default-features" in record["args"], platform.startswith('ios-'))
+                if platform.startswith('ios-'):
+                    self.assertEqual(record['args'][0], 'rustc')
+                    self.assertEqual(record['args'][record['args'].index('--crate-type') + 1], 'staticlib')
+                    self.assertEqual(record['deployment_target'], '15.0')
+                    self.assertEqual(record['sdkroot'], self.env['FI_APPLE_SDK'])
                 if platform.startswith("android-"):
                     self.assertTrue(record["cc"].endswith("24-clang"), record["cc"])
                     for flag in ("--pack-dyn-relocs=none", "max-page-size=0x1000", "common-page-size=0x1000"):
