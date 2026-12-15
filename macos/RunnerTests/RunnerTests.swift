@@ -1,9 +1,42 @@
 import Cocoa
 import FlutterMacOS
 import Security
+import StoreKitTest
+import fileinfra_support
 import XCTest
 
 class RunnerTests: XCTestCase {
+  @MainActor
+  func testStoreKitConsumablesCanBePurchasedRepeatedly() async throws {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+      .deletingLastPathComponent().deletingLastPathComponent()
+    let session = try SKTestSession(contentsOf: root.appendingPathComponent("assets/storekit/FileInfra.storekit"))
+    session.resetToDefaultState()
+    session.clearTransactions()
+    session.disableDialogs = true
+    defer { session.clearTransactions(); session.resetToDefaultState() }
+    let store = FileinfraSupportPlugin()
+    func call(_ method: String, _ arguments: Any? = nil) async -> Any? {
+      await withCheckedContinuation { continuation in
+        store.handle(FlutterMethodCall(methodName: method, arguments: arguments)) { value in
+          continuation.resume(returning: value)
+        }
+      }
+    }
+    let available = await call("available")
+    XCTAssertEqual(available as? Bool, true)
+    let catalog = await call("products")
+    let products = try XCTUnwrap(catalog as? [[String: String]])
+    XCTAssertEqual(products.count, 3)
+    guard products.count == 3 else { return }
+    for product in products {
+      XCTAssertFalse(try XCTUnwrap(product["price"]).isEmpty)
+      let result = await call("purchase", product["id"])
+      XCTAssertEqual(result as? String, "purchased")
+    }
+    let repeated = await call("purchase", products.first?["id"])
+    XCTAssertEqual(repeated as? String, "purchased")
+  }
   // Wait for Dart's window_manager initialization, not just Cocoa nib loading.
   @MainActor
   private func readyWindow() async throws -> NSWindow {

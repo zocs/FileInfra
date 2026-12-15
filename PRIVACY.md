@@ -1,6 +1,6 @@
 # Privacy Policy for FileInfra
 
-Last updated: 2026-11-09
+Last updated: 2026-12-16
 
 ## Overview
 
@@ -41,6 +41,16 @@ FileInfra shares files and clipboard text directly with devices that can reach t
 - **Clipboard**: Explicit send/copy/pull actions; FileInfra does not continuously monitor the device clipboard
 
 ## Third-Party Services
+
+App Store versions offer optional one-time support purchases. Apple processes
+payment and verifies StoreKit transactions. FileInfra does not receive card,
+bank or billing information, and does not send files or shared clipboard text
+to Apple as part of a purchase. Product information is requested when you open
+the support page. Sharing files does not require a purchase or product lookup.
+
+App Store 版本提供可选的一次性内购赞助。付款由 Apple 处理；FileInfra
+不接收支付卡、银行或账单信息，购买也不会将共享文件或剪贴板发送给 Apple。
+只有打开赞助页面时才查询商品，正常文件分享不依赖购买。
 
 FileInfra uses the following open-source components:
 - [dufs](https://github.com/sigoden/dufs) (MIT License) - static file server

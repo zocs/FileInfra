@@ -65,12 +65,7 @@ class DufsFfi {
   /// Load the shared library from the given path.
   void load(String libPath) {
     try {
-      _lib = DynamicLibrary.open(libPath);
-      _start = _lib!.lookupFunction<DufsStartNative, DufsStart>('dufs_start');
-      _stop = _lib!.lookupFunction<DufsStopNative, DufsStop>('dufs_stop');
-      _isRunning = _lib!.lookupFunction<DufsIsRunningNative, DufsIsRunning>(
-        'dufs_is_running',
-      );
+      _bind(DynamicLibrary.open(libPath));
     } finally {
       final staging = _stagedDufsLibraries.remove(libPath);
       if (staging != null) {
@@ -81,6 +76,24 @@ class DufsFfi {
         }
       }
     }
+  }
+
+  /// iOS statically links the core into Runner, so no dylib is extracted.
+  void loadProcess() => _bind(DynamicLibrary.process());
+
+  void _bind(DynamicLibrary library) {
+    // Commit only after every export resolves; a failed load must be retryable.
+    final start = library.lookupFunction<DufsStartNative, DufsStart>(
+      'dufs_start',
+    );
+    final stop = library.lookupFunction<DufsStopNative, DufsStop>('dufs_stop');
+    final running = library.lookupFunction<DufsIsRunningNative, DufsIsRunning>(
+      'dufs_is_running',
+    );
+    _lib = library;
+    _start = start;
+    _stop = stop;
+    _isRunning = running;
   }
 
   /// Start the dufs server with an argv array.

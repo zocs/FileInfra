@@ -54,7 +54,10 @@ void main() {
       '$platform uses its default port and preserves explicit ports',
       () async {
         debugDefaultTargetPlatformOverride = platform;
-        final expected = platform == TargetPlatform.macOS ? 5010 : 5000;
+        final expected =
+            platform == TargetPlatform.macOS || platform == TargetPlatform.iOS
+            ? 5010
+            : 5000;
         expect(ServerConfig().port, expected);
         expect(ServerConfig.defaultConfig().port, expected);
         expect(ServerConfig.fromJson({}).port, expected);
@@ -101,6 +104,29 @@ void main() {
     });
     expect((await ServerConfig.load()).port, 5006);
   });
+
+  test(
+    'iOS migrates legacy 5000 once and preserves a later custom choice',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      SharedPreferences.setMockInitialValues({
+        'server_config': jsonEncode({'port': 5000, 'path': '/share'}),
+      });
+      final config = await ServerConfig.load();
+      expect(config.port, 5010);
+      expect(config.path, '/share');
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('ios_default_port_migrated'), isTrue);
+      expect(
+        (jsonDecode(prefs.getString('server_config')!) as Map)['port'],
+        5010,
+      );
+      await prefs.setString('server_config', jsonEncode({'port': 5006}));
+      expect((await ServerConfig.load()).port, 5006);
+      await prefs.setString('server_config', jsonEncode({'port': 5000}));
+      expect((await ServerConfig.load()).port, 5000);
+    },
+  );
 
   test(
     'wrong field type defaults that field and preserves valid settings',

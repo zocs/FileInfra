@@ -1,7 +1,6 @@
 # Changelog / 更新日志
 
-> 所有版本均可在 [GitHub Releases](https://github.com/zocs/fileinfra/releases) 下载。
-> All versions available at [GitHub Releases](https://github.com/zocs/fileinfra/releases).
+> Published versions / 已发布版本：[GitHub Releases](https://github.com/zocs/FileInfra/releases)。
 
 ## [Unreleased]
 
@@ -9,15 +8,23 @@
 
 **中文：**
 
-- macOS 默认文件服务端口改为 5010，避免与控制中心／AirPlay 接收功能常用的 5000 冲突；其他平台默认仍为 5000。首次更新启动时迁移 macOS 旧默认端口，保留手动设置的其他端口；迁移只执行一次，之后明确选择 5000 仍会保留。
-- macOS 使用原生红黄绿窗口按钮，移除 Windows 风格的自绘按钮；补齐 CocoaPods 插件集成、文件选择权限，并让 ad-hoc 签名版本使用登录 Keychain 保存凭据。
-- 修复 macOS 缓存目录尚未创建时，dufs 无法打开日志文件而导致服务启动失败的问题。增加平台默认端口、迁移、缓存目录和原生窗口／Keychain 回归验证。
+- macOS/iOS 默认文件服务端口统一为 **5010**；避开 macOS 控制中心／AirPlay 常用的 5000，其他平台保持 5000。
+- Apple 平台旧默认 5000 一次性迁移到 5010；5006 等自定义端口保留，工具页通常使用 7010。
+- macOS 改用原生红黄绿窗口按钮，修复文件选择权限、凭据存储和缓存目录缺失导致的服务启动失败。
+- iOS 实验版采用静态链接 FFI，模拟器前台文件传输、剪贴板和启停已验证；最低 iOS 15。无签名应用仍需真机、签名和后台行为验证。
+- 关于区域提供 StoreKit 2 一次性咖啡赞助方案：无订阅、不解锁功能，价格由 Apple 返回。App Store Connect 商品与签名配置仍需完成；GitHub macOS ZIP 隐藏内购入口。
+- 不可用目录不会被替换为父目录，取消或关闭页面后返回保持原分享设置；运行中明确提示修改需要重启。
+- 精简中英文 README，更新实际应用的双语截图。
 
 **English:**
 
-- macOS now defaults to file-server port 5010 to avoid the usual Control Center/AirPlay Receiver conflict on 5000. Other platforms retain 5000. The first updated launch migrates the old macOS default while preserving other custom ports; migration runs once, so a later explicit choice of 5000 is retained.
-- macOS uses native traffic-light window controls. Completed CocoaPods plugin integration, added the file-picker entitlement, and configured ad-hoc builds to store credentials in the login Keychain.
-- Fixed server startup failing when the macOS cache directory did not yet exist and dufs could not create its log file. Added platform-port, migration, cache-directory and native window/Keychain verification.
+- macOS/iOS now default to **5010**, avoiding macOS Control Center/AirPlay's usual 5000 listener. Other platforms keep 5000.
+- Apple-platform defaults migrate once from 5000 to 5010, preserving custom ports such as 5006. Tools normally uses 7010.
+- Native macOS traffic-light controls replace the custom buttons. Fixed file-picker permissions, credential storage, and server startup when the cache directory is missing.
+- Experimental iOS uses static FFI. Foreground simulator transfers, clipboard and restarts are verified; minimum iOS is 15. Signed devices and background behavior remain unverified.
+- About offers a StoreKit 2 one-time coffee support flow with Apple prices, no subscription and no feature unlock. Products/signing still need App Store Connect setup; GitHub macOS ZIPs hide purchases.
+- Unavailable folders never fall back to sharing their parent. Cancelled/disposed picker results preserve the previous share, and the running UI explains that changes require a restart.
+- Shorter bilingual READMEs and current English/Chinese app screenshots.
 
 ## [v0.5.13](https://github.com/zocs/fileinfra/releases/tag/v0.5.13) (2026-11-09)
 

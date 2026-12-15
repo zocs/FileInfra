@@ -1,0 +1,6 @@
+// Link the native file server into the app; iOS cannot spawn child processes.
+FILEINFRA_NATIVE_CORE_DIR[sdk=iphoneos*] = $(PROJECT_DIR)/Native/device
+FILEINFRA_NATIVE_CORE_DIR[sdk=iphonesimulator*] = $(PROJECT_DIR)/Native/simulator
+// A simulator build follows the development host, not the device architecture.
+ARCHS[sdk=iphonesimulator*] = $(NATIVE_ARCH_ACTUAL)
+OTHER_LDFLAGS = $(inherited) -force_load "$(FILEINFRA_NATIVE_CORE_DIR)/libdufs-$(CURRENT_ARCH).a" -Wl,-export_dynamic -Wl,-u,_dufs_start -Wl,-u,_dufs_stop -Wl,-u,_dufs_is_running -liconv -framework CoreFoundation -framework Security

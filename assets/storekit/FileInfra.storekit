@@ -1,0 +1,62 @@
+{
+  "identifier": "B4457092-4487-4B61-85A7-97E3C6832FA9",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "1",
+      "localizations": [
+        {
+          "description": "Optional one-time support for FileInfra.",
+          "displayName": "Small coffee",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "cc.merr.fileinfra.coffee.small",
+      "referenceName": "Small coffee",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "2",
+      "localizations": [
+        {
+          "description": "Optional one-time support for FileInfra.",
+          "displayName": "Large coffee",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "cc.merr.fileinfra.coffee.medium",
+      "referenceName": "Large coffee",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "3",
+      "localizations": [
+        {
+          "description": "Optional one-time support for FileInfra.",
+          "displayName": "Coffee and a snack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "cc.merr.fileinfra.coffee.large",
+      "referenceName": "Coffee and a snack",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

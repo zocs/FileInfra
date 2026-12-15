@@ -3,8 +3,8 @@
 # Usage: bash scripts/build_dufs.sh <platform>
 #   platform: android-arm64 | android-arm | android-x86_64 | linux-x86_64 | linux-arm64 | windows-x86_64 | macos-arm64 | macos-x86_64 | ios-arm64
 #
-# Builds dufs as a cdylib (shared library) for FFI embedding in Flutter.
-# The output is a .so / .dll / .dylib that exposes dufs_start / dufs_stop / dufs_is_running.
+# Builds a shared library on desktop/Android and a static library on iOS.
+# All variants expose dufs_start / dufs_stop / dufs_is_running for Dart FFI.
 set -euo pipefail
 
 DUFS_VERSION="8e8cce6a260a86748e6066352eba8face004155e"
@@ -281,29 +281,36 @@ XEOF
     echo "Built: ${OUTPUT_DIR}/libdufs-macos-x86_64.dylib ($(du -h "${OUTPUT_DIR}/libdufs-macos-x86_64.dylib" | cut -f1))"
     ;;
 
-  ios-arm64)
-    # iOS doesn't support cdylib — build as binary (subprocess approach)
-    RUST_TARGET="aarch64-apple-ios"
-    FRAMEWORKS_DIR="${PROJECT_DIR}/ios/Frameworks"
-
+  ios-arm64|ios-simulator-arm64|ios-simulator-x86_64)
+    # iOS apps cannot spawn a bundled server executable. Link the C ABI
+    # into Runner instead; device and simulator libraries are distinct.
+    case "$PLATFORM" in
+      ios-arm64)
+        RUST_TARGET="aarch64-apple-ios"; IOS_ARCH="arm64"
+        IOS_SDK="iphoneos"; IOS_VARIANT="device" ;;
+      ios-simulator-arm64)
+        RUST_TARGET="aarch64-apple-ios-sim"; IOS_ARCH="arm64"
+        IOS_SDK="iphonesimulator"; IOS_VARIANT="simulator" ;;
+      ios-simulator-x86_64)
+        RUST_TARGET="x86_64-apple-ios"; IOS_ARCH="x86_64"
+        IOS_SDK="iphonesimulator"; IOS_VARIANT="simulator" ;;
+    esac
     ensure_rust_target
-    # --no-default-features drops dufs's only default feature: tls.
-    # Since dufs v0.46.0, tls pulls rustls's aws-lc-rs provider (aws-lc-sys C
-    # objects), whose cmake build targets the host SDK's min iOS (26.5) while
-    # rustc links for arm64-apple-ios10.0.0 — the mix fails with undefined
-    # arm64 symbols. FileInfra never passes --tls-cert/--tls-key, so nothing is
-    # lost. Revisit if the HTTPS roadmap item lands (fix aws-lc's
-    # IPHONEOS_DEPLOYMENT_TARGET, or pin the ring provider in the fork).
-    cargo build --locked --release --no-default-features --target "$RUST_TARGET"
-
-    mkdir -p "$FRAMEWORKS_DIR"
-    cp "target/${RUST_TARGET}/release/dufs" "${FRAMEWORKS_DIR}/dufs"
-    echo "Built: ${FRAMEWORKS_DIR}/dufs"
+    export IPHONEOS_DEPLOYMENT_TARGET=15.0
+    export SDKROOT="$(xcrun --sdk "$IOS_SDK" --show-sdk-path)"
+    # Only the library target overrides crate-type; dependency builds and
+    # the literal source/lockfile pin remain unchanged. FileInfra uses HTTP.
+    cargo rustc --locked --lib --release --no-default-features \
+      --target "$RUST_TARGET" --crate-type staticlib
+    NATIVE_DIR="${PROJECT_DIR}/ios/Native/${IOS_VARIANT}"
+    mkdir -p "$NATIVE_DIR"
+    cp "target/${RUST_TARGET}/release/libdufs.a" "${NATIVE_DIR}/libdufs-${IOS_ARCH}.a"
+    echo "Built: ${NATIVE_DIR}/libdufs-${IOS_ARCH}.a"
     ;;
 
   *)
     echo "Unknown platform: $PLATFORM"
-    echo "Supported: android-arm64, android-arm, android-x86_64, linux-x86_64, linux-arm64, windows-x86_64, macos-arm64, macos-x86_64, ios-arm64"
+    echo "Supported: android-arm64, android-arm, android-x86_64, linux-x86_64, linux-arm64, windows-x86_64, macos-arm64, macos-x86_64, ios-arm64, ios-simulator-arm64, ios-simulator-x86_64"
     exit 1
     ;;
 esac

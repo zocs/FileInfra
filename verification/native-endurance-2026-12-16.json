@@ -1,0 +1,256 @@
+{
+  "pid": 18245,
+  "status": "passed",
+  "requested_seconds": 14520.0,
+  "cycles": 485,
+  "elapsed_seconds": 14520.03,
+  "samples": [
+    {
+      "cycle": 1,
+      "rss_kib": 27876,
+      "open_fds": 7
+    },
+    {
+      "cycle": 10,
+      "rss_kib": 24216,
+      "open_fds": 7
+    },
+    {
+      "cycle": 20,
+      "rss_kib": 24724,
+      "open_fds": 7
+    },
+    {
+      "cycle": 30,
+      "rss_kib": 24948,
+      "open_fds": 7
+    },
+    {
+      "cycle": 40,
+      "rss_kib": 17236,
+      "open_fds": 7
+    },
+    {
+      "cycle": 50,
+      "rss_kib": 17544,
+      "open_fds": 7
+    },
+    {
+      "cycle": 60,
+      "rss_kib": 17768,
+      "open_fds": 7
+    },
+    {
+      "cycle": 70,
+      "rss_kib": 17868,
+      "open_fds": 7
+    },
+    {
+      "cycle": 80,
+      "rss_kib": 17888,
+      "open_fds": 7
+    },
+    {
+      "cycle": 90,
+      "rss_kib": 16688,
+      "open_fds": 7
+    },
+    {
+      "cycle": 100,
+      "rss_kib": 17380,
+      "open_fds": 7
+    },
+    {
+      "cycle": 110,
+      "rss_kib": 17708,
+      "open_fds": 7
+    },
+    {
+      "cycle": 120,
+      "rss_kib": 17632,
+      "open_fds": 7
+    },
+    {
+      "cycle": 130,
+      "rss_kib": 17872,
+      "open_fds": 7
+    },
+    {
+      "cycle": 140,
+      "rss_kib": 17944,
+      "open_fds": 7
+    },
+    {
+      "cycle": 150,
+      "rss_kib": 18048,
+      "open_fds": 7
+    },
+    {
+      "cycle": 160,
+      "rss_kib": 18032,
+      "open_fds": 7
+    },
+    {
+      "cycle": 170,
+      "rss_kib": 17988,
+      "open_fds": 7
+    },
+    {
+      "cycle": 180,
+      "rss_kib": 18148,
+      "open_fds": 7
+    },
+    {
+      "cycle": 190,
+      "rss_kib": 18188,
+      "open_fds": 7
+    },
+    {
+      "cycle": 200,
+      "rss_kib": 18276,
+      "open_fds": 7
+    },
+    {
+      "cycle": 210,
+      "rss_kib": 18300,
+      "open_fds": 7
+    },
+    {
+      "cycle": 220,
+      "rss_kib": 18340,
+      "open_fds": 7
+    },
+    {
+      "cycle": 230,
+      "rss_kib": 18396,
+      "open_fds": 7
+    },
+    {
+      "cycle": 240,
+      "rss_kib": 18472,
+      "open_fds": 7
+    },
+    {
+      "cycle": 250,
+      "rss_kib": 14244,
+      "open_fds": 7
+    },
+    {
+      "cycle": 260,
+      "rss_kib": 15244,
+      "open_fds": 7
+    },
+    {
+      "cycle": 270,
+      "rss_kib": 15592,
+      "open_fds": 7
+    },
+    {
+      "cycle": 280,
+      "rss_kib": 15740,
+      "open_fds": 7
+    },
+    {
+      "cycle": 290,
+      "rss_kib": 15900,
+      "open_fds": 7
+    },
+    {
+      "cycle": 300,
+      "rss_kib": 15988,
+      "open_fds": 7
+    },
+    {
+      "cycle": 310,
+      "rss_kib": 16040,
+      "open_fds": 7
+    },
+    {
+      "cycle": 320,
+      "rss_kib": 16016,
+      "open_fds": 7
+    },
+    {
+      "cycle": 330,
+      "rss_kib": 16016,
+      "open_fds": 7
+    },
+    {
+      "cycle": 340,
+      "rss_kib": 16112,
+      "open_fds": 7
+    },
+    {
+      "cycle": 350,
+      "rss_kib": 16180,
+      "open_fds": 7
+    },
+    {
+      "cycle": 360,
+      "rss_kib": 16184,
+      "open_fds": 7
+    },
+    {
+      "cycle": 370,
+      "rss_kib": 16192,
+      "open_fds": 7
+    },
+    {
+      "cycle": 380,
+      "rss_kib": 16200,
+      "open_fds": 7
+    },
+    {
+      "cycle": 390,
+      "rss_kib": 16204,
+      "open_fds": 7
+    },
+    {
+      "cycle": 400,
+      "rss_kib": 16212,
+      "open_fds": 7
+    },
+    {
+      "cycle": 410,
+      "rss_kib": 16212,
+      "open_fds": 7
+    },
+    {
+      "cycle": 420,
+      "rss_kib": 16232,
+      "open_fds": 7
+    },
+    {
+      "cycle": 430,
+      "rss_kib": 16272,
+      "open_fds": 7
+    },
+    {
+      "cycle": 440,
+      "rss_kib": 16296,
+      "open_fds": 7
+    },
+    {
+      "cycle": 450,
+      "rss_kib": 16296,
+      "open_fds": 7
+    },
+    {
+      "cycle": 460,
+      "rss_kib": 16304,
+      "open_fds": 7
+    },
+    {
+      "cycle": 470,
+      "rss_kib": 16372,
+      "open_fds": 7
+    },
+    {
+      "cycle": 480,
+      "rss_kib": 16372,
+      "open_fds": 7
+    }
+  ],
+  "failures": [],
+  "port": 62167
+}

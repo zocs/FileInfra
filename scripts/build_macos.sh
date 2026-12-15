@@ -6,9 +6,9 @@
 #
 # `flutter build macos --release` already produces a universal (arm64 + x86_64)
 # app; libdufs.dylib is the only per-architecture piece, so each zip pairs the
-# same universal app with the matching dufs library. On an Apple Silicon host
-# (CI: macos-latest) the x86_64 dufs library is cross-compiled — no Intel
-# runner is needed.
+# same universal app with the matching dufs library. Apple's SDK supports
+# cross-compiling the native core in either direction.
+# CI currently uses Intel runners; native Apple Silicon execution is separate.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

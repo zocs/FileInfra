@@ -13,15 +13,20 @@ class ServerConfig {
   );
   static const _authStorageKey = 'server_auth';
   static const _macosPortMigrationKey = 'macos_default_port_migrated';
+  static const _iosPortMigrationKey = 'ios_default_port_migrated';
 
-  /// macOS Control Center commonly occupies 5000 for AirPlay Receiver.
+  /// Apple platforms share 5010; macOS Control Center commonly occupies 5000.
   static int get defaultPort =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.macOS ? 5010 : 5000;
+      !kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.macOS ||
+              defaultTargetPlatform == TargetPlatform.iOS)
+      ? 5010
+      : 5000;
 
   /// 分享目录路径
   String path;
 
-  /// 监听端口：macOS 默认 5010，其他平台默认 5000。
+  /// 监听端口：macOS/iOS 默认 5010，其他平台默认 5000。
   int port;
 
   /// 允许上传
@@ -184,11 +189,12 @@ class ServerConfig {
       debugPrint('server_config load failed, falling back to defaults: $e');
     }
     final config = json != null ? ServerConfig.fromJson(json) : ServerConfig();
-    if (!kIsWeb &&
-        defaultTargetPlatform == TargetPlatform.macOS &&
-        prefs != null) {
+    if (!kIsWeb && defaultPort == 5010 && prefs != null) {
+      final migrationKey = defaultTargetPlatform == TargetPlatform.iOS
+          ? _iosPortMigrationKey
+          : _macosPortMigrationKey;
       try {
-        if (prefs.get(_macosPortMigrationKey) != true) {
+        if (prefs.get(migrationKey) != true) {
           if (json?['port'] == 5000) {
             config.port = defaultPort;
             // Preserve all stored fields, including unmigrated credentials.
@@ -198,10 +204,10 @@ class ServerConfig {
             );
           }
           // Run once, so a later explicit choice of 5000 remains a user choice.
-          await prefs.setBool(_macosPortMigrationKey, true);
+          await prefs.setBool(migrationKey, true);
         }
       } catch (e) {
-        debugPrint('macOS default port migration skipped: $e');
+        debugPrint('Apple default port migration skipped: $e');
       }
     }
     final legacyValue = json?['auth'];
