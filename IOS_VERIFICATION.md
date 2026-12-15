@@ -2,7 +2,7 @@
 
 Developed and verified on `work/ios-simulator`, based on the 0.5.14 release
 candidate. The final code passed all required CI jobs and is integrated
-into the 0.5.14 candidate.
+into the 0.5.14 candidate and main through merged PRs #2 and #1.
 
 ## Implementation
 

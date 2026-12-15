@@ -60,15 +60,15 @@
 
 ## v0.5.14 准备记录（2026-12-16）
 
-最新正式版本仍为 v0.5.13；本次尚未合并或发布新 tag。
+最新正式版本仍为 v0.5.13；本次 PR #1、#2 已合并到 main，尚未发布新 tag。
 
 | 检查 | 实际状态 |
 |---|---|
-| 发布候选 | `0.5.14+59`，`release/v0.5.14`，草稿 PR #1 |
+| 发布候选 | `0.5.14+59`，已合并 PR #1、#2，main 包含验证后的 Apple 开发改动 |
 | 发布 CI | [49627841885](https://github.com/zocs/FileInfra/actions/runs/49627841885)，原始运行 8 项成功、最小化测试超时；修正后的 [49639531519](https://github.com/zocs/FileInfra/actions/runs/49639531519) 必需 9/9 成功 |
-| 草稿附件 | 已下载并上传 19 个 CI 包及 checksums.txt；20 个附件的 GitHub SHA-256 与本地一致；ARM64 macOS 附件待 CI 完成 |
+| 草稿附件 | 已下载并上传最终 CI 的 20 个包及 checksums.txt；21 个附件的 GitHub SHA-256 与本地一致，包含 ARM64 macOS 与静态 FFI iOS 包 |
 | 下载的 Intel macOS 包 | 签名、架构、真实窗口启动、认证 GET/PUT/MOVE/COPY 与三次重启通过 |
-| iOS 开发 | 独立 `work/ios-simulator` / 草稿 PR #2；静态 FFI、模拟器前台传输、无签名 ARM64 app 构建通过 |
+| iOS 开发 | PR #2 已合并；静态 FFI、模拟器前台传输、无签名 ARM64 app 构建通过，最新可交互模拟器应用已安装启动 |
 | 开发回归 | 静态分析无问题；173 Flutter 测试成功，1 跳过；28 Python 测试成功，1 跳过 |
 | 文档与展示 | 中英文 README 重写；六张实际模拟器截图及 iOS metadata；变更代码审查报告和 ROADMAP 更新 |
 | 内购 | 本机 StoreKitTest 阻塞；GitHub Apple runner 实际执行 1 项、0 失败，三个商品和重复购买通过；正式商品、签名与 Sandbox/TestFlight 待验证 |

@@ -2,7 +2,7 @@
 
 ## Current Status (2026-12-16)
 
-Latest published release remains [**v0.5.13**](https://github.com/zocs/FileInfra/releases/tag/v0.5.13), build **58**. Version **0.5.14+59** is a release candidate with macOS fixes, native window controls and default port 5010. Its PR and release remain drafts while required CI completes. Historical 0.5.13 verification and delivery evidence is retained in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Latest published release remains [**v0.5.13**](https://github.com/zocs/FileInfra/releases/tag/v0.5.13), build **58**. Version **0.5.14+59** is integrated into main with macOS fixes, iOS static sharing, Apple default port 5010, optional StoreKit support and current bilingual documentation. All nine final CI jobs passed, along with the 4h02m endurance run. PRs #1 and #2 are merged; the formal release remains a draft with twenty packages and checksums prepared. Historical 0.5.13 evidence is retained in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
 Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64 compat targets glibc 2.27, while normal x64/ARM64 packages declare actual ELF dependencies. macOS targets 13.0 and uses ad-hoc signatures without Developer ID/notarization. iOS is an experimental unsigned build. F-Droid preparation exists, but submission is postponed.
 
