@@ -1,6 +1,6 @@
 name: file_infra
 description: "FileInfra - 多端文件快速分发工具。轻点一下，文件分享即刻在线。"
-version: 0.5.13+58
+version: 0.5.14+59
 license: MIT
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -70,6 +70,10 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # The native Apple projects use CocoaPods; several macOS plugins do not
+  # support Swift Package Manager yet. Keep plugin integration consistent.
+  config:
+    enable-swift-package-manager: false
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

@@ -139,7 +139,7 @@ class BuildDufsTest(unittest.TestCase):
         record = self.records()[-1]
         self.assertEqual(record["head"], self.first)
         self.assertEqual(record["source"], self.first_source)
-        self.assertEqual(Path(record["cwd"]).parent, self.checkout_temp)
+        self.assertEqual(Path(record["cwd"]).parent.resolve(), self.checkout_temp.resolve())
         symbolic = run("git", "-C", record["cwd"], "symbolic-ref", "-q", "HEAD", check=False)
         self.assertNotEqual(symbolic.returncode, 0, "SHA checkout should be detached")
 

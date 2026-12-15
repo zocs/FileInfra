@@ -1287,7 +1287,6 @@ class _HomePageState extends State<HomePage>
   /// IPv6 地址加方括号：http://[fe80::1]:5000
   String _formatHost(String ip) => ip.contains(':') ? '[$ip]' : ip;
 
-
   Widget _stat(
     BuildContext context,
     IconData icon,
@@ -1790,8 +1789,7 @@ class _HomePageState extends State<HomePage>
         child: Column(
           children: [
             if (Theme.of(context).platform == TargetPlatform.windows ||
-                Theme.of(context).platform == TargetPlatform.linux ||
-                Theme.of(context).platform == TargetPlatform.macOS)
+                Theme.of(context).platform == TargetPlatform.linux)
               _buildTitleBar(),
             Expanded(
               child: AnimatedSwitcher(

@@ -5,6 +5,20 @@
 
 ## [Unreleased]
 
+## [v0.5.14] (准备发布 / Pending release)
+
+**中文：**
+
+- macOS 默认文件服务端口改为 5010，避免与控制中心／AirPlay 接收功能常用的 5000 冲突；其他平台默认仍为 5000。首次更新启动时迁移 macOS 旧默认端口，保留手动设置的其他端口；迁移只执行一次，之后明确选择 5000 仍会保留。
+- macOS 使用原生红黄绿窗口按钮，移除 Windows 风格的自绘按钮；补齐 CocoaPods 插件集成、文件选择权限，并让 ad-hoc 签名版本使用登录 Keychain 保存凭据。
+- 修复 macOS 缓存目录尚未创建时，dufs 无法打开日志文件而导致服务启动失败的问题。增加平台默认端口、迁移、缓存目录和原生窗口／Keychain 回归验证。
+
+**English:**
+
+- macOS now defaults to file-server port 5010 to avoid the usual Control Center/AirPlay Receiver conflict on 5000. Other platforms retain 5000. The first updated launch migrates the old macOS default while preserving other custom ports; migration runs once, so a later explicit choice of 5000 is retained.
+- macOS uses native traffic-light window controls. Completed CocoaPods plugin integration, added the file-picker entitlement, and configured ad-hoc builds to store credentials in the login Keychain.
+- Fixed server startup failing when the macOS cache directory did not yet exist and dufs could not create its log file. Added platform-port, migration, cache-directory and native window/Keychain verification.
+
 ## [v0.5.13](https://github.com/zocs/fileinfra/releases/tag/v0.5.13) (2026-11-09)
 
 **中文：**

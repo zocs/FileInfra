@@ -96,6 +96,13 @@ Windows packages contain the x64 GUI. The current Flutter SDK has no Windows 32-
 3. Scan QR code or enter URL in browser (port required)
 4. Share files — done!
 
+The default file-server port is **5010 on macOS** and **5000 on other platforms**.
+macOS avoids port 5000 because Control Center's AirPlay Receiver commonly uses
+it. On the first launch after this update, a saved macOS port of 5000 migrates
+to 5010; custom ports such as 5006 are preserved. The tools page normally uses
+7010 with the macOS default. If a chosen port is busy, the app still tries the
+next available port and displays the actual address.
+
 While the server is running, open the separate **Tools** URL in the app to use the LAN clipboard and offline QR generator. The clipboard endpoint starts at the file-server port + 2000 (for example, file server `5000` → tools `7000`; it may move if that port is unavailable or unsafe for browsers). On Android, **Send clipboard** opens and focuses FileInfra before reading the device clipboard once; **Pull clipboard** writes shared text to the device. A Quick Settings tile can start or stop the last successfully started share, using its saved settings. A tile start runs the native file server; open FileInfra to restore its tools listener.
 
 > Clipboard content is shared with anyone who can reach the tools URL on your network. Do not put passwords, tokens, or other sensitive information on it.
@@ -215,7 +222,7 @@ A: No! Everything stays local. Transfers are device-to-device.
 - Windows: VS Build Tools 2022 (C++ workload)
 - Android: JDK 17, Android SDK and NDK (CI expects r29)
 - Linux: clang, lld, llvm, libgtk-3-dev
-- macOS: Xcode
+- macOS: full Xcode and CocoaPods
 
 ### Build
 
@@ -254,6 +261,9 @@ bash scripts/build_macos.sh x86_64
 
 Output: AppImage, deb, rpm, tar.gz (Linux) and zip (macOS).
 
+For local macOS setup, verification commands and the current Intel test results,
+see [MACOS_VERIFICATION.md](./MACOS_VERIFICATION.md).
+
 ### Local Docker Builds
 
 ```bash
@@ -267,7 +277,7 @@ bash scripts/docker_build_linux.sh x86_64
 Notes:
 - The Docker workflow currently supports Android and Linux x64 only.
 - Windows Docker packaging can be explored later.
-- macOS and iOS remain GitHub Actions-only because they require native Apple toolchains.
+- macOS and iOS builds require native Apple toolchains; macOS can also be built locally on a Mac with full Xcode and CocoaPods.
 - The Android Docker image generates `android/local.properties` inside the container so host SDK paths are not required.
 - Outputs land under `docker_build/`: `docker_build/android/outputs/apk/` (APKs) and `docker_build/linux/x86_64/outputs/packages/` (AppImage/deb/tar.gz).
 

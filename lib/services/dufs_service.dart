@@ -366,6 +366,15 @@ class DufsService extends ChangeNotifier {
     }
     final logFilePath = '${tmpDir.path}/fileinfra_dufs.log';
     try {
+      // On macOS path_provider can return the app's cache path before that
+      // directory exists. The native logger cannot create parent directories.
+      await tmpDir.create(recursive: true);
+      if (!_operationIsCurrent(
+        generation,
+        restoreGeneration: restoreGeneration,
+      )) {
+        return false;
+      }
       final logFile = await File(
         logFilePath,
       ).open(mode: FileMode.writeOnlyAppend);

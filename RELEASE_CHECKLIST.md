@@ -28,6 +28,7 @@
 ## 3. 文档
 
 - [ ] `CHANGELOG.md` 已添加 X.Y.Z 版本条目
+- [ ] 本次 `.github/release_notes/vX.Y.Z.md` 已整理完成，供发布 workflow 使用；保留平台默认端口及旧配置迁移说明
 - [ ] `README.md` / `README_zh.md` 截图/功能描述是否需要更新
 - [ ] `ROADMAP.md` 当前状态与实际 release 节奏一致
 - [ ] `PRIVACY.md`、fastlane 描述、发布说明与实际联网/权限/存储行为一致

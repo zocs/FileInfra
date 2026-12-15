@@ -10,5 +10,8 @@
 	     and Linux builds. -->
 	<key>com.apple.security.app-sandbox</key>
 	<false/>
+	<!-- file_picker checks this capability even for unsandboxed apps. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
 </dict>
 </plist>

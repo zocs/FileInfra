@@ -137,6 +137,28 @@ void main() {
     tester.view.reset();
   });
 
+  testWidgets('macOS uses native window controls without a custom title bar', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        HomePage(
+          config: ServerConfig.defaultConfig()..language = 'en',
+          themeMode: ThemeMode.system,
+          onThemeModeChanged: (_) {},
+          onColorChanged: (_) {},
+          onLanguageChanged: (_) {},
+        ),
+        platform: TargetPlatform.macOS,
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final label in ['Minimize', 'Toggle maximize / restore', 'Close']) {
+      expect(find.byTooltip(label), findsNothing);
+    }
+    expect(find.byIcon(Icons.swap_horiz), findsNothing);
+  });
+
   testWidgets('desktop window buttons have 48dp targets and labels', (
     tester,
   ) async {

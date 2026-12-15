@@ -439,6 +439,12 @@ jobs:
         run: bash scripts/build_macos.sh aarch64
       - name: Verify macOS ARM64 native FFI
         run: python3 scripts/verify_dufs_ffi.py build/macos/output/FileInfra.app/Contents/MacOS/libdufs.dylib
+      - name: Verify native macOS controls and capabilities
+        run: |
+          xcodebuild test -workspace macos/Runner.xcworkspace -scheme Runner \
+            -configuration Release -destination "platform=macOS,arch=$(uname -m)" \
+            -derivedDataPath build/macos/native-tests -parallel-testing-enabled NO \
+            -only-testing:RunnerTests
       - uses: actions/upload-artifact@v7
         with:
           name: macos-arm64

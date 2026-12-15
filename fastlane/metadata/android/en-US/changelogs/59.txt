@@ -1,0 +1,1 @@
+Improved startup log handling and configuration loading. macOS now uses native window controls, fixes folder selection and credential storage, and defaults to port 5010 to avoid AirPlay conflicts. Existing custom ports are preserved.

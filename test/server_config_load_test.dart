@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:file_infra/models/server_config.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,7 +39,67 @@ void main() {
   });
 
   tearDown(() {
+    debugDefaultTargetPlatformOverride = null;
     binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
+  });
+
+  for (final platform in [
+    TargetPlatform.macOS,
+    TargetPlatform.windows,
+    TargetPlatform.linux,
+    TargetPlatform.android,
+    TargetPlatform.iOS,
+  ]) {
+    test(
+      '$platform uses its default port and preserves explicit ports',
+      () async {
+        debugDefaultTargetPlatformOverride = platform;
+        final expected = platform == TargetPlatform.macOS ? 5010 : 5000;
+        expect(ServerConfig().port, expected);
+        expect(ServerConfig.defaultConfig().port, expected);
+        expect(ServerConfig.fromJson({}).port, expected);
+        expect(ServerConfig.fromJson({'port': -1}).port, expected);
+        expect(ServerConfig(port: 5006).port, 5006);
+        expect(ServerConfig.fromJson({'port': 5006}).port, 5006);
+        expect((await ServerConfig.load()).port, expected);
+      },
+    );
+  }
+
+  test(
+    'macOS migrates the old default once without losing stored settings',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      failWrite = true;
+      SharedPreferences.setMockInitialValues({
+        'server_config': jsonEncode({
+          'port': 5000,
+          'path': '/share',
+          'setupDone': true,
+          'auth': 'legacy:password',
+        }),
+      });
+      final config = await ServerConfig.load();
+      expect(config.port, 5010);
+      expect(config.path, '/share');
+      expect(config.setupDone, isTrue);
+      expect(config.auth, 'legacy:password');
+      final prefs = await SharedPreferences.getInstance();
+      final stored = jsonDecode(prefs.getString('server_config')!) as Map;
+      expect(stored['port'], 5010);
+      expect(stored['auth'], 'legacy:password');
+      expect(prefs.getBool('macos_default_port_migrated'), isTrue);
+      await prefs.setString('server_config', jsonEncode({'port': 5000}));
+      expect((await ServerConfig.load()).port, 5000);
+    },
+  );
+
+  test('macOS preserves a saved custom port during migration', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    SharedPreferences.setMockInitialValues({
+      'server_config': jsonEncode({'port': 5006}),
+    });
+    expect((await ServerConfig.load()).port, 5006);
   });
 
   test(
