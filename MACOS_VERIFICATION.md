@@ -126,3 +126,9 @@ The iPhone 17 Pro simulator (iOS 26.5) booted in about 26 seconds. Initial
 system processes were CPU-heavy; they settled while swap stayed at zero.
 The iOS simulator build was paused during its first Flutter SDK download to
 prioritize the GitHub CI and release preparation requested by the user.
+
+The first release-branch CI run, 49604375050, passed Android, Windows, all
+Linux variants and analysis/regressions. All three Apple jobs were cancelled
+before receiving a runner: GitHub reported ARM64 hosted-runner capacity
+constraints. CI now uses macOS 15 ARM64 with Xcode 26.3 for the ARM64 app,
+and macOS 26 Intel runners for Intel macOS and iOS builds.
