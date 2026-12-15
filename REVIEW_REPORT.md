@@ -60,6 +60,9 @@ re-audited; generated lockfiles and integration references were checked.
   three dufs FFI symbols present. macOS release app also built successfully.
 - The latest macOS Intel ZIP passed architecture, signature, framework
   symlink and resource-seal checks after a real ZIP extraction round trip.
+- Downloaded release CI's Intel ZIP also passed signature/architecture,
+  real-window startup and authenticated native transfers/restarts. Uploaded
+  draft-release packages and checksums match GitHub's server SHA-256 values.
 - Latest packaged macOS app passed the real-window smoke check and native
   GET/PUT/MOVE/COPY with three restarts. A separate 128 MiB transfer check
   passed full-file hashing, HEAD, Unicode/empty files, 64 range downloads

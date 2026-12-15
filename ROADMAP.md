@@ -1,10 +1,25 @@
 # FileInfra Roadmap
 
-## Current Status (2026-11-09)
+## Current Status (2026-12-16)
 
-Latest published release: [**v0.5.13**](https://github.com/zocs/FileInfra/releases/tag/v0.5.13), project build **58**. Two complete maintained-source reviews and subsequent focused fixes are complete. The tested dufs 0.47 fork/upstream merge and FileInfra changes are merged; [branch CI](https://github.com/zocs/FileInfra/actions/runs/42529814093) passed all nine required jobs, and [tag CI](https://github.com/zocs/FileInfra/actions/runs/42531076830) passed all ten build/test/release jobs. The requested Windows x64, Linux x64 compat AppImage/deb and Android arm64 ZIP was delivered to the user's LAN service and fully verified by length and SHA-256 at 07:01 Asia/Shanghai, before the 07:15 target.
+Latest published release remains [**v0.5.13**](https://github.com/zocs/FileInfra/releases/tag/v0.5.13), build **58**. Version **0.5.14+59** is a release candidate with macOS fixes, native window controls and default port 5010. Its PR and release remain drafts while required CI completes. Historical 0.5.13 verification and delivery evidence is retained in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
 Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64 compat targets glibc 2.27, while normal x64/ARM64 packages declare actual ELF dependencies. macOS targets 13.0 and uses ad-hoc signatures without Developer ID/notarization. iOS is an experimental unsigned build. F-Droid preparation exists, but submission is postponed.
+
+### Apple-platform development
+
+- [x] Verify local Intel macOS build, file/folder sharing, native controls and port migration.
+- [x] Replace iOS child-process startup with static FFI; build Intel simulator and unsigned ARM64 device apps for iOS 15+.
+- [x] Verify authenticated simulator transfers, tools clipboard, three restarts and released-port rebind.
+- [x] Add StoreKit 2 consumable support UI with Apple prices, verified results and cancellation/pending handling.
+- [x] Review all changed first-party code/configuration; pass 169 Flutter tests and 28 script tests with platform skips.
+- [x] Rewrite both READMEs and capture six actual English/Chinese simulator screenshots.
+- [ ] Complete the running 4h02m native endurance test and record final results.
+- [ ] Complete CI, including native StoreKit testing on a supported Apple host; local Reims-go StoreKitTest is blocked.
+- [ ] Validate signed iPhone, external Files permissions after relaunch and background/screen-lock behavior.
+- [ ] Configure App Store Connect products, agreements and signing; validate Mac App Store sandbox/folder access.
+
+See [iOS verification](IOS_VERIFICATION.md), [review report](REVIEW_REPORT.md) and [StoreKit setup](STOREKIT_SETUP.md). Development is on `work/ios-simulator`, separate from the release candidate.
 
 ### v0.5.x Released
 - [x] **v0.5.1** (2026-08-22): full code review batch, Android quick-settings tile, notification enhancements
@@ -76,7 +91,8 @@ Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64
 | macOS distribution trust | Low | Ad-hoc signed and package-checked; no Developer ID/notarization or real-device validation |
 | Android 16 KB-page devices | Medium | Unverified; preserve recorded API 24/4 KB compatibility constraints pending both device classes |
 | Windows 32-bit x86 GUI | Limitation | Unsupported by current Flutter SDK; released GUI is x64 |
-| iOS file-server runtime | Experimental | Unsigned compile artifact; installation/process execution unverified |
+| iOS file-server runtime | Experimental | Static FFI and foreground transfers verified in simulator; signed device/external folder/background behavior pending |
+| Apple support purchases | Pending validation | UI/native implementation exists; StoreKitTest blocked locally, App Store Connect and signed sandbox testing pending |
 | `withValues(alpha:)` requires Flutter 3.27+ | Low | Current version OK |
 | NSIS `OutFile` order fragile | Low | Commented, don't touch without CI smoke |
 | Linux tray left-click no signal | Low | Design decision, documented in handoff #10 |
