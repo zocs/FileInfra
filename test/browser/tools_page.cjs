@@ -84,9 +84,24 @@ async function main() {
       document.activeElement === input && input.getBoundingClientRect().height > 0), true,
       'The manual copy field is visible and focused');
     assert.match(await page.$eval('#copy-status', status => status.textContent), /手动复制/);
-    await page.keyboard.down('Control');
-    await page.keyboard.press('KeyC');
-    await page.keyboard.up('Control');
+    const copyModifier = process.platform === 'darwin' ? 'Meta' : 'Control';
+    await page.keyboard.down(copyModifier);
+    if (process.platform === 'darwin') {
+      // macOS headless Chromium needs the native editing command supplied
+      // with the shortcut event. It copies the field's actual selection.
+      const session = await page.createCDPSession();
+      await session.send('Input.dispatchKeyEvent', {
+        type: 'keyDown', key: 'c', code: 'KeyC', modifiers: 4,
+        commands: ['copy'],
+      });
+      await session.send('Input.dispatchKeyEvent', {
+        type: 'keyUp', key: 'c', code: 'KeyC', modifiers: 4,
+      });
+      await session.detach();
+    } else {
+      await page.keyboard.press('KeyC');
+    }
+    await page.keyboard.up(copyModifier);
     assert.equal(await page.evaluate(() => window.nativeClipboard.readText()), text,
       'A manual copy gesture preserves the trailing newline');
 

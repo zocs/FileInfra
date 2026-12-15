@@ -33,15 +33,20 @@ void main() async {
     // Fallback already covered by `appVersion = '0.0.0'` initializer.
   }
 
-  // Desktop: frameless window + system tray
+  // macOS uses its native title bar and traffic lights; other desktops use
+  // the custom title bar in HomePage.
   if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
     await windowManager.ensureInitialized();
-    const windowOptions = WindowOptions(
-      size: Size(420, 740),
-      minimumSize: Size(360, 600),
+    final windowOptions = WindowOptions(
+      size: const Size(420, 740),
+      minimumSize: const Size(360, 600),
       backgroundColor: Colors.transparent,
       skipTaskbar: false,
-      titleBarStyle: TitleBarStyle.hidden,
+      title: 'FileInfra',
+      titleBarStyle: Platform.isMacOS
+          ? TitleBarStyle.normal
+          : TitleBarStyle.hidden,
+      windowButtonVisibility: true,
     );
     await windowManager.waitUntilReadyToShow(windowOptions, () async {
       await windowManager.setPreventClose(true);
@@ -68,7 +73,8 @@ class FileInfraApp extends StatefulWidget {
   State<FileInfraApp> createState() => _FileInfraAppState();
 }
 
-class _FileInfraAppState extends State<FileInfraApp> with TrayListener, WindowListener {
+class _FileInfraAppState extends State<FileInfraApp>
+    with TrayListener, WindowListener {
   late ThemeMode _themeMode;
   late String _colorScheme;
   late String _language;

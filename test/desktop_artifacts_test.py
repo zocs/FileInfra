@@ -18,6 +18,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -42,6 +43,7 @@ def write(path, content, executable=False):
         path.chmod(0o755)
 
 
+@unittest.skipUnless(sys.platform.startswith("linux"), "Linux ELF linker and packaging tools required")
 class LinuxPackagingTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="fi-linux-package-test-")
@@ -315,6 +317,7 @@ set(AOT_LIBRARY "${CMAKE_BINARY_DIR}/payload/aot" PARENT_SCOPE)
         self.assertNotEqual(result.returncode, 0, result.stdout)
 
 
+@unittest.skipUnless(sys.platform.startswith("linux"), "Linux AppImage library resolution required")
 class AppImageDufsStagingTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

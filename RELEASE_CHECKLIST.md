@@ -28,6 +28,7 @@
 ## 3. 文档
 
 - [ ] `CHANGELOG.md` 已添加 X.Y.Z 版本条目
+- [ ] 本次 `.github/release_notes/vX.Y.Z.md` 已整理完成，供发布 workflow 使用；保留平台默认端口及旧配置迁移说明
 - [ ] `README.md` / `README_zh.md` 截图/功能描述是否需要更新
 - [ ] `ROADMAP.md` 当前状态与实际 release 节奏一致
 - [ ] `PRIVACY.md`、fastlane 描述、发布说明与实际联网/权限/存储行为一致
@@ -56,6 +57,23 @@
 - [ ] 测试安装：Android 升级安装、Windows 覆盖安装
 - [ ] 若本次用户要求 LAN 交付，按指定平台打 ZIP、附校验值和架构说明，上传指定 FileInfra 服务并核对远端长度/哈希
 - [ ] 发布、上传与后续审查修复结果写回所有当前文档；如有未完成项，记录具体原因与下一步
+
+## v0.5.14 准备记录（2026-12-16）
+
+最新正式版本仍为 v0.5.13；本次尚未合并或发布新 tag。
+
+| 检查 | 实际状态 |
+|---|---|
+| 发布候选 | `0.5.14+59`，`release/v0.5.14`，草稿 PR #1 |
+| 发布 CI | [49627841885](https://github.com/zocs/FileInfra/actions/runs/49627841885)，原始运行 8 项成功、最小化测试超时；修正后的 [49639531519](https://github.com/zocs/FileInfra/actions/runs/49639531519) 必需 9/9 成功 |
+| 草稿附件 | 已下载并上传 19 个 CI 包及 checksums.txt；20 个附件的 GitHub SHA-256 与本地一致；ARM64 macOS 附件待 CI 完成 |
+| 下载的 Intel macOS 包 | 签名、架构、真实窗口启动、认证 GET/PUT/MOVE/COPY 与三次重启通过 |
+| iOS 开发 | 独立 `work/ios-simulator` / 草稿 PR #2；静态 FFI、模拟器前台传输、无签名 ARM64 app 构建通过 |
+| 开发回归 | 静态分析无问题；173 Flutter 测试成功，1 跳过；28 Python 测试成功，1 跳过 |
+| 文档与展示 | 中英文 README 重写；六张实际模拟器截图及 iOS metadata；变更代码审查报告和 ROADMAP 更新 |
+| 内购 | 本机 StoreKitTest 阻塞；GitHub Apple runner 实际执行 1 项、0 失败，三个商品和重复购买通过；正式商品、签名与 Sandbox/TestFlight 待验证 |
+| 最终 Apple 开发 CI | [49653061873](https://github.com/zocs/FileInfra/actions/runs/49653061873) 必需 9/9 成功，五项 macOS 原生权限／窗口测试通过 |
+| 持续稳定性 | 实际 14,520.03 秒，485 次循环，0 失败，描述符始终为 7；见 STABILITY_VERIFICATION.md |
 
 ## v0.5.13 执行记录（2026-11-09）
 

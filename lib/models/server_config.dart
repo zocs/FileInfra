@@ -6,13 +6,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// 服务器配置数据模型
 /// 包含 dufs 服务启动所需的全部参数
 class ServerConfig {
-  static const _secureStorage = FlutterSecureStorage();
+  // Ad-hoc macOS builds use the login Keychain. The Data Protection Keychain
+  // requires a development identity and access-group entitlements.
+  static const _secureStorage = FlutterSecureStorage(
+    mOptions: MacOsOptions(useDataProtectionKeyChain: false),
+  );
   static const _authStorageKey = 'server_auth';
+  static const _macosPortMigrationKey = 'macos_default_port_migrated';
+  static const _iosPortMigrationKey = 'ios_default_port_migrated';
+
+  /// Apple platforms share 5010; macOS Control Center commonly occupies 5000.
+  static int get defaultPort =>
+      !kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.macOS ||
+              defaultTargetPlatform == TargetPlatform.iOS)
+      ? 5010
+      : 5000;
 
   /// 分享目录路径
   String path;
 
-  /// 监听端口，默认 5000
+  /// 监听端口：macOS/iOS 默认 5010，其他平台默认 5000。
   int port;
 
   /// 允许上传
@@ -74,7 +88,7 @@ class ServerConfig {
 
   ServerConfig({
     this.path = '',
-    this.port = 5000,
+    int? port,
     this.allowUpload = false,
     this.allowDelete = false,
     this.allowSearch = false,
@@ -94,7 +108,7 @@ class ServerConfig {
     this.preferredAddress,
     this.customColor = 0xFFFF6B5A,
     this.notifClipboard = true,
-  });
+  }) : port = port ?? defaultPort;
 
   /// 转为 JSON Map
   Map<String, dynamic> toJson() => {
@@ -152,8 +166,8 @@ class ServerConfig {
   }
 
   static int _jsonPort(Map<String, dynamic> json) {
-    final port = _jsonValue(json, 'port', 5000);
-    return port >= 1 && port <= 65535 ? port : 5000;
+    final port = _jsonValue(json, 'port', defaultPort);
+    return port >= 1 && port <= 65535 ? port : defaultPort;
   }
 
   /// 从 SharedPreferences 加载配置。
@@ -175,6 +189,27 @@ class ServerConfig {
       debugPrint('server_config load failed, falling back to defaults: $e');
     }
     final config = json != null ? ServerConfig.fromJson(json) : ServerConfig();
+    if (!kIsWeb && defaultPort == 5010 && prefs != null) {
+      final migrationKey = defaultTargetPlatform == TargetPlatform.iOS
+          ? _iosPortMigrationKey
+          : _macosPortMigrationKey;
+      try {
+        if (prefs.get(migrationKey) != true) {
+          if (json?['port'] == 5000) {
+            config.port = defaultPort;
+            // Preserve all stored fields, including unmigrated credentials.
+            await prefs.setString(
+              'server_config',
+              jsonEncode({...json!, 'port': config.port}),
+            );
+          }
+          // Run once, so a later explicit choice of 5000 remains a user choice.
+          await prefs.setBool(migrationKey, true);
+        }
+      } catch (e) {
+        debugPrint('Apple default port migration skipped: $e');
+      }
+    }
     final legacyValue = json?['auth'];
     final legacyAuth = legacyValue is String ? legacyValue : null;
     String? secureAuth;

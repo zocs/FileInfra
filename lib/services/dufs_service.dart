@@ -14,8 +14,7 @@ import 'dufs_ffi.dart';
 import 'clipboard_service.dart';
 
 /// Whether to use FFI (in-process) instead of spawning dufs as child process.
-/// Desktop platforms (Linux/macOS/Windows) use FFI to avoid AppImage sandbox,
-/// antivirus interception, and orphan process issues.
+/// Desktop platforms load a shared library; iOS links the core statically.
 bool get _isAndroid =>
     !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
@@ -23,8 +22,10 @@ bool get _isIOS => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
 bool get _useFfi =>
     !_isAndroid &&
-    !_isIOS &&
-    (Platform.isLinux || Platform.isMacOS || Platform.isWindows);
+    (Platform.isLinux ||
+        Platform.isMacOS ||
+        Platform.isWindows ||
+        Platform.isIOS);
 
 class DufsService extends ChangeNotifier {
   static const _ch = MethodChannel(kMethodChannel);
@@ -36,7 +37,7 @@ class DufsService extends ChangeNotifier {
   Future<void> _toolsTransition = Future<void>.value();
   Future<void>? _stopTransition;
 
-  DufsService() {
+  DufsService({DufsFfi? ffi}) : _dufsFfi = ffi ?? DufsFfi() {
     if (_isAndroid) {
       _nativeChannelOwner = this;
       _ch.setMethodCallHandler(_handleNativeCall);
@@ -101,11 +102,7 @@ class DufsService extends ChangeNotifier {
   /// 无界增长（F3 的 Dart 侧缓解；dufs 以追加模式写，截断后继续从 0 写）。
   static const _kMaxLogBytes = 16 * 1024 * 1024;
 
-  final DufsFfi _dufsFfi = DufsFfi();
-  Process? _process;
-
-  /// iOS 子进程退出码；startServer 的 300ms 等待后非空即视为启动失败。
-  int? _processExitCode;
+  final DufsFfi _dufsFfi;
   bool _isRunning = false;
 
   /// 重入守卫：_isRunning 要到启动链尾段才置位，resume 恢复与用户点击
@@ -365,7 +362,17 @@ class DufsService extends ChangeNotifier {
       return false;
     }
     final logFilePath = '${tmpDir.path}/fileinfra_dufs.log';
+    String? availableLogPath = logFilePath;
     try {
+      // On macOS path_provider can return the app's cache path before that
+      // directory exists. The native logger cannot create parent directories.
+      await tmpDir.create(recursive: true);
+      if (!_operationIsCurrent(
+        generation,
+        restoreGeneration: restoreGeneration,
+      )) {
+        return false;
+      }
       final logFile = await File(
         logFilePath,
       ).open(mode: FileMode.writeOnlyAppend);
@@ -380,14 +387,17 @@ class DufsService extends ChangeNotifier {
       } finally {
         await logFile.close();
       }
-    } catch (_) {}
+    } catch (e) {
+      availableLogPath = null;
+      _log('Transfer log unavailable; file sharing can continue: $e');
+    }
     if (!_operationIsCurrent(
       generation,
       restoreGeneration: restoreGeneration,
     )) {
       return false;
     }
-    _logFilePath = logFilePath;
+    _logFilePath = availableLogPath;
     _logFilePosition = 0;
     _logFileRemainder = '';
     return true;
@@ -559,11 +569,8 @@ class DufsService extends ChangeNotifier {
           return;
         }
         _nativeGeneration = info['generation'] as int?;
-      } else if (_isIOS) {
-        // iOS: start dufs as child process (not signed for FFI)
-        await _startDufsProcess(config, actualPort, generation);
       } else {
-        // Desktop (Linux/macOS/Windows): use FFI
+        // Desktop shared library or the statically linked iOS core.
         await _startDufsFfi(config, actualPort, generation);
       }
 
@@ -725,13 +732,18 @@ class DufsService extends ChangeNotifier {
   ) async {
     if (!_operationIsCurrent(generation)) return;
     if (!_dufsFfi.isLoaded) {
-      final libPath = await resolveDufsLibPath();
-      if (!_operationIsCurrent(generation)) {
-        await discardResolvedDufsLibPath(libPath);
-        return;
+      if (_isIOS) {
+        _log('Loading statically linked iOS dufs core');
+        _dufsFfi.loadProcess();
+      } else {
+        final libPath = await resolveDufsLibPath();
+        if (!_operationIsCurrent(generation)) {
+          await discardResolvedDufsLibPath(libPath);
+          return;
+        }
+        _log('Loading dufs FFI library: $libPath');
+        _dufsFfi.load(libPath);
       }
-      _log('Loading dufs FFI library: $libPath');
-      _dufsFfi.load(libPath);
     }
     final args = _buildArgs(config, port);
     final argv = ['dufs', ...args];
@@ -815,74 +827,6 @@ class DufsService extends ChangeNotifier {
     return false;
   }
 
-  // ==================== Start dufs process (iOS) ====================
-  Future<void> _startDufsProcess(
-    ServerConfig config,
-    int port,
-    int generation,
-  ) async {
-    if (!_operationIsCurrent(generation)) return;
-    final exeDir = File(Platform.resolvedExecutable).parent.path;
-    final binPath = p.join(exeDir, 'dufs');
-    if (!await File(binPath).exists()) {
-      if (!_operationIsCurrent(generation)) return;
-      throw Exception(_t('srv.dufsMissing', {'path': binPath}));
-    }
-    if (!_operationIsCurrent(generation)) return;
-    final args = _buildArgs(config, port);
-    final workDir = config.shareSingleFile
-        ? p.dirname(config.path)
-        : config.path;
-    _log('dufs: $binPath ${_redactedArgs(args).join(' ')}');
-    final proc = await Process.start(binPath, args, workingDirectory: workDir);
-    if (!_operationIsCurrent(generation)) {
-      proc.kill();
-      try {
-        await proc.exitCode.timeout(const Duration(seconds: 2));
-      } catch (_) {
-        proc.kill(ProcessSignal.sigkill);
-      }
-      return;
-    }
-    _process = proc;
-    _processExitCode = null;
-    // 监听子进程退出：秒死（参数错/端口被抢）要在 UI 标记失败，运行中死掉
-    // 要收回"运行中"状态——否则界面对着一个死 URL 显示在线。
-    proc.exitCode.then((code) => _onProcessDied(proc, code));
-    proc.stdout.listen((d) {
-      final line = String.fromCharCodes(d).trim();
-      _log('out: $line');
-      _trackActivity(line);
-    });
-    proc.stderr.listen((d) {
-      final line = String.fromCharCodes(d).trim();
-      _log('err: $line');
-      _trackActivity(line);
-    });
-    await Future.delayed(const Duration(milliseconds: 300));
-    if (!_operationIsCurrent(generation)) return;
-    if (_processExitCode != null) {
-      throw Exception(
-        _t('srv.exitedDuringStart', {'code': '$_processExitCode'}),
-      );
-    }
-    // 长验证（TCP + HTTP）不在启动路径阻塞——UI 已翻转，由后台
-    // [_verifyServerAsync] 完成，失败再回滚。这里只兜底秒死。
-  }
-
-  void _onProcessDied(Process proc, int code) {
-    if (_process != proc) return;
-    _process = null;
-    _processExitCode = code;
-    if (!_isRunning) return;
-    _error = _t('srv.exitedUnexpectedly', {'code': '$code'});
-    ++_startGeneration;
-    _clearRunningState();
-    unawaited(_stopTools());
-    _log('dufs process died unexpectedly (code $code)');
-    _notifyState();
-  }
-
   /// 解析 dufs 输出行，更新请求计数和日志列表。
   ///
   /// Returns true if state changed but does NOT notify — callers batch a single
@@ -904,12 +848,6 @@ class DufsService extends ChangeNotifier {
       }
     }
     return true;
-  }
-
-  /// Ingest one line and notify immediately. Used by the iOS stdout/stderr
-  /// stream path, where lines arrive one at a time anyway.
-  void _trackActivity(String line) {
-    if (_ingestLine(line)) _notifyState();
   }
 
   Future<String?> _probeReadable(ServerConfig c) =>
@@ -1120,14 +1058,6 @@ class DufsService extends ChangeNotifier {
       // shutdown. _resolvePort on next start handles any leftover
       // TIME_WAIT gracefully.
       await Future.delayed(const Duration(milliseconds: 100));
-    } else if (_process != null) {
-      // Process mode (iOS): kill child process
-      _process!.kill();
-      try {
-        await _process!.exitCode.timeout(const Duration(seconds: 2));
-      } catch (_) {}
-      _process = null;
-      _processExitCode = null;
     }
     if (_isAndroid) {
       await _ch
@@ -1320,10 +1250,6 @@ class DufsService extends ChangeNotifier {
         _dufsFfi.stop();
       } catch (_) {}
     }
-    try {
-      _process?.kill();
-    } catch (_) {}
-    _process = null;
     _clearRunningState();
     unawaited(_stopTools());
     super.dispose();

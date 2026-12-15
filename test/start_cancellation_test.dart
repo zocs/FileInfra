@@ -18,6 +18,38 @@ void main() {
   });
   tearDown(() => debugDefaultTargetPlatformOverride = null);
   test(
+    'startup creates a missing app cache directory for the native logger',
+    () async {
+      final root = await Directory.systemTemp.createTemp('fi-missing-cache-');
+      final cache = Directory('${root.path}/cache/cc.merr.fileinfra');
+      final service = DufsService();
+      binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (_) async => cache.path,
+      );
+      try {
+        expect(await cache.exists(), isFalse);
+        // No share selected: startup prepares the real log before validation,
+        // without requiring the native core in flutter_tester.
+        await service.startServer(ServerConfig());
+        final log = File('${cache.path}/fileinfra_dufs.log');
+        expect(await cache.exists(), isTrue);
+        expect(await log.exists(), isTrue);
+        expect(await log.readAsString(), isEmpty);
+        expect(service.isRunning, isFalse);
+        expect(service.error, isNotNull);
+      } finally {
+        await service.stopServer();
+        service.dispose();
+        binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          null,
+        );
+        await root.delete(recursive: true);
+      }
+    },
+  );
+  test(
     'stop during a failed port probe cancels further cleanup and port notices',
     () async {
       final directory = await Directory.systemTemp.createTemp(

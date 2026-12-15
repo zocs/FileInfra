@@ -75,9 +75,14 @@ void main() {
     final dufsPort = dummy.port;
 
     // 占用 dufsPort + portOffset（剪贴板首选端口）
-    final blocker = await HttpServer.bind(InternetAddress.loopbackIPv4, dufsPort + ClipboardService.portOffset);
+    // Match the service's wildcard listener. macOS can bind a wildcard socket
+    // alongside a loopback socket on the same port.
+    final blocker = await HttpServer.bind(InternetAddress.anyIPv4, dufsPort + ClipboardService.portOffset);
+    addTearDown(() => blocker.close(force: true));
+    addTearDown(() => dummy.close(force: true));
 
     final svc = ClipboardService();
+    addTearDown(svc.stop);
     await svc.start(dufsPort);
     // 首选端口被占，应退到 +1
     expect(svc.isRunning, isTrue);
@@ -108,11 +113,14 @@ void main() {
     // 占满 dufsPort+portOffset 起的全部 10 个候选端口。
     final blockers = <HttpServer>[];
     for (var i = 0; i <= ClipboardService.maxBump; i++) {
-      final s = await HttpServer.bind(InternetAddress.loopbackIPv4, dufsPort + ClipboardService.portOffset + i);
+      final s = await HttpServer.bind(InternetAddress.anyIPv4, dufsPort + ClipboardService.portOffset + i);
       blockers.add(s);
+      addTearDown(() => s.close(force: true));
     }
+    addTearDown(() => dummy.close(force: true));
 
     final svc = ClipboardService();
+    addTearDown(svc.stop);
     await svc.start(dufsPort);
     expect(svc.isRunning, isFalse);
     expect(svc.port, isNull);

@@ -53,6 +53,8 @@ class _HomePageState extends State<HomePage>
   Timer? _portSaveDebounce;
 
   AppLocalizations get l10n => AppLocalizations(_config.language);
+  String get _pickerFailureMessage =>
+      l10n.t(Platform.isLinux ? 'home.pickDirFailed' : 'home.pickFailed');
 
   @override
   void initState() {
@@ -235,7 +237,7 @@ class _HomePageState extends State<HomePage>
       debugPrint('pickDirectory failed: $e');
       pickerFailed = true;
     }
-    if (result != null) {
+    if (result != null && result.isNotEmpty) {
       await _applyDirPath(result);
       return;
     }
@@ -244,16 +246,29 @@ class _HomePageState extends State<HomePage>
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.t('home.pickDirFailed'))));
+      ).showSnackBar(SnackBar(content: Text(_pickerFailureMessage)));
     }
   }
 
   Future<void> _applyDirPath(String path) async {
-    // 若 portal 返回文件路径而非目录（directory:true 被忽略），取父目录。
-    // 注意：这是兜底猜测，原生工具路径下通常不会触发。
-    final dir = await Directory(path).exists() ? path : p.dirname(path);
+    // Never broaden a selected share to its parent if it disappears or a
+    // picker returns a file instead of the requested folder.
+    if (path.isEmpty) return;
+    bool available;
+    try {
+      available = await Directory(path).exists();
+    } on FileSystemException {
+      available = false;
+    }
+    if (!mounted) return;
+    if (!available) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.t('home.dirUnavailable'))));
+      return;
+    }
     setState(() {
-      _config.path = dir;
+      _config.path = path;
       _config.shareSingleFile = false;
     });
     await _saveConfig();
@@ -329,9 +344,10 @@ class _HomePageState extends State<HomePage>
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(l10n.t('home.pickDirFailed'))));
+      ).showSnackBar(SnackBar(content: Text(_pickerFailureMessage)));
       return;
     }
+    if (!mounted) return;
     final pickedPath = picked?.path;
     if (pickedPath != null && pickedPath.isNotEmpty) {
       setState(() {
@@ -445,6 +461,9 @@ class _HomePageState extends State<HomePage>
 
   Widget _buildDirPicker() {
     final isSingleFile = _config.shareSingleFile;
+    final displayPath = Theme.of(context).platform == TargetPlatform.iOS
+        ? p.basename(_config.path)
+        : _config.path;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -476,7 +495,7 @@ class _HomePageState extends State<HomePage>
                             ? (isSingleFile
                                   ? l10n.t('home.selectFile')
                                   : l10n.t('home.selectDir'))
-                            : _config.path,
+                            : displayPath,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: _config.path.isEmpty
                               ? Theme.of(context).colorScheme.outline
@@ -1287,7 +1306,6 @@ class _HomePageState extends State<HomePage>
   /// IPv6 地址加方括号：http://[fe80::1]:5000
   String _formatHost(String ip) => ip.contains(':') ? '[$ip]' : ip;
 
-
   Widget _stat(
     BuildContext context,
     IconData icon,
@@ -1673,7 +1691,7 @@ class _HomePageState extends State<HomePage>
                 ),
                 _buildServerTransitionIndicator(),
                 // Restart hint
-                if (!service.isRunning && !_isServerTransitioning)
+                if (!_isServerTransitioning)
                   Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -1790,8 +1808,7 @@ class _HomePageState extends State<HomePage>
         child: Column(
           children: [
             if (Theme.of(context).platform == TargetPlatform.windows ||
-                Theme.of(context).platform == TargetPlatform.linux ||
-                Theme.of(context).platform == TargetPlatform.macOS)
+                Theme.of(context).platform == TargetPlatform.linux)
               _buildTitleBar(),
             Expanded(
               child: AnimatedSwitcher(
