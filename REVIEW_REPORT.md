@@ -60,6 +60,15 @@ re-audited; generated lockfiles and integration references were checked.
   three dufs FFI symbols present. macOS release app also built successfully.
 - The latest macOS Intel ZIP passed architecture, signature, framework
   symlink and resource-seal checks after a real ZIP extraction round trip.
+- Latest packaged macOS app passed the real-window smoke check and native
+  GET/PUT/MOVE/COPY with three restarts. A separate 128 MiB transfer check
+  passed full-file hashing, HEAD, Unicode/empty files, 64 range downloads
+  with eight clients, invalid-range rejection and ten stops during active
+  downloads. Its 232.3 MiB/s includes Python hashing/allocation and is a
+  loopback check, not an estimate of LAN throughput.
+- Endurance tooling now records the library SHA-256 and UTC start time,
+  validates descriptor sampling and avoids a negative wait at the duration
+  boundary. A ten-second accelerated script check passed with 21 cycles.
 - Four-hour native endurance test: running; final report will be recorded
   after its requested 14,520 seconds have actually elapsed.
 

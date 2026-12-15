@@ -3,6 +3,8 @@
 import argparse
 import base64
 import ctypes
+from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -27,13 +29,17 @@ def main():
     library = ctypes.CDLL(str(args.library.resolve()))
     library.dufs_start.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_char_p)]
     library.dufs_start.restype = ctypes.c_int
+    library.dufs_stop.argtypes = []
     library.dufs_stop.restype = None
+    library.dufs_is_running.argtypes = []
     library.dufs_is_running.restype = ctypes.c_int
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     authorization = 'Basic ' + base64.b64encode(b'verify:local-endurance').decode()
     started = time.monotonic()
     report = {'pid': os.getpid(), 'status': 'running', 'requested_seconds': args.seconds,
-              'cycles': 0, 'elapsed_seconds': 0, 'samples': [], 'failures': []}
+              'cycles': 0, 'elapsed_seconds': 0, 'samples': [], 'failures': [],
+              'started_utc': datetime.now(timezone.utc).isoformat(),
+              'library_sha256': hashlib.sha256(args.library.read_bytes()).hexdigest()}
 
     def save():
         report['elapsed_seconds'] = round(time.monotonic() - started, 2)
@@ -94,13 +100,15 @@ def main():
                 if report['cycles'] == 1 or report['cycles'] % 10 == 0:
                     rss = int(subprocess.check_output(['ps', '-o', 'rss=', '-p', str(os.getpid())], text=True).strip())
                     fds = subprocess.run(['lsof', '-p', str(os.getpid()), '-Ff'], capture_output=True, text=True)
+                    if fds.returncode:
+                        raise RuntimeError('could not sample open file descriptors: ' + fds.stderr.strip())
                     count = sum(line.startswith('f') and line[1:].isdigit() for line in fds.stdout.splitlines())
                     report['samples'].append({'cycle': report['cycles'], 'rss_kib': rss, 'open_fds': count})
                 save()
                 if time.monotonic() - started >= args.seconds:
                     break
-                time.sleep(min(max(0, args.interval - (time.monotonic() - before)),
-                               args.seconds - (time.monotonic() - started)))
+                time.sleep(max(0, min(args.interval - (time.monotonic() - before),
+                                     args.seconds - (time.monotonic() - started))))
             report['status'] = 'passed'
         except BaseException as error:
             report['status'] = 'failed'
