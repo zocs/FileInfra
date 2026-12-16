@@ -4,7 +4,7 @@
 
 ## [Unreleased]
 
-## [v0.5.14] (准备发布 / Pending release)
+## [v0.5.14](https://github.com/zocs/FileInfra/releases/tag/v0.5.14) (2026-12-16)
 
 **中文：**
 
