@@ -5,7 +5,13 @@
 工具页地址旁新增外部浏览器按钮；版本 0.5.15+60，静态分析无问题，
 179 项本地测试成功。五项新回归覆盖实际端口、IPv6、浏览器失败及缺少地址，
 现有小屏幕／无障碍／对比度检查通过。F-Droid 预检 28 PASS、1 WARN、0 FAIL。
-参见 verification/open-tools-0.5.15.md。标签 CI 与发布验证完成后补充结果。
+参见 verification/open-tools-0.5.15.md。
+
+v0.5.15 已于 2026-12-17 04:39:31 Asia/Shanghai 正式发布。
+[标签 CI 49886489945](https://github.com/zocs/FileInfra/actions/runs/49886489945)
+10/10 成功，五项 macOS 原生测试和一项 StoreKit 重复购买测试通过。
+已下载全部 21 个附件，大小与服务器 SHA-256 一致；20 个安装包平铺校验通过。
+真实 macOS 应用按钮唤起浏览器测试通过，正式 macOS／iOS 包版本为 0.5.15+60。
 
 每次发版先验证分支和产物，再合并并创建新的发布 tag。已发布 tag 不移动；发布后发现缺陷时提高 patch 版本和 build number。
 
