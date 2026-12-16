@@ -138,6 +138,53 @@ Builds:
     # 换大版本时需重新编译/检查三个 ABI，并另外记录设备兼容验证。
     ndk: r29
 
+  - versionName: 0.5.15
+    versionCode: 60
+    # Pin a previously published source commit to avoid a self-referencing SHA.
+    commit: 83a264503a26b0db0f55296434b48d5c4596d8e3  # source 0.5.15+60
+    sudo:
+      - apt-get update
+      # Native compilation needs a C toolchain. The 0.47 fork uses ring;
+      # CMake is retained for the wider native/Flutter build environment.
+      - apt-get install -y cmake build-essential
+    output: build/app/outputs/flutter-apk/app-release.apk
+    srclibs:
+      # 与 .github/workflows/build.yml 的 FLUTTER_VERSION 保持一致：F-Droid
+      # 构建用的版本必须和 CI 验证过的是同一个，否则等于拿未测过的工具链出包
+      # （handoff 里「本地 Flutter ≠ CI」踩过好几次）。
+      - flutter@3.47.0
+    prebuild:
+      # 与 CI 显式固定的 RUST_VERSION 对齐。
+      - curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain
+        1.99.1 --profile minimal --no-modify-path
+      - source "$HOME/.cargo/env"
+      # 三个 ABI 都要：`flutter build apk` 出的是 universal APK，缺哪个 ABI
+      # 的 libdufs.so，那个 ABI 的设备装上就是一句「dufs 服务组件缺失」。
+      - rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+      - export ANDROID_NDK_HOME="$$NDK$$"
+      - export PUB_CACHE="$(pwd)/.pub-cache"
+      - $$flutter$$/bin/flutter config --no-analytics
+      - $$flutter$$/bin/flutter pub get
+      - bash scripts/build_dufs.sh android-arm64
+      - bash scripts/build_dufs.sh android-arm
+      - bash scripts/build_dufs.sh android-x86_64
+    scanignore:
+      # libdufs.so / assets/dufs/* 都是 prebuild 阶段从源码编出来的，仓库里
+      # 不含任何预编译二进制（.gitignore 已挡），这里只是让扫描器别把构建
+      # 中间产物当成预编译件。
+      - android/app/src/main/jniLibs
+      - assets/dufs
+      - .pub-cache
+    build:
+      - export PUB_CACHE="$(pwd)/.pub-cache"
+      - export FILEINFRA_UNSIGNED_RELEASE=1
+      - $$flutter$$/bin/flutter build apk --release
+    # 与 CI 的 EXPECTED_NDK_MAJOR 一致。注意：真正保证老设备能加载的是
+    # scripts/build_dufs.sh 里强制的 -Wl,-z,max-page-size=0x1000 +
+    # --pack-dyn-relocs=none，CI 的 page-alignment guard 会校验；NDK 版本本身
+    # 换大版本时需重新编译/检查三个 ABI，并另外记录设备兼容验证。
+    ndk: r29
+
 # Default F-Droid signing uses a different certificate from GitHub APKs.
 # Developer-signature continuity requires reproducible upstream Binaries,
 # not merely the public AllowedAPKSigningKeys fingerprint.
@@ -145,5 +192,5 @@ Builds:
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 UpdateCheckData: 'pubspec.yaml|version:\s+[^\s+]+\+(\d+)|.|version:\s+([^\s+]+)\+'
-CurrentVersion: 0.5.14
-CurrentVersionCode: 59
+CurrentVersion: 0.5.15
+CurrentVersionCode: 60
