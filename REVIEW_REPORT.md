@@ -93,6 +93,10 @@ re-audited; generated lockfiles and integration references were checked.
 
 ## Remaining release limits
 
+Version 0.5.14 is published. Tag CI 49724414004 passed all ten jobs after
+retrying a DNS failure; all twenty-one published attachments match server
+SHA-256 and size. These results do not remove the device/store limits below.
+
 Native StoreKitTest execution reached the test but the Reims-go host returned
 `SKInternalErrorDomain Code=3` configuring its local store. Hosted XCTest also
 had an IDE-session connection problem. This is recorded as blocked, not a

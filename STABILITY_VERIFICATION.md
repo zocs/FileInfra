@@ -43,6 +43,10 @@ invalid-range rejection and ten stops during active downloads.
 - Twenty final CI packages plus checksums prepared in the draft release;
   all twenty-one server SHA-256 values match the downloaded files.
 
+The draft subsequently became the [published v0.5.14 release](https://github.com/zocs/FileInfra/releases/tag/v0.5.14)
+on 2026-12-17 Asia/Shanghai. Tag CI passed all ten jobs after a DNS retry;
+all twenty-one published attachments were downloaded and verified separately.
+
 ## 中文
 
 持续验证实际运行四小时两分钟，485 次启停／认证读写／删除／端口释放循环

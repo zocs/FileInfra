@@ -78,6 +78,16 @@
 | 最终 Apple 开发 CI | [49653061873](https://github.com/zocs/FileInfra/actions/runs/49653061873) 必需 9/9 成功，五项 macOS 原生权限／窗口测试通过 |
 | 持续稳定性 | 实际 14,520.03 秒，485 次循环，0 失败，描述符始终为 7；见 STABILITY_VERIFICATION.md |
 
+### v0.5.14 正式发布（2026-12-17）
+
+- 标签 v0.5.14 固定到 7776e79421145444d0215f9935cd05c18ee2b520，未移动或重建。
+- [标签 CI 49724414004](https://github.com/zocs/FileInfra/actions/runs/49724414004) 第二次运行 10/10 成功，包括自动 Release；首次失败仅为下载 dufs 时无法解析 github.com，重跑后通过。
+- 五项 macOS 原生窗口／权限测试、StoreKit 三个商品及重复购买测试实际通过。
+- [正式 Release](https://github.com/zocs/FileInfra/releases/tag/v0.5.14) 发布时间为 2026-12-17 02:48:09 Asia/Shanghai（UTC 2026-12-16 18:48:09）。
+- 已下载全部 21 个附件（20 个平台包及 checksums.txt）；大小与 GitHub SHA-256 全部一致，平铺校验文件检查全部通过。
+- 正式 macOS 两架构 ZIP 解压后签名与原生核心架构检查通过；Intel 核心另验证实际认证传输和三次重启。iOS ARM64 包包含三个静态 FFI 导出，最低 iOS 15。
+- iOS 真机／后台、原生 Apple Silicon 执行与正式 App Store 商品／签名／Sandbox/TestFlight 仍待验证。
+
 ## v0.5.13 执行记录（2026-11-09）
 
 以下是本次实际结果，上方仍作为以后发版的通用模板。

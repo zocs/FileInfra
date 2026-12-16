@@ -1,0 +1,117 @@
+{
+  "tag": "v0.5.14",
+  "source_commit": "7776e79421145444d0215f9935cd05c18ee2b520",
+  "published_at": "2026-12-16T18:48:09Z",
+  "url": "https://github.com/zocs/FileInfra/releases/tag/v0.5.14",
+  "ci_run": "https://github.com/zocs/FileInfra/actions/runs/49724414004",
+  "ci_attempt": 2,
+  "ci_jobs_passed": 10,
+  "verification": "All attachments downloaded; size and server SHA-256 matched; checksums.txt passed for all 20 packages",
+  "assets": [
+    {
+      "name": "checksums.txt",
+      "size": 2055,
+      "digest": "sha256:bfd9d3dbfde7dee20fa6f72ed35236e4a122d96721565efdc202a662a1a59455"
+    },
+    {
+      "name": "fileinfra-0.5.14-android-arm64.apk",
+      "size": 11685966,
+      "digest": "sha256:23df28f3a56d59c31301446a44edb3aa5832ca1f41d4d9d5d2a0df9b0af924da"
+    },
+    {
+      "name": "fileinfra-0.5.14-android-armv7.apk",
+      "size": 10919558,
+      "digest": "sha256:ff045a7cfbaecd806bcf330424dbba4ad5e12b879efe0eabb86bfecdc9b538df"
+    },
+    {
+      "name": "fileinfra-0.5.14-android-universal.apk",
+      "size": 31293638,
+      "digest": "sha256:43eb00a167ffb1b3fc63dcc936645c82acafc0b7e772c238b5820519c6ad2cc8"
+    },
+    {
+      "name": "fileinfra-0.5.14-android-x86_64.apk",
+      "size": 12009806,
+      "digest": "sha256:b61e382ffe09c83a5945aed25aeead06e6226b5cd61ae04fa6da574366c3ca71"
+    },
+    {
+      "name": "fileinfra-0.5.14-compat-linux-x86_64.AppImage",
+      "size": 20036088,
+      "digest": "sha256:1659c474c139497f3256882bc4475a14388e2be1b3e9752a0bad7c3b314923f4"
+    },
+    {
+      "name": "fileinfra-0.5.14-compat-linux-x86_64.deb",
+      "size": 9313444,
+      "digest": "sha256:83914903298bfe94e6b6f614bfaf01175d1da1285c21bc923e6a8b2299d8746f"
+    },
+    {
+      "name": "fileinfra-0.5.14-compat-linux-x86_64.tar.gz",
+      "size": 12410104,
+      "digest": "sha256:8cac29a2019e66d3edbe4bf8a4461234540c7aa42f6635e20fd92df431dd29ef"
+    },
+    {
+      "name": "FileInfra-0.5.14-ios-arm64.zip",
+      "size": 10474674,
+      "digest": "sha256:5344519e65644a3c137accfe583484db570715168926e03c7fc5525d201869d5"
+    },
+    {
+      "name": "fileinfra-0.5.14-linux-aarch64.AppImage",
+      "size": 20830728,
+      "digest": "sha256:6de212d74acf4d08c39174abd7518967dcea34d69d706e01cdb9f7c81c299e90"
+    },
+    {
+      "name": "fileinfra-0.5.14-linux-aarch64.deb",
+      "size": 9680606,
+      "digest": "sha256:37a4a7ff933a4340d4b274e7f1e14565ad22f635909cceb6cd24c13a3a0ad467"
+    },
+    {
+      "name": "fileinfra-0.5.14-linux-aarch64.rpm",
+      "size": 11821523,
+      "digest": "sha256:ffb97db5740ffd80cc58464fe0fc9f0bf5ba46a3a18f929ae9750467d4735936"
+    },
+    {
+      "name": "fileinfra-0.5.14-linux-aarch64.tar.gz",
+      "size": 11860642,
+      "digest": "sha256:a35f92fae1c7f883f749957bc82b3d66abd8a4d8ee2c8b8321f6a76fc7063a32"
+    },
+    {
+      "name": "fileinfra-0.5.14-linux-x86_64.AppImage",
+      "size": 23509496,
+      "digest": "sha256:a5a593a7fbe10365557c06fc3633ce2fe692a4eb298465803497f52013cf80c6"
+    },
+    {
+      "name": "fileinfra-0.5.14-linux-x86_64.deb",
+      "size": 10104950,
+      "digest": "sha256:a1820fbd012ea2b9a39aa2556827b94e53a6f5dbcec9dc5d2e20c7a129591ee5"
+    },
+    {
+      "name": "fileinfra-0.5.14-linux-x86_64.rpm",
+      "size": 10113180,
+      "digest": "sha256:98ecf5bdb622a592f2f0a8ad5e202137828e39db54bf6f568c02a2c618c96331"
+    },
+    {
+      "name": "fileinfra-0.5.14-linux-x86_64.tar.gz",
+      "size": 12407534,
+      "digest": "sha256:0c82fb96adf8fbf4812b16846ca2424a51f117572839d708c4dc0e1d581cf6a9"
+    },
+    {
+      "name": "FileInfra-0.5.14-macos-arm64.zip",
+      "size": 21069534,
+      "digest": "sha256:258b2d6c40fe96d617d7a6810f3a2e79bb41c11ff018bd736a803a1e69f93781"
+    },
+    {
+      "name": "FileInfra-0.5.14-macos-x64.zip",
+      "size": 21174571,
+      "digest": "sha256:6990a17043fa1667bd38817d25f5ff8ce5cd1a5b579fbff11e842a27bd775923"
+    },
+    {
+      "name": "fileinfra-0.5.14-windows-x64-setup.exe",
+      "size": 11939379,
+      "digest": "sha256:352049d94631e80f2d5b8374ae91a0b976566339a281cc02e77389ab058ba51b"
+    },
+    {
+      "name": "fileinfra-0.5.14-windows-x64.zip",
+      "size": 16171742,
+      "digest": "sha256:a997a3acb5af2ca12cf73f05dfd195d05840d1ce9bb1146e6efd0291b38d57f4"
+    }
+  ]
+}
