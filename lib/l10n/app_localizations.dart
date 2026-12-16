@@ -16,6 +16,8 @@ class AppLocalizations {
 
   static const Map<String, Map<String, String>> _translations = {
     'zh': {
+      'home.openTools': '打开工具页',
+      'home.openToolsFailed': '无法打开浏览器，请复制工具页地址后访问。',
       'home.dirUnavailable': '所选目录已不可用，请重新选择目录。',
       'home.pickFailed': '无法打开文件选择器，请重试或选择 FileInfra 可访问的位置。',
       'support.privacy':
@@ -167,6 +169,9 @@ class AppLocalizations {
       'help.tip2': '建议锁定 App 后台和调整省电策略为无限制，\n以保证传输稳定。',
     },
     'en': {
+      'home.openTools': 'Open tools page',
+      'home.openToolsFailed':
+          'Could not open the browser. Copy the tools address to open it manually.',
       'home.dirUnavailable':
           'The selected folder is unavailable. Please choose another folder.',
       'home.pickFailed':
@@ -345,6 +350,8 @@ class AppLocalizations {
           'Consider pinning the app to background and setting battery optimization to unrestricted,\nto keep transfers stable.',
     },
     'zhTW': {
+      'home.openTools': '開啟工具頁',
+      'home.openToolsFailed': '無法開啟瀏覽器，請複製工具頁位址後存取。',
       'home.dirUnavailable': '所選目錄已無法使用，請重新選擇目錄。',
       'home.pickFailed': '無法開啟檔案選擇器，請重試或選擇 FileInfra 可存取的位置。',
       'support.privacy':

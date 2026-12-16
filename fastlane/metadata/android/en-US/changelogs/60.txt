@@ -1,0 +1,1 @@
+Open the Tools page directly from the button beside its address, using your default browser. The actual address/port is used; browser launch failures show a message.

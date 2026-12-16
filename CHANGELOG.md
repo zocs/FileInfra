@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [v0.5.15](https://github.com/zocs/FileInfra/releases/tag/v0.5.15) (2026-12-17)
+
+- 工具页地址右侧新增“打开工具页”按钮，使用默认浏览器直接访问实际工具页地址；保留点击地址复制的行为。无法唤起浏览器时显示提示。
+- Added an **Open tools page** button beside the tools address. It opens the current tools URL in the default browser, including a fallback port. Address copying remains available, and launch failures show a message.
+
 ## [v0.5.14](https://github.com/zocs/FileInfra/releases/tag/v0.5.14) (2026-12-17)
 
 **中文：**

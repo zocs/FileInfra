@@ -27,7 +27,7 @@ Both devices need a route to each other: the same Wi-Fi, a hotspot or your own V
 
 - Share folders or files; allow uploads, deletion, search and archive downloads as needed.
 - Protect the file server with a username and password.
-- Exchange text on the separate **Tools** page and generate QR codes offline.
+- Open the separate **Tools** page from its address button to exchange text and generate QR codes offline.
 - Review transfer logs; choose English, 简体中文 or 繁體中文 and light/dark themes.
 - Use desktop drag-and-drop and tray controls, or Android notification and Quick Settings controls.
 

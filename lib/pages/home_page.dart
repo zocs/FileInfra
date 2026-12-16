@@ -9,6 +9,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:tray_manager/tray_manager.dart';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:path/path.dart' as p;
+import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../models/server_config.dart';
 import '../services/dufs_service.dart';
@@ -53,6 +54,24 @@ class _HomePageState extends State<HomePage>
   Timer? _portSaveDebounce;
 
   AppLocalizations get l10n => AppLocalizations(_config.language);
+
+  Future<void> _openTools(String address) async {
+    bool opened;
+    try {
+      opened = await launchUrl(
+        Uri.parse(address),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      opened = false;
+    }
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.t('home.openToolsFailed'))));
+    }
+  }
+
   String get _pickerFailureMessage =>
       l10n.t(Platform.isLinux ? 'home.pickDirFailed' : 'home.pickFailed');
 
@@ -973,43 +992,56 @@ class _HomePageState extends State<HomePage>
                       ),
                     ],
                   ),
-                  InkWell(
-                    onTap: () {
-                      Clipboard.setData(
-                        ClipboardData(text: service.clipboardUrl!),
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.t('home.copyUrl'))),
-                      );
-                    },
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 48),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              service.clipboardUrl!,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    decoration: TextDecoration.underline,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onPrimaryContainer,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            Clipboard.setData(
+                              ClipboardData(text: service.clipboardUrl!),
+                            );
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(l10n.t('home.copyUrl'))),
+                            );
+                          },
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    service.clipboardUrl!,
+                                    style: Theme.of(context).textTheme.bodySmall
+                                        ?.copyWith(
+                                          decoration: TextDecoration.underline,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onPrimaryContainer,
+                                        ),
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                              overflow: TextOverflow.ellipsis,
+                                ),
+                                const SizedBox(width: 4),
+                                Icon(
+                                  Icons.copy,
+                                  size: 14,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onPrimaryContainer,
+                                ),
+                              ],
                             ),
                           ),
-                          const SizedBox(width: 4),
-                          Icon(
-                            Icons.copy,
-                            size: 14,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onPrimaryContainer,
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
+                      IconButton(
+                        key: const ValueKey('open-tools-page'),
+                        icon: const Icon(Icons.open_in_browser, size: 20),
+                        tooltip: l10n.t('home.openTools'),
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                        onPressed: () => _openTools(service.clipboardUrl!),
+                      ),
+                    ],
                   ),
                 ],
               ),
