@@ -1,20 +1,23 @@
-🤖 **Automated build & release by GitHub Actions** | **此版本由 GitHub Actions 自动化构建并发布**
+## 安装说明
 
-> Native dufs binaries are compiled from pinned fork source. F-Droid preparation is separate; catalog submission remains postponed.
+- **Android**：不确定设备架构时，下载 universal APK。更新时请选择与之前相同的安装包类型。
+- **Windows**：下载 EXE 安装包，或解压 ZIP 直接运行。仅支持 64 位 Windows。
+- **Linux**：可选 AppImage、DEB 或压缩包。Ubuntu 18.04 等旧系统请选择文件名带 compat 的版本。
+- **macOS**：苹果芯片选 arm64，Intel 芯片选 x64，解压后打开 FileInfra.app。需要 macOS 13 或更新版本。
+- **iOS**：目前只提供开发用的应用包，不能像 IPA 一样直接安装到 iPhone。
 
-| Platform | Files | Status |
-|----------|-------|--------|
-| Android | universal `.apk`（全架构）+ 分架构 `.apk`（arm64-v8a / armeabi-v7a / x86_64） | ✅ |
-| Windows x64 | `.zip` (portable) + `.exe` (installer) | ✅ |
-| Linux x64 | `.AppImage` + `.deb` + `.tar.gz` | ✅ |
-| Linux x64 (compat) | `-compat` `.AppImage` + `.deb` + `.tar.gz` — for older distributions, including Ubuntu 18.04 (glibc 2.27+) / 面向较旧发行版，包括 Ubuntu 18.04（glibc 2.27+） | ✅ |
-| Linux ARM64 | `.AppImage` + `.deb` + `.tar.gz` | ✅ |
-| macOS ARM64 (Apple Silicon) | `.zip` (app bundle, macOS 13+) | ⚠️ ad-hoc 签名及 CI 校验；**未公证、未实机测试** |
-| macOS x64 (Intel) | `.zip` (app bundle, macOS 13+) | ⚠️ 本地 x86_64／CI 原生验证；**ad-hoc 签名、未公证** |
-| iOS arm64 | `.zip` (static FFI app bundle, no codesign) | ⚠️ 模拟器前台传输通过；**未签名、未真机测试** |
+macOS 下载包尚未通过 Apple 的公证，首次打开可能被系统拦截。确认下载来自本仓库后，可在终端执行 `xattr -cr FileInfra.app`，再打开应用。Intel 版已在本地环境测试；苹果芯片版还没有在对应设备上测试。
 
-> 🍎 macOS has no Developer ID signature or notarization. If Gatekeeper blocks a trusted download, extract it and run `xattr -cr FileInfra.app`. iOS is experimental: foreground simulator transfers/restarts pass, while signed-device and background operation remain unverified.
->
-> StoreKit tips passed local configuration testing in CI. App Store Connect products, agreements and signed Sandbox/TestFlight verification are still required; GitHub macOS ZIPs hide purchases. 内购本地测试已通过，正式商品、协议及签名测试仍待配置。
->
-> Windows GUI packages are x64; Flutter does not support Windows 32-bit x86. Linux AppImage/tar bundles require compatible system libraries and working EGL/GLES graphics drivers; `.deb` declares the runtime libraries and actual ELF dependency floor. SHA-256 checksums use the release filenames and can be checked after a flat download.
+iOS 已在模拟器里测试前台文件传输，真机安装和切到后台后的表现还需要测试。“请我喝杯咖啡”的正式收款也尚未开通，GitHub 下载的 macOS 版不会显示购买入口。
+
+## Installation
+
+- **Android:** choose the universal APK if you are unsure of your device architecture. Keep the same package type when updating.
+- **Windows:** use the EXE installer or extract the ZIP and run the app. Only 64-bit Windows is supported.
+- **Linux:** choose AppImage, DEB or an archive. For older systems such as Ubuntu 18.04, choose a file with compat in its name.
+- **macOS:** choose arm64 for Apple Silicon or x64 for Intel, then extract and open FileInfra.app. Requires macOS 13 or later.
+- **iOS:** the download is a development app bundle. It cannot be installed directly on an iPhone like an IPA.
+
+Apple has not notarized the macOS download, so it may be blocked on first launch. If you downloaded it from this repository, run `xattr -cr FileInfra.app` in Terminal and open it again. The Intel version has been tested locally; the Apple Silicon version still needs testing on an Apple Silicon device.
+
+iOS foreground transfers have been tested in the simulator. Installation on an iPhone and behavior after switching apps still need testing. Coffee purchases are not yet available for real payments, and the macOS download from GitHub hides the purchase button.
