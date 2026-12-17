@@ -1036,7 +1036,7 @@ class _HomePageState extends State<HomePage>
                       ),
                       IconButton(
                         key: const ValueKey('open-tools-page'),
-                        icon: const Icon(Icons.open_in_browser, size: 20),
+                        icon: const Icon(Icons.language, size: 24),
                         tooltip: l10n.t('home.openTools'),
                         color: Theme.of(context).colorScheme.onPrimaryContainer,
                         onPressed: () => _openTools(service.clipboardUrl!),

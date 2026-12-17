@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+- 工具页打开按钮改用更直观的地球图标，保留“打开工具页”提示和默认浏览器打开行为。
+- Use a globe icon for the tools browser button, preserving its tooltip and default-browser action.
+
 ## [v0.5.15](https://github.com/zocs/FileInfra/releases/tag/v0.5.15) (2026-12-17)
 
 - 工具页地址右侧新增“打开工具页”按钮，使用默认浏览器直接访问实际工具页地址；保留点击地址复制的行为。无法唤起浏览器时显示提示。
