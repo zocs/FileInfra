@@ -52,7 +52,7 @@
 - ✨ 新增 macOS Intel（x86_64）发布包 `FileInfra-*-macos-x64.zip`，与 Apple 芯片的 `-macos-arm64.zip` 并列。Flutter 的 macOS release 本就是 arm64 + x86_64 通用二进制，此前只有 libdufs.dylib 是 arm64 单架构；现在在同一 Apple 芯片 runner 上交叉编译 x86_64 版 dufs，打包时校验包内每个 Mach-O 都含目标架构。
 - 🐛 修复 `scripts/build_macos.sh x86_64` 必然失败的问题（查找 `libdufs-macos-x64.dylib`，而 `build_dufs.sh` 产出的是 `libdufs-macos-x86_64.dylib`）；未知架构参数直接报错，不再静默按 x86_64 构建；重复打包不再把 `.app` 套进旧 bundle。
 - 🐛 macOS 版不再启用 App Sandbox：沙盒下 release 包缺少 `network.server` 授权，内嵌 dufs 无法接受局域网连接，重启后也无权访问之前选择的共享目录。⚠️ 沙盒内保存过的设置不会迁移（需重新走一次向导）；仍需在真机上验证。
-- 📦 macOS 在放入 dylib 后重新进行 ad-hoc 签名并校验 bundle、库封装与 ZIP 解压后的签名，保留 framework 符号链接；最低版本设为 13.0，与内置 `objective_c.framework` 一致。未做 Developer ID 签名、公证或实机测试。
+- 📦 macOS 在放入 dylib 后重新进行 ad-hoc 签名并校验 bundle、库封装与 ZIP 解压后的签名，保留 framework 符号链接；最低版本设为 13.0，与内置 `objective_c.framework` 一致。尚未经过 Apple 签名验证或实机测试。
 - 📖 README 的 macOS 去隔离命令改为 `xattr -cr FileInfra.app`（与 Release 说明一致，`-d` 只处理 bundle 顶层）。
 
 **English:**
@@ -69,7 +69,7 @@
 - ✨ New macOS Intel (x86_64) release asset `FileInfra-*-macos-x64.zip`, alongside the Apple Silicon `-macos-arm64.zip`. Flutter's macOS release build was already a universal arm64 + x86_64 binary and only libdufs.dylib was arm64-only; dufs is now also cross-compiled for x86_64 on the same Apple Silicon runner, and packaging verifies that every Mach-O in the bundle contains the target architecture.
 - 🐛 Fixed `scripts/build_macos.sh x86_64` always failing (it looked for `libdufs-macos-x64.dylib` while `build_dufs.sh` writes `libdufs-macos-x86_64.dylib`); unknown arch arguments now error out instead of silently building x86_64, and re-running no longer nests the `.app` into the previous bundle.
 - 🐛 The macOS app no longer runs in the App Sandbox: the sandboxed release build lacked the `network.server` entitlement, so the embedded dufs could not accept LAN connections, nor reopen a previously chosen share directory after a relaunch. ⚠️ Settings saved inside the sandbox container are not migrated (the setup wizard runs again); still needs verification on a real Mac.
-- 📦 macOS is ad-hoc signed after staging the dylib, checks the bundle/library seal and signatures after ZIP extraction, and retains framework symlinks. The minimum is now macOS 13.0, matching the embedded `objective_c.framework`. Developer ID signing, notarization and device testing remain unavailable.
+- 📦 macOS is ad-hoc signed after staging the dylib, checks the bundle/library seal and signatures after ZIP extraction, and retains framework symlinks. The minimum is now macOS 13.0, matching the embedded `objective_c.framework`. Apple-verified developer signing and device testing remain unavailable.
 - 📖 README's macOS quarantine fix is now `xattr -cr FileInfra.app` (matching the release notes; `-d` only clears the bundle's top level).
 
 ## [v0.5.12](https://github.com/zocs/fileinfra/releases/tag/v0.5.12) (2026-10)

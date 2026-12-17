@@ -55,7 +55,7 @@ v0.5.15 已于 2026-12-17 04:39:31 Asia/Shanghai 正式发布。
 - [ ] `ROADMAP.md` 当前状态与实际 release 节奏一致
 - [ ] `PRIVACY.md`、fastlane 描述、发布说明与实际联网/权限/存储行为一致
 - [ ] `docs/` 的当前交接与历史报告追加真实跟进状态；历史证据保持可追溯
-- [ ] 公开说明简洁，技术变更放在 CHANGELOG；兼容性、Windows x86 缺口、macOS ad-hoc/未公证及 iOS 实验性状态准确
+- [ ] 公开说明简洁，技术变更放在 CHANGELOG；兼容性、Windows x86 缺口、macOS ad-hoc/尚未经过 Apple 签名验证及 iOS 实验性状态准确
 
 ## 4. Git
 
@@ -129,4 +129,4 @@ v0.5.15 已于 2026-12-17 04:39:31 Asia/Shanghai 正式发布。
 
 交付 ZIP SHA-256：`9cd6c8fdd79970d822b86ef639476fb553410fd6e90d8e61f4e1fab1f9ced02f`。
 
-Windows 32 位 x86 Flutter GUI 不受 SDK 支持，未提供此包。Android 16 KB 页设备、实际升级安装、Linux 实体桌面与 macOS 真机仍需另行验证；macOS 未做 Developer ID/公证，iOS 仅实验性无签名产物。这些范围没有以源码审查或 CI 编译替代实测。
+Windows 32 位 x86 Flutter GUI 不受 SDK 支持，未提供此包。Android 16 KB 页设备、实际升级安装、Linux 实体桌面与 macOS 真机仍需另行验证；macOS 未做 Apple 签名验证，iOS 仅实验性无签名产物。这些范围没有以源码审查或 CI 编译替代实测。

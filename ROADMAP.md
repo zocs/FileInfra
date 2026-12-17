@@ -4,7 +4,7 @@
 
 Latest published release is [**v0.5.16**](https://github.com/zocs/FileInfra/releases/tag/v0.5.16), build **61**. The tools browser button now uses a 24px globe icon. Analysis and 179 local tests passed; tag CI passed all ten build/test/release jobs. All twenty packages plus checksums were downloaded and verified. Release pages for 0.5.14–0.5.16 and the shared template now use plain bilingual installation guidance. Earlier Apple-platform and endurance evidence remains in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
-Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64 compat targets glibc 2.27, while normal x64/ARM64 packages declare actual ELF dependencies. macOS targets 13.0 and uses ad-hoc signatures without Developer ID/notarization. iOS is an experimental unsigned build. F-Droid preparation exists, but submission is postponed.
+Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64 compat targets glibc 2.27, while normal x64/ARM64 packages declare actual ELF dependencies. macOS targets 13.0 and uses ad-hoc signatures without Apple-verified developer signing. iOS is an experimental unsigned build. F-Droid preparation exists, but submission is postponed.
 
 ### Apple-platform development
 
@@ -89,7 +89,7 @@ See [iOS verification](IOS_VERIFICATION.md), [review report](REVIEW_REPORT.md), 
 |-------|----------|--------|
 | Android 10 scoped storage limits direct-path dir listing | Medium | Workaround: probe non-blocking + warning banner; user should pick internal public dir |
 | AppImage native-library staging | Medium | Private 0700 copies and ownership cleanup implemented; more distribution/device tests pending |
-| macOS distribution trust | Low | Ad-hoc signed and package-checked; no Developer ID/notarization or real-device validation |
+| macOS distribution trust | Low | Ad-hoc signed and package-checked; no Apple-verified developer signing or real-device validation |
 | Android 16 KB-page devices | Medium | Unverified; preserve recorded API 24/4 KB compatibility constraints pending both device classes |
 | Windows 32-bit x86 GUI | Limitation | Unsupported by current Flutter SDK; released GUI is x64 |
 | iOS file-server runtime | Experimental | Static FFI and foreground transfers verified in simulator; signed device/external folder/background behavior pending |

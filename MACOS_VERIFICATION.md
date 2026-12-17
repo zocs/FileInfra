@@ -99,7 +99,7 @@ session used a local Ruby startup script to set that maximum while keeping
 certificate verification enabled. This is a machine-specific workaround.
 
 Apple Silicon, macOS 13 and LAN access from another device remain unverified.
-The build is ad-hoc signed and not notarized. Release preparation uses a
+The build is ad-hoc signed and without an Apple-verified developer signature. Release preparation uses a
 separate branch and a draft release; it does not publish a release tag.
 
 ## Native performance probe (2026-12-16)

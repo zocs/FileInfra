@@ -38,7 +38,7 @@ Both devices need a route to each other: the same Wi-Fi, a hotspot or your own V
 | Windows x64 | setup .exe or portable .zip | Windows 10+; VC++ runtime included |
 | Android | universal or per-ABI .apk | Android 7+; keep the same APK variant when updating |
 | Linux x64 / ARM64 | .AppImage, .deb, .tar.gz | Desktop libraries required; x64 compat targets older systems |
-| macOS Intel / Apple Silicon | macos-x64.zip / macos-arm64.zip | macOS 13+; ad-hoc signed, not notarized |
+| macOS Intel / Apple Silicon | macos-x64.zip / macos-arm64.zip | macOS 13+; see the first-launch instructions below |
 | iOS | unsigned development app | iOS 15+; simulator foreground sharing verified; device testing pending |
 
 F-Droid metadata is prepared; the app is not listed yet. Flutter does not support Windows 32-bit x86.
@@ -53,12 +53,8 @@ FileInfra uses **HTTP** and listens on all IPv4 interfaces. Use a trusted networ
 
 - Android folder access: grant the requested all-files access in system settings.
 - Windows cannot connect: allow FileInfra through Windows Firewall.
-- macOS blocks a trusted release: extract it and run `xattr -cr FileInfra.app`.
+- macOS may warn that it cannot verify the developer because the app does not have an Apple-verified developer signature. After confirming the download is from this repository, open Terminal in the folder containing FileInfra.app and run `xattr -dr com.apple.quarantine FileInfra.app`, then open the app again.
 - Linux cannot launch: check GTK and EGL/GLES libraries; use x64 compat for older glibc. AppImage still needs system libraries. Try `--appimage-extract-and-run` if FUSE is unavailable.
-
-## Support development
-
-App Store builds offer an optional **Buy me a coffee** purchase in Settings → About. Tips are one-time purchases, not subscriptions, and unlock no features. Apple supplies availability and prices. GitHub macOS ZIPs do not offer App Store purchases. Public products still need [App Store Connect setup](STOREKIT_SETUP.md).
 
 ## Development
 

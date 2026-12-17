@@ -38,7 +38,7 @@
 | Windows x64 | 安装版 .exe 或便携 .zip | Windows 10+，内含 VC++ 运行库 |
 | Android | 通用或分架构 .apk | Android 7+；更新时保持同一种 APK 类型 |
 | Linux x64 / ARM64 | .AppImage、.deb、.tar.gz | 需要桌面库；旧系统选择 x64 compat 版 |
-| macOS Intel / Apple Silicon | macos-x64.zip / macos-arm64.zip | macOS 13+，ad-hoc 签名，未公证 |
+| macOS Intel / Apple Silicon | macos-x64.zip / macos-arm64.zip | macOS 13+；首次打开请参阅下方说明 |
 | iOS | 无签名开发应用 | iOS 15+；模拟器前台分享已验证，真机待测试 |
 
 F-Droid 元数据已准备，应用尚未上架。Flutter 不支持 Windows 32 位 x86 GUI。
@@ -53,12 +53,8 @@ F-Droid 元数据已准备，应用尚未上架。Flutter 不支持 Windows 32 �
 
 - Android 无法访问目录：在系统设置中授予请求的所有文件访问权限。
 - Windows 其他设备连不上：允许 FileInfra 通过防火墙。
-- macOS 阻止可信发布包启动：解压后执行 `xattr -cr FileInfra.app`。
+- macOS 版本尚未经过 Apple 签名验证，首次打开时可能提示无法验证开发者。确认安装包来自本仓库后，在终端进入 FileInfra.app 所在目录，执行 `xattr -dr com.apple.quarantine FileInfra.app`，然后重新打开应用。
 - Linux 无法启动：检查 GTK、EGL/GLES 库；旧 glibc 系统使用 x64 compat 包。AppImage 仍依赖系统库，缺少 FUSE 可尝试 `--appimage-extract-and-run`。
-
-## 支持开发
-
-App Store 版本在“设置 → 关于”提供 **请我喝杯咖啡** 的可选内购。一次性赞助，不自动续费，也不解锁功能；商品是否可用及价格由 Apple 返回。GitHub macOS ZIP 不提供 App Store 内购。正式收款前仍需完成 [App Store Connect 商品配置](STOREKIT_SETUP.md)。
 
 ## 开发
 
