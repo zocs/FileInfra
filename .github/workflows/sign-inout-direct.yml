@@ -80,7 +80,7 @@ jobs:
           tools = pathlib.Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0'
           apk = pathlib.Path('input/candidate.apk')
           text = subprocess.check_output([str(tools / 'aapt2'), 'dump', 'badging', str(apk)], text=True)
-          if not re.search(r"package: name='io.github.zocs.inoutnext' versionCode='100003' versionName='0.1.1'", text):
+          if not re.search(r"package: name='io.github.zocs.inoutnext' versionCode='100004' versionName='0.1.1'", text):
               raise SystemExit('Only the independent canonical inout candidate may be signed')
           native = re.search(r"^native-code:(.*)$", text, re.M)
           if not native or re.findall(r"'([^']+)'", native.group(1)) != ['arm64-v8a']:
@@ -129,7 +129,7 @@ jobs:
               tools = pathlib.Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0'
               signer = tools / 'apksigner'
               pathlib.Path('signed').mkdir()
-              apk = pathlib.Path('signed/inout-next-0.1.1-100003-android-arm64-direct.apk')
+              apk = pathlib.Path('signed/inout-next-0.1.1-100004-android-arm64-direct.apk')
               subprocess.run([str(signer), 'sign', '--ks', str(store), '--ks-key-alias', os.environ['KEY_ALIAS'],
                   '--ks-pass', 'env:KEYSTORE_PASSWORD', '--key-pass', 'env:KEY_PASSWORD', '--out', str(apk),
                   'input/candidate.apk'], check=True, capture_output=True)
@@ -141,7 +141,7 @@ jobs:
               subprocess.run([str(tools / 'zipalign'), '-c', '-P', '16', '4', str(apk)], check=True)
               digest = hashlib.sha256(apk.read_bytes()).hexdigest()
               report = {'passed': True, 'application_id': 'io.github.zocs.inoutnext', 'version': '0.1.1',
-                  'version_code': 100003, 'certificate_sha256': certificate, 'signed_sha256': digest,
+                  'version_code': 100004, 'certificate_sha256': certificate, 'signed_sha256': digest,
                   'unsigned_sha256': hashlib.sha256(pathlib.Path('input/candidate.apk').read_bytes()).hexdigest()}
               pathlib.Path('signed/signature.json').write_text(json.dumps(report, indent=2) + '\n')
               pathlib.Path('signed/SHA256SUMS.txt').write_text(digest + '  ' + apk.name + '\n')
