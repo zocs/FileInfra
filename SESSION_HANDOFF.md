@@ -1,0 +1,47 @@
+# 会话交接（2026-12-18）
+
+## 当前项目
+
+- 工作目录：`/Users/zocs/Devs/FileInfra`，日常开发使用 `main`。
+- 最新正式版本：[v0.5.16](https://github.com/zocs/FileInfra/releases/tag/v0.5.16)，`0.5.16+61`。
+- v0.5.14、v0.5.15、v0.5.16 均已发布。发布标签保持原提交，不删除或重建旧标签；下次修改应用需提高版本号和 build number。
+- PR #1、#2 已合并。另有 `/Users/zocs/Devs/FileInfra-ios` 工作树，分支 `work/ios-simulator`；它不是最新开发入口，使用前先检查状态并同步 `main`。
+- 本会话创建的稳定性、Flutter 和 Xcode 测试进程均已结束，没有待完成的发布任务。
+
+## 已完成与验证
+
+- macOS 使用原生窗口按钮，修复文件选择、Keychain 与日志目录问题。macOS/iOS 默认端口为 5010，旧默认值仅迁移一次，保留其他自定义端口。
+- iOS 改为静态链接 Rust FFI，模拟器前台文件传输、工具剪贴板、启停及端口释放通过。
+- 关于页面已实现 StoreKit 消耗型赞助；Apple CI 实际验证三个商品和重复购买。GitHub macOS 包隐藏购买入口。正式 App Store 配置尚未完成，细节只放在开发文档。
+- v0.5.15 新增工具页地址旁的浏览器按钮；v0.5.16 改为 24px 地球图标，保留“打开工具页”提示。使用实际地址和端口打开默认浏览器，失败时提示；复制地址和二维码行为保留。
+- 最新本地分析无问题，179 项 Flutter 测试通过。地球图标相关按钮／布局测试 32 项通过。真实 macOS 浏览器唤起测试通过。
+- [v0.5.16 标签 CI](https://github.com/zocs/FileInfra/actions/runs/50088132220) 10/10 成功，包括五项原生 macOS 测试、一项 StoreKit 测试和 Release。
+- 已下载全部 21 个正式附件，大小与 GitHub SHA-256 一致，20 个安装包的 checksums.txt 检查通过。
+- 原生稳定性测试实际运行 14,520.03 秒，485 次循环，0 失败，描述符各次采样为 7。测试范围和库来源见 [稳定性报告](STABILITY_VERIFICATION.md)。
+
+## 文档与措辞约定
+
+- v0.5.13–v0.5.16 的线上发布说明已修正；README、更新日志和公共模板已同步。最新文案提交为 `79c95fb`，本次交接文件另行提交。
+- 发布正文沿用旧版风格：先中文、后英文，简短列出新增／修复和使用变化，可用 🌐、🐛、🔧 等图标。
+- 不把测试报告、CI 过程、收款开通或商店配置状态塞进 README 和发布正文。必要安装说明使用简短附注。
+- macOS 对外说明用“尚未经过 Apple 签名验证，首次打开时可能提示无法验证开发者”。确认来自本仓库后，在 FileInfra.app 所在目录执行 `xattr -dr com.apple.quarantine FileInfra.app`，再打开。
+- 用户已否定之前采用的 Apple 审核术语和“ad-hoc 签名及 CI 校验”式状态表，不再沿用。
+- 上线发布说明可以直接修正文案；不能为了修正文案移动发布标签或替换已验证的代码版本。
+
+## 下一步
+
+- 等待新的功能或修复需求；当前任务完成，不需要重复发布 v0.5.16。
+- iOS 真机安装、外部 Files 权限重启后保留、切后台／锁屏仍待验证。
+- 原生 Apple Silicon 设备运行、Mac App Store 沙盒目录访问仍待验证。
+- 正式 App Store 商品、协议、签名和 Sandbox/TestFlight 测试见 [StoreKit 配置](STOREKIT_SETUP.md)。
+- F-Droid 只准备配方，暂未提交上架；v0.5.16 本地预检为 30 PASS、1 WARN、0 FAIL。
+
+## 本地环境与证据
+
+- macOS x86_64，完整 Xcode 位于 `/Users/zocs/Downloads/Xcode.app`。Flutter 3.47.0 位于 `/Users/zocs/.local/share/flutter-3.47.0`。
+- Node 位于 `/Users/zocs/.local/share/node-v22.24.0-darwin-x64/bin`；浏览器测试可设置 `FILEINFRA_CHROMIUM=/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge`。
+- Apple Rust 工具链独立目录：`RUSTUP_HOME=/Users/zocs/.local/share/fileinfra-ios-rustup`，`CARGO_HOME=/Users/zocs/.local/share/fileinfra-ios-cargo`。
+- CocoaPods 使用用户 Ruby；既有 TLS 兼容文件在 `build/ios/ruby-tls.rb`。只有网络故障时才需要使用，不关闭证书验证。
+- `gh` 曾出现 EOF，可用 `GODEBUG=tlsmlkem=0,http2client=0` 重试。CI 网络故障先看实际错误，再重跑失败任务。
+- 本地日志／安装包位于忽略的 `build/`；长期证据见 [发布清单](RELEASE_CHECKLIST.md)、[代码审查](REVIEW_REPORT.md)、[iOS 验证](IOS_VERIFICATION.md) 和 `verification/published-v0.5.16.json`。
+- 远端已有两项独立 inout 签名工作流提交 `93f3431`、`95c6d54`，已保留；本会话未修改或发布这些独立产物。

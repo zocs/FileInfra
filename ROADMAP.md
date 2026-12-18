@@ -1,8 +1,8 @@
 # FileInfra Roadmap
 
-## Current Status (2026-12-17)
+## Current Status (2026-12-18)
 
-Latest published release is [**v0.5.16**](https://github.com/zocs/FileInfra/releases/tag/v0.5.16), build **61**. The tools browser button now uses a 24px globe icon. Analysis and 179 local tests passed; tag CI passed all ten build/test/release jobs. All twenty packages plus checksums were downloaded and verified. Release pages for 0.5.14–0.5.16 and the shared template now use plain bilingual installation guidance. Earlier Apple-platform and endurance evidence remains in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+Latest published release is [**v0.5.16**](https://github.com/zocs/FileInfra/releases/tag/v0.5.16), build **61**. The tools browser button now uses a 24px globe icon. Analysis and 179 local tests passed; tag CI passed all ten build/test/release jobs. All twenty packages plus checksums were downloaded and verified. Release pages for 0.5.13–0.5.16 now use concise bilingual updates and installation guidance; payment setup details are kept in development documentation. The shared template and both READMEs have been corrected. See [session handoff](SESSION_HANDOFF.md) for the next session and [release records](RELEASE_CHECKLIST.md) for evidence.
 
 Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64 compat targets glibc 2.27, while normal x64/ARM64 packages declare actual ELF dependencies. macOS targets 13.0 and uses ad-hoc signatures without Apple-verified developer signing. iOS is an experimental unsigned build. F-Droid preparation exists, but submission is postponed.
 
