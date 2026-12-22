@@ -1,14 +1,14 @@
-name: Sign inout independent direct candidate
+name: Sign Remote USBHub preview candidate
 
 on:
   workflow_dispatch:
     inputs:
       staging_release_id:
-        description: Private inout signing-stage release in this repository
+        description: Private RemoteUSB signing-stage release in this repository
         required: true
         type: string
       unsigned_sha256:
-        description: Verified unsigned ARM64 candidate SHA-256
+        description: Verified unsigned dual-ABI candidate SHA-256
         required: true
         type: string
 
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: fileinfra-inout-signing
+  group: fileinfra-remoteusb-signing
   cancel-in-progress: false
 
 defaults:
@@ -25,7 +25,7 @@ defaults:
 
 jobs:
   sign:
-    if: github.repository == 'zocs/FileInfra' && github.ref == 'refs/heads/main'
+    if: github.repository == 'zocs/FileInfra' && github.ref == 'refs/heads/signing/remoteusb-preview'
     runs-on: ubuntu-22.04
     timeout-minutes: 20
     steps:
@@ -59,9 +59,9 @@ jobs:
               raise SystemExit('Invalid candidate identifiers')
           prefix = 'repos/zocs/FileInfra/'
           release = json.loads(subprocess.check_output(['gh', 'api', prefix + 'releases/' + release_id]))
-          if not release['draft'] or not release['tag_name'].startswith('inout-signing-stage-'):
-              raise SystemExit('Expected a private inout signing stage')
-          assets = [a for a in release['assets'] if a['name'] == 'inout-next-direct-unsigned.apk' and a['state'] == 'uploaded']
+          if not release['draft'] or not release['tag_name'].startswith('remoteusb-signing-stage-'):
+              raise SystemExit('Expected a private RemoteUSB signing stage')
+          assets = [a for a in release['assets'] if a['name'] == 'remoteusb-unsigned.apk' and a['state'] == 'uploaded']
           if len(assets) != 1 or not 0 < assets[0]['size'] < 512 * 1024 * 1024:
               raise SystemExit('Expected one bounded direct candidate')
           pathlib.Path('input').mkdir()
@@ -73,42 +73,22 @@ jobs:
               raise SystemExit('Unsigned candidate checksum differs')
           print('Verified the unsigned candidate checksum')
           PYFETCH
-      - name: Validate independent package and service scope
+      - name: Validate RemoteUSB package and release build
         run: |
           python3 - <<'PYVALIDATE'
           import os, pathlib, re, subprocess
           tools = pathlib.Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0'
           apk = pathlib.Path('input/candidate.apk')
           text = subprocess.check_output([str(tools / 'aapt2'), 'dump', 'badging', str(apk)], text=True)
-          if not re.search(r"package: name='io.github.zocs.inoutnext' versionCode='100006' versionName='0.1.1'", text):
-              raise SystemExit('Only the independent canonical inout candidate may be signed')
+          if not re.search(r"package: name='com.internal.remoteusb' versionCode='3' versionName='0.1.0-preview.1'", text):
+              raise SystemExit('Only the accepted RemoteUSB build3 may be signed')
+          if 'application-debuggable' in text:
+              raise SystemExit('Release candidate must not be debuggable')
           native = re.search(r"^native-code:(.*)$", text, re.M)
-          if not native or re.findall(r"'([^']+)'", native.group(1)) != ['arm64-v8a']:
-              raise SystemExit('Expected the single ARM64 candidate')
-          permissions = set(re.findall(r"uses-permission: name='([^']+)'", text))
-          required = {'android.permission.INTERNET', 'android.permission.FOREGROUND_SERVICE',
-              'android.permission.FOREGROUND_SERVICE_DATA_SYNC', 'android.permission.POST_NOTIFICATIONS'}
-          if not required <= permissions or permissions - required - {'io.github.zocs.inoutnext.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'}:
-              raise SystemExit('Candidate permissions differ from the declared scope')
-          tree = subprocess.check_output([str(tools / 'aapt2'), 'dump', 'xmltree', str(apk), '--file', 'AndroidManifest.xml'], text=True)
-          blocks = []
-          lines = tree.splitlines()
-          for i, line in enumerate(lines):
-              if line.strip().startswith('E: service'):
-                  indent = len(line) - len(line.lstrip())
-                  block = []
-                  for following in lines[i + 1:]:
-                      if following.strip().startswith('E:') and len(following) - len(following.lstrip()) <= indent:
-                          break
-                      block.append(following)
-                  value = chr(10).join(block)
-                  if re.search(r':name[(][^)]*[)]="io[.]github[.]zocs[.]inoutnext[.]SharingService"', value):
-                      blocks.append(value)
-          if (len(blocks) != 1 or not re.search(r'exported[^=]*=false', blocks[0])
-                  or not re.search(r'foregroundServiceType[^=]*=0x0*1\b', blocks[0])):
-              raise SystemExit('Candidate must declare a private dataSync sharing service')
-          subprocess.run([str(tools / 'zipalign'), '-c', '-P', '16', '4', str(apk)], check=True)
-          print('Verified canonical identity, ABI, permissions and alignment')
+          if not native or set(re.findall(r"'([^']+)'", native.group(1))) != {'arm64-v8a', 'armeabi-v7a'}:
+              raise SystemExit('Expected both accepted ARM ABIs')
+          subprocess.run([str(tools / 'zipalign'), '-c', '4', str(apk)], check=True)
+          print('Verified RemoteUSB identity, build number, release mode and ABIs')
           PYVALIDATE
       - name: Sign with the existing FileInfra certificate
         env:
@@ -118,7 +98,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           python3 - <<'PYSIGN'
-          import base64, hashlib, json, os, pathlib, re, subprocess
+          import base64, hashlib, json, os, pathlib, re, subprocess, zipfile
           if any(not os.environ.get(key) for key in ['KEYSTORE_BASE64', 'KEYSTORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD']):
               raise SystemExit('Existing signing configuration is incomplete')
           store = pathlib.Path('input/signing.jks')
@@ -129,7 +109,7 @@ jobs:
               tools = pathlib.Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0'
               signer = tools / 'apksigner'
               pathlib.Path('signed').mkdir()
-              apk = pathlib.Path('signed/inout-next-0.1.1-100006-android-arm64-direct.apk')
+              apk = pathlib.Path('signed/RemoteUSB-v0.1.0-preview.1-android.apk')
               subprocess.run([str(signer), 'sign', '--ks', str(store), '--ks-key-alias', os.environ['KEY_ALIAS'],
                   '--ks-pass', 'env:KEYSTORE_PASSWORD', '--key-pass', 'env:KEY_PASSWORD', '--out', str(apk),
                   'input/candidate.apk'], check=True, capture_output=True)
@@ -138,10 +118,14 @@ jobs:
               certificate = match.group(1).lower() if match else ''
               if certificate != 'e4db9054ff7070e4bee3387e928e1388facfec0526da10e4510282e9d26aed6a':
                   raise SystemExit('Signer differs from the verified FileInfra 0.5.15 release certificate')
-              subprocess.run([str(tools / 'zipalign'), '-c', '-P', '16', '4', str(apk)], check=True)
+              subprocess.run([str(tools / 'zipalign'), '-c', '4', str(apk)], check=True)
+              with zipfile.ZipFile('input/candidate.apk') as source, zipfile.ZipFile(apk) as signed:
+                  for name in source.namelist():
+                      if source.read(name) != signed.read(name):
+                          raise SystemExit('Signing changed an original APK entry')
               digest = hashlib.sha256(apk.read_bytes()).hexdigest()
-              report = {'passed': True, 'application_id': 'io.github.zocs.inoutnext', 'version': '0.1.1',
-                  'version_code': 100006, 'certificate_sha256': certificate, 'signed_sha256': digest,
+              report = {'passed': True, 'application_id': 'com.internal.remoteusb', 'version': '0.1.0-preview.1',
+                  'version_code': 3, 'certificate_sha256': certificate, 'signed_sha256': digest,
                   'unsigned_sha256': hashlib.sha256(pathlib.Path('input/candidate.apk').read_bytes()).hexdigest()}
               pathlib.Path('signed/signature.json').write_text(json.dumps(report, indent=2) + '\n')
               pathlib.Path('signed/SHA256SUMS.txt').write_text(digest + '  ' + apk.name + '\n')
@@ -152,10 +136,10 @@ jobs:
       - name: Remove private signing material
         if: always()
         run: rm -f input/signing.jks
-      - name: Preserve the signed independent candidate
+      - name: Preserve the signed RemoteUSB candidate
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: inout-direct-signed
+          name: remoteusb-signed
           path: signed/*
           if-no-files-found: error
           retention-days: 14
