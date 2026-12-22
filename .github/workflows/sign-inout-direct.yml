@@ -80,8 +80,8 @@ jobs:
           tools = pathlib.Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0'
           apk = pathlib.Path('input/candidate.apk')
           text = subprocess.check_output([str(tools / 'aapt2'), 'dump', 'badging', str(apk)], text=True)
-          if not re.search(r"package: name='com.deltaww.remoteusb' versionCode='4' versionName='0.1.0-preview.1'", text):
-              raise SystemExit('Only the accepted RemoteUSB build4 may be signed')
+          if not re.search(r"package: name='com.deltaww.remoteusb' versionCode='5' versionName='0.1.0-preview.1'", text):
+              raise SystemExit('Only the accepted RemoteUSB build5 may be signed')
           if 'application-debuggable' in text:
               raise SystemExit('Release candidate must not be debuggable')
           native = re.search(r"^native-code:(.*)$", text, re.M)
@@ -125,7 +125,7 @@ jobs:
                           raise SystemExit('Signing changed an original APK entry')
               digest = hashlib.sha256(apk.read_bytes()).hexdigest()
               report = {'passed': True, 'application_id': 'com.deltaww.remoteusb', 'version': '0.1.0-preview.1',
-                  'version_code': 4, 'certificate_sha256': certificate, 'signed_sha256': digest,
+                  'version_code': 5, 'certificate_sha256': certificate, 'signed_sha256': digest,
                   'unsigned_sha256': hashlib.sha256(pathlib.Path('input/candidate.apk').read_bytes()).hexdigest()}
               pathlib.Path('signed/signature.json').write_text(json.dumps(report, indent=2) + '\n')
               pathlib.Path('signed/SHA256SUMS.txt').write_text(digest + '  ' + apk.name + '\n')
