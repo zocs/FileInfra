@@ -32,7 +32,9 @@ if [ "$ARCH" != "x86_64" ]; then
   exit 1
 fi
 
-mkdir -p "$CACHE_ROOT/pub" "$CACHE_ROOT/cargo" "$CACHE_ROOT/rustup" "$PACKAGE_OUTPUT_ROOT" "$LOG_ROOT" "$STAGE_ROOT"
+mkdir -p "$CACHE_ROOT/pub" "$CACHE_ROOT/cargo" "$CACHE_ROOT/rustup" \
+  "$CACHE_ROOT/target" "$CACHE_ROOT/build" "$CACHE_ROOT/dart_tool" \
+  "$PACKAGE_OUTPUT_ROOT" "$LOG_ROOT" "$STAGE_ROOT"
 docker run --rm --network=host -v "$CACHE_ROOT:/target" ubuntu:24.04 \
   chown -R "$(id -u):$(id -g)" /target >/dev/null 2>&1 || true
 rm -rf "$WORK_ROOT" "$STAGE_PROJECT_ROOT"
@@ -57,6 +59,9 @@ docker run --rm \
   --cpus "$DOCKER_CPUS" \
   --user "$(id -u):$(id -g)" \
   -v "$WORK_ROOT:/work" \
+  -v "$CACHE_ROOT/target:/cache/target" \
+  -v "$CACHE_ROOT/build:/work/build" \
+  -v "$CACHE_ROOT/dart_tool:/work/.dart_tool" \
   -v "$CACHE_ROOT/pub:/cache/pub" \
   -v "$CACHE_ROOT/cargo:/cache/cargo" \
   -v "$CACHE_ROOT/rustup:/cache/rustup" \
@@ -64,6 +69,7 @@ docker run --rm \
   -e HOME=/tmp \
   -e PUB_CACHE=/cache/pub \
   -e CARGO_HOME=/cache/cargo \
+  -e CARGO_TARGET_DIR=/cache/target \
   -e RUSTUP_HOME=/cache/rustup \
   -e CARGO_BUILD_JOBS="$CARGO_BUILD_JOBS" \
   -e FILEINFRA_BUILD_ROOT=build \

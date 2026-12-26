@@ -8,9 +8,11 @@ legacy /tmp cache during the red run. Final checkouts must respect TMPDIR.
 
 import json
 import os
+import platform as host_platform
 from pathlib import Path
 import re
 import shutil
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -54,7 +56,8 @@ record = {
 }
 with open(os.environ['FI_CARGO_LOG'], 'a') as log:
     log.write(json.dumps(record) + '\n')
-release = root / 'target' / target / 'release'
+target_root = pathlib.Path(os.environ.get('CARGO_TARGET_DIR', str(root / 'target')))
+release = target_root / target / 'release'
 release.mkdir(parents=True, exist_ok=True)
 for name in ['dufs', 'dufs.dll', 'libdufs.so', 'libdufs.dylib', 'libdufs.a']:
     (release / name).write_text(json.dumps(record))
@@ -108,6 +111,7 @@ class BuildDufsTest(unittest.TestCase):
                         TMPDIR=str(self.checkout_temp), FI_CARGO_LOG=str(self.log),
                         FI_RUST_SYSROOT=str(self.sysroot), ANDROID_NDK_HOME=str(self.ndk))
         self.env.pop("DUFS_NO_DEFAULT_FEATURES", None)
+        self.env.pop("CARGO_TARGET_DIR", None)
         self.env['FI_APPLE_SDK'] = str(self.root / 'apple-sdk')
         self.env.pop("ANDROID_API", None)
         write(self.project / "scripts/dufs-ffi/lib.rs", "// fixture FFI shim\n")
@@ -233,6 +237,58 @@ class BuildDufsTest(unittest.TestCase):
         result = self.build(platform="android-arm64", check=False)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("ANDROID_NDK_HOME or ANDROID_HOME must be set", result.stdout)
+
+    def test_packages_from_persistent_cargo_target_directory(self):
+        cache = self.root / 'compiled cache'
+        self.env['CARGO_TARGET_DIR'] = str(cache)
+        platforms = {
+            'linux-x86_64': 'assets/dufs/libdufs-linux-x86_64.so',
+            'macos-x86_64': 'assets/dufs/libdufs-macos-x86_64.dylib',
+            'android-arm64': 'android/app/src/main/jniLibs/arm64-v8a/libdufs.so',
+            'windows-x86_64': 'assets/dufs/dufs-windows-x86_64.dll',
+            'ios-arm64': 'ios/Native/device/libdufs-arm64.a',
+        }
+        for platform, output in platforms.items():
+            with self.subTest(platform=platform):
+                self.build(platform=platform)
+                self.assertEqual(json.loads((self.project / output).read_text())['head'], self.first)
+        self.assertTrue(cache.is_dir())
+
+    def test_relative_cargo_target_directory_is_relative_to_native_checkout(self):
+        self.env['CARGO_TARGET_DIR'] = 'compiled cache'
+        self.build(platform='macos-x86_64')
+        checkout = Path(self.records()[-1]['cwd'])
+        self.assertTrue((checkout / 'compiled cache/x86_64-apple-darwin/release/libdufs.dylib').is_file())
+
+    def test_cached_immutable_commit_rebuilds_without_source_remote(self):
+        self.build(self.first)
+        self.source.rename(self.root / 'offline-upstream')
+        self.build(self.first)
+        self.assertEqual(self.records()[-1]['head'], self.first)
+        self.assertEqual(self.records()[-1]['source'], self.first_source)
+
+    @unittest.skipUnless(shutil.which('cargo') and shutil.which('rustc')
+                         and host_platform.machine() in ('x86_64', 'AMD64')
+                         and host_platform.system() in ('Darwin', 'Linux'),
+                         'Native x64 Cargo toolchain required')
+    def test_changed_older_dated_shim_recompiles_with_real_cargo(self):
+        write(self.source / 'Cargo.lock', 'version = 4\n[[package]]\nname = "dufs"\nversion = "0.1.0"\n')
+        ref = self.commit('valid native fixture lockfile')
+        cargo = shutil.which('cargo')
+        write(self.root / 'bin/cargo', '#!/bin/bash\nexec ' + shlex.quote(cargo) + ' "$@"\n', True)
+        self.env['RUSTC'] = shutil.which('rustc')
+        if host_platform.system() == 'Darwin':
+            self.env['SDKROOT'] = run('/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-path').stdout.strip()
+        native_platform = 'macos-x86_64' if host_platform.system() == 'Darwin' else 'linux-x86_64'
+        output = self.project / ('assets/dufs/libdufs-macos-x86_64.dylib'
+                                 if host_platform.system() == 'Darwin' else 'assets/dufs/libdufs-linux-x86_64.so')
+        shim = self.project / 'scripts/dufs-ffi/lib.rs'
+        for value in (1, 2):
+            write(shim, '#[no_mangle]\npub extern "C" fn fixture_value() -> i32 { ' + str(value) + ' }\n')
+            os.utime(shim, (1, 1))
+            self.build(ref, platform=native_platform)
+            actual = run('python3', '-c', 'import ctypes,sys; print(ctypes.CDLL(sys.argv[1]).fixture_value())', str(output))
+            self.assertEqual(actual.stdout.strip(), str(value), 'changed source must invalidate compiled artifacts')
 
 
 if __name__ == "__main__":

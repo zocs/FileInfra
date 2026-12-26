@@ -1046,68 +1046,63 @@ class _HomePageState extends State<HomePage>
                 ],
               ),
             const SizedBox(height: 8),
-            // Stats
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.surface.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _stat(
-                    context,
-                    Icons.http,
-                    '${service.totalRequests}',
-                    l10n.t('home.statRequests'),
-                  ),
-                  Container(
-                    width: 1,
-                    height: 24,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.outline.withValues(alpha: 0.2),
-                  ),
-                  _stat(
-                    context,
-                    Icons.access_time,
-                    service.lastActivity ?? '--',
-                    l10n.t('home.statLast'),
-                  ),
-                  Container(
-                    width: 1,
-                    height: 24,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.outline.withValues(alpha: 0.2),
-                  ),
-                  InkWell(
-                    onTap: () => _showLogPage(context),
-                    borderRadius: BorderRadius.circular(8),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 4,
-                        vertical: 2,
-                      ),
-                      child: _stat(
-                        context,
-                        Icons.history,
-                        '${service.transferLogs.length}',
-                        l10n.t('log.title'),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            // Stats are the only part that changes for ordinary requests.
+            Consumer<DufsService>(
+              builder: (_, current, _) => _buildStats(current),
             ),
           ],
         ),
       ),
     );
   }
+
+  Widget _buildStats(DufsService service) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.5),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _stat(
+          context,
+          Icons.http,
+          '${service.totalRequests}',
+          l10n.t('home.statRequests'),
+        ),
+        Container(
+          width: 1,
+          height: 24,
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
+        ),
+        _stat(
+          context,
+          Icons.access_time,
+          service.lastActivity ?? '--',
+          l10n.t('home.statLast'),
+        ),
+        Container(
+          width: 1,
+          height: 24,
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
+        ),
+        InkWell(
+          onTap: () => _showLogPage(context),
+          borderRadius: BorderRadius.circular(8),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+            child: _stat(
+              context,
+              Icons.history,
+              '${service.transferLogs.length}',
+              l10n.t('log.title'),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 
   // ==================== Multi-NIC Address List ====================
   Widget _buildAddressList(DufsService service) {
@@ -1636,7 +1631,21 @@ class _HomePageState extends State<HomePage>
   }
 
   Widget _buildHomeContent() {
-    final service = context.watch<DufsService>();
+    context.select(
+      (DufsService service) => (
+        service.isRunning,
+        service.serverUrl,
+        service.clipboardUrl,
+        service.error,
+        service.androidReadableWarning,
+        service.activePort,
+        service.preferredAddress,
+        service.localIp,
+        service.allAddresses.join('|'),
+        service.allInterfaceNames.join('|'),
+      ),
+    );
+    final service = context.read<DufsService>();
     return _buildDropWrapper(
       child: Stack(
         children: [

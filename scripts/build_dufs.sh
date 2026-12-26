@@ -18,8 +18,12 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 # ——rustup 不在 PATH（发行版自包的 rust）时会被静默跳过，然后在 cargo 深处
 # 炸出「can't find crate for `core`」，报错完全指不到根因（本地实测踩过）。
 ensure_rust_target() {
-  command -v rustup >/dev/null 2>&1 && rustup target add "$RUST_TARGET"
   local sysroot
+  sysroot=$(rustc --print sysroot)
+  if [ -d "$sysroot/lib/rustlib/$RUST_TARGET/lib" ]; then
+    return
+  fi
+  command -v rustup >/dev/null 2>&1 && rustup target add "$RUST_TARGET"
   sysroot=$(rustc --print sysroot)
   if [ ! -d "$sysroot/lib/rustlib/$RUST_TARGET/lib" ]; then
     echo "ERROR: Rust target '$RUST_TARGET' is not installed." >&2
@@ -57,10 +61,14 @@ refresh_dufs_checkout() {
   # A restored cache may still point at a different fork or an old URL.
   git -C "$DUFS_SRC" remote set-url origin "$DUFS_REPO" || return 1
   if [ -n "$DUFS_PINNED_SHA" ]; then
-    git -C "$DUFS_SRC" fetch --depth 1 --force origin "$DUFS_PINNED_SHA" || return 1
-    if [ "$(git -C "$DUFS_SRC" rev-parse 'FETCH_HEAD^{commit}')" != "$DUFS_PINNED_SHA" ]; then
-      echo "ERROR: fetched dufs commit does not match ${DUFS_PINNED_SHA}" >&2
-      return 1
+    # An exact commit is immutable. Fetch only when its object is missing;
+    # tags below still refresh because a fork can move a tag.
+    if ! git -C "$DUFS_SRC" cat-file -e "$DUFS_PINNED_SHA^{commit}" 2>/dev/null; then
+      git -C "$DUFS_SRC" fetch --depth 1 --force origin "$DUFS_PINNED_SHA" || return 1
+      if [ "$(git -C "$DUFS_SRC" rev-parse 'FETCH_HEAD^{commit}')" != "$DUFS_PINNED_SHA" ]; then
+        echo "ERROR: fetched dufs commit does not match ${DUFS_PINNED_SHA}" >&2
+        return 1
+      fi
     fi
     git -C "$DUFS_SRC" checkout --detach --force "$DUFS_PINNED_SHA" || return 1
   else
@@ -83,6 +91,11 @@ create_dufs_checkout() {
 # Reuse a cached checkout only if it's a complete clone of the pinned ref. A
 # partial tree from an interrupted run (or a corrupt one) must be re-cloned,
 # otherwise it gets silently reused and the build fails in confusing ways.
+DUFS_FFI_DIR="${SCRIPT_DIR}/dufs-ffi"
+DUFS_SHIM_UNCHANGED=0
+if cmp -s "${DUFS_FFI_DIR}/lib.rs" "${DUFS_SRC}/src/lib.rs"; then
+  DUFS_SHIM_UNCHANGED=1
+fi
 if [ -d "$DUFS_SRC/.git" ] \
    && git -C "$DUFS_SRC" rev-parse --verify -q HEAD >/dev/null 2>&1 \
    && [ -f "$DUFS_SRC/Cargo.toml" ]; then
@@ -97,10 +110,15 @@ else
 fi
 
 # Apply FileInfra's FFI modifications (lib.rs + Cargo.toml [lib] section)
-DUFS_FFI_DIR="${SCRIPT_DIR}/dufs-ffi"
 if [ -d "$DUFS_FFI_DIR" ]; then
   echo "Applying FFI modifications..."
-  cp "${DUFS_FFI_DIR}/lib.rs" "${DUFS_SRC}/src/lib.rs"
+  if [ "$DUFS_SHIM_UNCHANGED" = 1 ]; then
+    cp -p "${DUFS_FFI_DIR}/lib.rs" "${DUFS_SRC}/src/lib.rs"
+  else
+    # Changed content needs a fresh timestamp even if the source was restored
+    # from an older checkout; otherwise Cargo may retain a stale binary.
+    cp "${DUFS_FFI_DIR}/lib.rs" "${DUFS_SRC}/src/lib.rs"
+  fi
   # Ensure Cargo.toml has [lib] section (BSD/GNU sed compatible)
   if ! grep -q '^\[lib\]' "${DUFS_SRC}/Cargo.toml"; then
     TMPFILE="${DUFS_SRC}/Cargo.toml.tmp"
@@ -112,6 +130,14 @@ crate-type = ["cdylib", "rlib"]' "$(cat "${DUFS_SRC}/Cargo.toml")" > "$TMPFILE"
 fi
 
 cd "$DUFS_SRC"
+
+# Resolve outputs exactly as Cargo does, including relative custom paths.
+DUFS_TARGET_DIR="${CARGO_TARGET_DIR:-$DUFS_SRC/target}"
+case "$DUFS_TARGET_DIR" in
+  /*) ;;
+  *) DUFS_TARGET_DIR="$DUFS_SRC/$DUFS_TARGET_DIR" ;;
+esac
+export CARGO_TARGET_DIR="$DUFS_TARGET_DIR"
 
 if command -v rustup >/dev/null 2>&1; then
   rustup show active-toolchain >/dev/null 2>&1 || rustup default stable
@@ -197,7 +223,7 @@ EOF
 
     LIB_OUTPUT="${PROJECT_DIR}/android/app/src/main/jniLibs/${ABI_DIR}/libdufs.so"
     mkdir -p "$(dirname "$LIB_OUTPUT")"
-    cp "target/${RUST_TARGET}/release/dufs" "$LIB_OUTPUT"
+    cp "${DUFS_TARGET_DIR}/${RUST_TARGET}/release/dufs" "$LIB_OUTPUT"
     echo "Built: $LIB_OUTPUT ($(du -h "$LIB_OUTPUT" | cut -f1))"
     ;;
 
@@ -215,7 +241,7 @@ EOF
       cargo build --locked --lib --release --target "$RUST_TARGET"
     fi
 
-    cp "target/${RUST_TARGET}/release/libdufs.so" "${OUTPUT_DIR}/libdufs-linux-x86_64.so"
+    cp "${DUFS_TARGET_DIR}/${RUST_TARGET}/release/libdufs.so" "${OUTPUT_DIR}/libdufs-linux-x86_64.so"
     echo "Built: ${OUTPUT_DIR}/libdufs-linux-x86_64.so ($(du -h "${OUTPUT_DIR}/libdufs-linux-x86_64.so" | cut -f1))"
     ;;
 
@@ -234,7 +260,7 @@ EOF
     export CC="aarch64-linux-gnu-gcc"
     cargo build --locked --lib --release --target "$RUST_TARGET"
 
-    cp "target/${RUST_TARGET}/release/libdufs.so" "${OUTPUT_DIR}/libdufs-linux-aarch64.so"
+    cp "${DUFS_TARGET_DIR}/${RUST_TARGET}/release/libdufs.so" "${OUTPUT_DIR}/libdufs-linux-aarch64.so"
     echo "Built: ${OUTPUT_DIR}/libdufs-linux-aarch64.so ($(du -h "${OUTPUT_DIR}/libdufs-linux-aarch64.so" | cut -f1))"
     ;;
 
@@ -244,7 +270,7 @@ EOF
       # Native Windows build (CI runs on windows-latest)
       RUST_TARGET="x86_64-pc-windows-msvc"
       cargo build --locked --lib --release --target "$RUST_TARGET"
-      cp "target/${RUST_TARGET}/release/dufs.dll" "${OUTPUT_DIR}/dufs-windows-x86_64.dll"
+      cp "${DUFS_TARGET_DIR}/${RUST_TARGET}/release/dufs.dll" "${OUTPUT_DIR}/dufs-windows-x86_64.dll"
     else
       # Cross-compile from Linux
       RUST_TARGET="x86_64-pc-windows-gnu"
@@ -256,7 +282,7 @@ linker = "x86_64-w64-mingw32-gcc"
 XEOF
       export CC="x86_64-w64-mingw32-gcc"
       cargo build --locked --lib --release --target "$RUST_TARGET"
-      cp "target/${RUST_TARGET}/release/dufs.dll" "${OUTPUT_DIR}/dufs-windows-x86_64.dll"
+      cp "${DUFS_TARGET_DIR}/${RUST_TARGET}/release/dufs.dll" "${OUTPUT_DIR}/dufs-windows-x86_64.dll"
     fi
     echo "Built: ${OUTPUT_DIR}/dufs-windows-x86_64.dll"
     ;;
@@ -267,7 +293,7 @@ XEOF
     ensure_rust_target
     cargo build --locked --lib --release --target "$RUST_TARGET"
 
-    cp "target/${RUST_TARGET}/release/libdufs.dylib" "${OUTPUT_DIR}/libdufs-macos-arm64.dylib"
+    cp "${DUFS_TARGET_DIR}/${RUST_TARGET}/release/libdufs.dylib" "${OUTPUT_DIR}/libdufs-macos-arm64.dylib"
     echo "Built: ${OUTPUT_DIR}/libdufs-macos-arm64.dylib ($(du -h "${OUTPUT_DIR}/libdufs-macos-arm64.dylib" | cut -f1))"
     ;;
 
@@ -277,7 +303,7 @@ XEOF
     ensure_rust_target
     cargo build --locked --lib --release --target "$RUST_TARGET"
 
-    cp "target/${RUST_TARGET}/release/libdufs.dylib" "${OUTPUT_DIR}/libdufs-macos-x86_64.dylib"
+    cp "${DUFS_TARGET_DIR}/${RUST_TARGET}/release/libdufs.dylib" "${OUTPUT_DIR}/libdufs-macos-x86_64.dylib"
     echo "Built: ${OUTPUT_DIR}/libdufs-macos-x86_64.dylib ($(du -h "${OUTPUT_DIR}/libdufs-macos-x86_64.dylib" | cut -f1))"
     ;;
 
@@ -304,7 +330,7 @@ XEOF
       --target "$RUST_TARGET" --crate-type staticlib
     NATIVE_DIR="${PROJECT_DIR}/ios/Native/${IOS_VARIANT}"
     mkdir -p "$NATIVE_DIR"
-    cp "target/${RUST_TARGET}/release/libdufs.a" "${NATIVE_DIR}/libdufs-${IOS_ARCH}.a"
+    cp "${DUFS_TARGET_DIR}/${RUST_TARGET}/release/libdufs.a" "${NATIVE_DIR}/libdufs-${IOS_ARCH}.a"
     echo "Built: ${NATIVE_DIR}/libdufs-${IOS_ARCH}.a"
     ;;
 

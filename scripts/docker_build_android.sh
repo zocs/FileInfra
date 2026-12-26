@@ -26,6 +26,7 @@ DOCKER_ENV=(
   -e PUB_CACHE=/cache/pub
   -e GRADLE_USER_HOME=/cache/gradle
   -e CARGO_HOME=/cache/cargo
+  -e CARGO_TARGET_DIR=/cache/target
   -e RUSTUP_HOME=/cache/rustup
   -e CARGO_BUILD_JOBS="$CARGO_BUILD_JOBS"
   -e HOME=/tmp
@@ -51,7 +52,9 @@ if [ -n "${KEYSTORE_FILE:-}" ]; then
   [ -n "${KEY_PASSWORD:-}" ] && DOCKER_ENV+=( -e KEY_PASSWORD="$KEY_PASSWORD" )
 fi
 
-mkdir -p "$CACHE_ROOT/pub" "$CACHE_ROOT/gradle" "$CACHE_ROOT/kotlin" "$CACHE_ROOT/cargo" "$CACHE_ROOT/rustup" "$APK_OUTPUT_ROOT" "$LOG_ROOT" "$STAGE_ROOT"
+mkdir -p "$CACHE_ROOT/pub" "$CACHE_ROOT/gradle" "$CACHE_ROOT/kotlin" \
+  "$CACHE_ROOT/cargo" "$CACHE_ROOT/rustup" "$CACHE_ROOT/target" \
+  "$CACHE_ROOT/build" "$CACHE_ROOT/dart_tool" "$APK_OUTPUT_ROOT" "$LOG_ROOT" "$STAGE_ROOT"
 docker run --rm --network=host -v "$CACHE_ROOT:/target" ubuntu:24.04 \
   chown -R "$(id -u):$(id -g)" /target >/dev/null 2>&1 || true
 if [ -e "$WORK_ROOT" ]; then
@@ -81,6 +84,9 @@ docker run --rm \
   --cpus "$DOCKER_CPUS" \
   --user "$(id -u):$(id -g)" \
   -v "$WORK_ROOT:/work" \
+  -v "$CACHE_ROOT/target:/cache/target" \
+  -v "$CACHE_ROOT/build:/work/build" \
+  -v "$CACHE_ROOT/dart_tool:/work/.dart_tool" \
   -v "$CACHE_ROOT/pub:/cache/pub" \
   -v "$CACHE_ROOT/gradle:/cache/gradle" \
   -v "$CACHE_ROOT/kotlin:/cache/kotlin" \
