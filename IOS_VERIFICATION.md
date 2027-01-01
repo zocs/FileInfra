@@ -90,7 +90,9 @@ or unrestricted iOS background execution.
 The local iPhone 17 Pro simulator (iOS 26.5, Xcode 26.6, Intel host)
 passed integration_test/ios_server_test.dart: authenticated GET/PUT/MOVE/COPY/
 DELETE, clipboard POST/GET, three start/stop cycles and immediate port rebind.
-The simulator build completed with an Xcode build time of 33.8 seconds.
+The integration simulator build completed with an Xcode build time of 33.8
+seconds. The normal app was rebuilt in 31.1 seconds, installed and launched
+on the same simulator; the Chinese setup screen rendered correctly.
 
 scripts/build_ios.sh device now creates an unsigned ARM64 IPA via
 scripts/package_ios.py, in addition to the development app ZIP. The packager

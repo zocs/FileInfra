@@ -5,10 +5,10 @@
 - 版本为 0.5.17+62，发布标签固定到 7405197d97b30378822b94d6c3941c5897e0fbd6，旧标签保持不变。
 - [分支 CI](https://github.com/zocs/FileInfra/actions/runs/53124929502) 9/9 成功；[标签 CI](https://github.com/zocs/FileInfra/actions/runs/53129539421) 10/10 成功，包括自动 Release。
 - [正式发布](https://github.com/zocs/FileInfra/releases/tag/v0.5.17) 已完成，发布时间为 2027-01-01 20:03:39 Asia/Shanghai。
-- 已下载全部 21 个附件，大小与 GitHub SHA-256 均匹配；checksums.txt 的 20 个安装包条目全部通过。
-- 中英文安装包清单均提供直接下载链接，21 个唯一链接与实际附件逐一匹配；后续发布模板同步，覆盖未来版本的工作流回归通过。
+- 新增未签名 iOS IPA 后，已核验全部 22 个附件，大小与 GitHub SHA-256 均匹配；checksums.txt 的 21 个程序包条目全部通过，原程序包哈希不变。
+- 中英文安装包清单均提供直接下载链接，22 个唯一链接与实际附件逐一匹配；后续发布模板同步，覆盖未来版本的工作流回归通过。
 - Android 四种 APK 的版本与 ABI 正确，全部通过实际 APK 签名验证并保持原证书；macOS 两种包版本、架构和签名正确，Intel 核心实际 GET/PUT/MOVE/COPY 与三次重启通过。
-- iOS ARM64 包版本和三个 FFI 导出正确；Windows ZIP 包含三个 VC++ 运行库和 x64 程序，Linux 压缩包的核心架构正确。
+- iOS ARM64 ZIP/未签名 IPA 版本和三个 FFI 导出正确，发布说明提供 Sideloadly/AltStore 签名安装指引；Windows ZIP 包含三个 VC++ 运行库和 x64 程序，Linux 压缩包的核心架构正确。
 - 本地分析与 195 项 Flutter 测试通过（含实际浏览器）；Python 打包回归通过，四项真实 Gradle 测试覆盖十一种调用并通过。F-Droid 预检 32 PASS、1 WARN、0 FAIL，未提交上架。
 - 详细结果见 verification/published-v0.5.17.json。iOS 真机／后台、Apple Silicon 原生执行及正式 App Store 配置仍属独立验证范围。
 
@@ -87,7 +87,8 @@ v0.5.15 已于 2026-12-17 04:39:31 Asia/Shanghai 正式发布。
 
 - [ ] CI 构建全部通过
 - [ ] GitHub Release 已创建（自动由 CI 触发）
-- [ ] Release assets 完整（四种 APK、Windows ZIP/NSIS、Linux 正常/compat 包、macOS arm64/x64 ZIP、实验性 iOS ZIP及 checksums.txt）
+- [ ] Release assets 完整（四种 APK、Windows ZIP/NSIS、Linux 正常/compat 包、macOS arm64/x64 ZIP、实验性 iOS 未签名 IPA/开发 ZIP 及 checksums.txt）
+- [ ] iOS IPA 为设备构建，Payload 结构、版本、架构、原生符号和未签名状态已验证；提供 Sideloadly/AltStore 签名安装说明，模拟器与真机验证分别记录
 - [ ] 下载实际产物并核对 SHA-256、版本、架构和签名；校验文件使用平铺下载文件名
 - [ ] F-Droid 配方固定到公开可达且包含当前版本/无签名支持的源码提交；用预先存在的稳定提交避免自引用占位 SHA
 
@@ -149,3 +150,18 @@ v0.5.15 已于 2026-12-17 04:39:31 Asia/Shanghai 正式发布。
 交付 ZIP SHA-256：`9cd6c8fdd79970d822b86ef639476fb553410fd6e90d8e61f4e1fab1f9ced02f`。
 
 Windows 32 位 x86 Flutter GUI 不受 SDK 支持，未提供此包。Android 16 KB 页设备、实际升级安装、Linux 实体桌面与 macOS 真机仍需另行验证；macOS 未做 Apple 签名验证，iOS 仅实验性无签名产物。这些范围没有以源码审查或 CI 编译替代实测。
+
+## v0.5.17 iOS packaging follow-up (2027-01-01)
+
+- Original release/tag CI passed 10/10. Tag remains 7405197d97b30378822b94d6c3941c5897e0fbd6.
+- Added unsigned ARM64 IPA, repackaged from the original verified device ZIP;
+  executable contents are unchanged. Existing platform packages are retained.
+- All 22 live attachments, 21 program checksums and 44 bilingual direct links
+  are verified. Release text has no emoji and links Sideloadly/AltStore for signing.
+- Local iPhone 17 Pro/iOS 26.5 foreground integration, three starts/stops and
+  immediate port rebind passed. The normal simulator app built, installed,
+  launched and displayed its Chinese setup screen.
+- Build/packaging CI 53142938364 passed all eight required jobs; a macOS-only
+  cache rerun also passed. Release is skipped for main workflow_dispatch.
+- Physical iPhone installation/background operation and native Apple Silicon
+  execution remain outside these checks. See the published verification receipt.

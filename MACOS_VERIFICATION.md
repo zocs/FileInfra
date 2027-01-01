@@ -160,3 +160,32 @@ passed all nine required jobs. Its result-count guard confirms five native
 AppKit/capability tests actually passed. All twenty platform packages and
 checksums are prepared in the draft; twenty-one server SHA-256 values match
 the downloaded artifacts. The release remains unpublished.
+
+## Build optimization verified on 2027-01-01
+
+Full optimized CI passed all eight required jobs. A macOS-only rerun also
+passed; reused platform results remain successful and Release is skipped for
+main workflow_dispatch. Both macOS architectures are packaged from one fresh
+universal Release app, with separately compiled native libraries. Every
+Mach-O slice, framework symlink, signature and resource seal is audited,
+including after the ZIP round trip. Actual Release signed entitlements are
+checked for file-picker permission and absence of debug signing permissions.
+
+The packaged Intel Release app passed native FFI transfers/restarts and a
+real visible-window check. All six native AppKit/Keychain/StoreKit tests share
+one Debug build and passed with zero failures in both runs. Default local
+packaging still rebuilds Flutter; reuse requires an explicit second-package
+operation and a matching app version/build.
+
+Complete macOS job duration was 44 min 51 s initially and 35 min 20 s with
+confirmed cache hits, versus the original 57 min 22 s. See PERFORMANCE.md and
+verification/macos-build-2027-01-01.json for step times and the remaining Xcode
+resource-compilation wait.
+
+Reproduce the current two-architecture and native checks:
+
+    bash scripts/build_macos.sh aarch64
+    FILEINFRA_MACOS_REUSE_FLUTTER_BUILD=1 bash scripts/build_macos.sh x86_64
+    bash scripts/verify_macos_native.sh
+
+CI: https://github.com/zocs/FileInfra/actions/runs/53142938364

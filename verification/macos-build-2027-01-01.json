@@ -1,0 +1,278 @@
+{
+  "date": "2027-01-01",
+  "runner": "macos-26-intel",
+  "baseline_run": "https://github.com/zocs/FileInfra/actions/runs/53129539421",
+  "optimized_run": "https://github.com/zocs/FileInfra/actions/runs/53142938364",
+  "optimized_commit": "a9d985f071fcd013872b55b30608a482768b8297",
+  "baseline_jobs": [
+    {
+      "name": "macOS ARM64",
+      "seconds": 3442.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "seconds": 3.0
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "seconds": 3.0
+        },
+        {
+          "name": "Run subosito/flutter-action@v2",
+          "seconds": 61.0
+        },
+        {
+          "name": "Cache cargo",
+          "seconds": 7.0
+        },
+        {
+          "name": "Install Rust",
+          "seconds": 13.0
+        },
+        {
+          "name": "Build and package",
+          "seconds": 770.0
+        },
+        {
+          "name": "Verify native core on Intel host",
+          "seconds": 100.0
+        },
+        {
+          "name": "Verify native macOS controls and capabilities",
+          "seconds": 1126.0
+        },
+        {
+          "name": "Verify local StoreKit consumable purchases",
+          "seconds": 1352.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "seconds": 3.0
+        },
+        {
+          "name": "Post Cache cargo",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run subosito/flutter-action@v2",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "seconds": 2.0
+        },
+        {
+          "name": "Complete job",
+          "seconds": 1.0
+        }
+      ]
+    },
+    {
+      "name": "macOS x64 (Intel)",
+      "seconds": 1234.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "seconds": 3.0
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "seconds": 4.0
+        },
+        {
+          "name": "Run subosito/flutter-action@v2",
+          "seconds": 135.0
+        },
+        {
+          "name": "Cache cargo",
+          "seconds": 9.0
+        },
+        {
+          "name": "Install Rust",
+          "seconds": 17.0
+        },
+        {
+          "name": "Build and package",
+          "seconds": 1050.0
+        },
+        {
+          "name": "Verify macOS Intel native FFI",
+          "seconds": 2.0
+        },
+        {
+          "name": "Run actions/upload-artifact@v7",
+          "seconds": 5.0
+        },
+        {
+          "name": "Post Cache cargo",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Run subosito/flutter-action@v2",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "seconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "seconds": 3.0
+        }
+      ]
+    }
+  ],
+  "cold_job": {
+    "name": "macOS x64 + ARM64",
+    "seconds": 2691.0,
+    "steps": [
+      {
+        "name": "Set up job",
+        "seconds": 4.0
+      },
+      {
+        "name": "Run actions/checkout@v7",
+        "seconds": 4.0
+      },
+      {
+        "name": "Run subosito/flutter-action@v2",
+        "seconds": 94.0
+      },
+      {
+        "name": "Identify Apple compiler",
+        "seconds": 1.0
+      },
+      {
+        "name": "Cache compiled macOS builds",
+        "seconds": 1.0
+      },
+      {
+        "name": "Install Rust",
+        "seconds": 24.0
+      },
+      {
+        "name": "Build universal app and package both architectures",
+        "seconds": 1110.0
+      },
+      {
+        "name": "Verify released Intel native FFI and window",
+        "seconds": 19.0
+      },
+      {
+        "name": "Verify all macOS native capabilities and StoreKit",
+        "seconds": 1193.0
+      },
+      {
+        "name": "Run actions/upload-artifact@v7",
+        "seconds": 6.0
+      },
+      {
+        "name": "Run actions/upload-artifact@v7",
+        "seconds": 3.0
+      },
+      {
+        "name": "Post Cache compiled macOS builds",
+        "seconds": 113.0
+      },
+      {
+        "name": "Post Run subosito/flutter-action@v2",
+        "seconds": 108.0
+      },
+      {
+        "name": "Post Run actions/checkout@v7",
+        "seconds": 1.0
+      },
+      {
+        "name": "Complete job",
+        "seconds": 2.0
+      }
+    ]
+  },
+  "cold_reduction_percent": 21.82,
+  "cold_tests_passed": 6,
+  "cold_test_execution_seconds": 49.828,
+  "cold_cache_misses": [
+    "Flutter SDK",
+    "Pub dependencies",
+    "Compiled macOS outputs"
+  ],
+  "cold_caches_saved": true,
+  "scope": "One observed run per condition. Includes setup, package checks, native tests and cache overhead. Baseline Intel job ran in parallel; its time is not added to baseline wall time.",
+  "warm_job": {
+    "name": "macOS x64 + ARM64",
+    "seconds": 2120.0,
+    "steps": [
+      {
+        "name": "Set up job",
+        "seconds": 4.0
+      },
+      {
+        "name": "Run actions/checkout@v7",
+        "seconds": 5.0
+      },
+      {
+        "name": "Run subosito/flutter-action@v2",
+        "seconds": 130.0
+      },
+      {
+        "name": "Identify Apple compiler",
+        "seconds": 1.0
+      },
+      {
+        "name": "Cache compiled macOS builds",
+        "seconds": 106.0
+      },
+      {
+        "name": "Install Rust",
+        "seconds": 23.0
+      },
+      {
+        "name": "Build universal app and package both architectures",
+        "seconds": 675.0
+      },
+      {
+        "name": "Verify released Intel native FFI and window",
+        "seconds": 49.0
+      },
+      {
+        "name": "Verify all macOS native capabilities and StoreKit",
+        "seconds": 1107.0
+      },
+      {
+        "name": "Run actions/upload-artifact@v7",
+        "seconds": 6.0
+      },
+      {
+        "name": "Run actions/upload-artifact@v7",
+        "seconds": 4.0
+      },
+      {
+        "name": "Post Cache compiled macOS builds",
+        "seconds": 1.0
+      },
+      {
+        "name": "Post Run subosito/flutter-action@v2",
+        "seconds": 5.0
+      },
+      {
+        "name": "Post Run actions/checkout@v7",
+        "seconds": 1.0
+      },
+      {
+        "name": "Complete job",
+        "seconds": 1.0
+      }
+    ]
+  },
+  "warm_tests_passed": 6,
+  "warm_test_execution_seconds": 51.714,
+  "warm_cache_hits": [
+    "Flutter SDK",
+    "Pub dependencies",
+    "Compiled macOS outputs"
+  ],
+  "warm_reduction_percent": 38.41,
+  "cold_attempt": 1,
+  "warm_attempt": 2,
+  "remaining_bottleneck": "Warm native log has a 982-second gap after ibtool compiles MainMenu.xib; Xcode resource compilation still dominates native validation. Cache does not remove every build step."
+}

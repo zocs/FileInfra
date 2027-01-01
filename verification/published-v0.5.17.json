@@ -8,8 +8,8 @@
   "assets": [
     {
       "name": "checksums.txt",
-      "size": 2055,
-      "digest": "sha256:9e6fd015083510b8bb81b8fed272eae6f35449284f22dd281e52b8ba2fabc86c"
+      "size": 2152,
+      "digest": "sha256:5d8b91e7ebb089ead736b0f7ecfee415ea908861a6b39f3c610523c418eed0df"
     },
     {
       "name": "fileinfra-0.5.17-android-arm64.apk",
@@ -45,6 +45,11 @@
       "name": "fileinfra-0.5.17-compat-linux-x86_64.tar.gz",
       "size": 12408639,
       "digest": "sha256:bafa03ff24592af0bbf21c6e6081e497271ce526f49a5d80405f70aa53eed06f"
+    },
+    {
+      "name": "FileInfra-0.5.17-ios-arm64.ipa",
+      "size": 10483549,
+      "digest": "sha256:d4191f43067da95b477fb5f0ff767f057d37c784a7eda6fac740cb8bc5ed0e0d"
     },
     {
       "name": "FileInfra-0.5.17-ios-arm64.zip",
@@ -113,7 +118,7 @@
     }
   ],
   "downloaded_assets_verified": true,
-  "checksums_verified": 20,
+  "checksums_verified": 21,
   "packages": [
     {
       "name": "fileinfra-0.5.17-android-arm64.apk",
@@ -205,5 +210,48 @@
   "real_gradle_guard_invocations": 11,
   "release_limits": "iOS device/background operation, native Apple Silicon execution and App Store configuration remain separate from these checks.",
   "release_notes": "Bilingual package descriptions directly link to every platform download and checksums.",
-  "release_notes_asset_links_verified": 21
+  "release_notes_asset_links_verified": 22,
+  "ios_simulator_integration": {
+    "date": "2027-01-01",
+    "device": "iPhone 17 Pro",
+    "os": "iOS 26.5",
+    "xcode": "26.6",
+    "result": "passed",
+    "coverage": "Authenticated GET/PUT/MOVE/COPY/DELETE, clipboard POST/GET, three start/stop cycles and immediate port rebind"
+  },
+  "ios_ipa": {
+    "name": "FileInfra-0.5.17-ios-arm64.ipa",
+    "source": "Repackaged from the existing verified v0.5.17 device app ZIP; executable unchanged",
+    "platform": "iPhoneOS",
+    "unsigned": true,
+    "payload_integrity_verified": true,
+    "physical_device_installation": "pending",
+    "signing_tools": [
+      "Sideloadly",
+      "AltStore"
+    ]
+  },
+  "ios_packaging_ci": {
+    "run": "https://github.com/zocs/FileInfra/actions/runs/53142938364",
+    "commit": "a9d985f",
+    "downloaded_ipa_verified": true,
+    "published_ipa_replaced": false
+  },
+  "optimized_build_ci": {
+    "run": "https://github.com/zocs/FileInfra/actions/runs/53142938364/attempts/1",
+    "commit": "a9d985f071fcd013872b55b30608a482768b8297",
+    "attempt": 1,
+    "required_jobs_passed": 8,
+    "release_job": "Skipped for main workflow_dispatch; published release and tag remain unchanged",
+    "macos_native_tests_passed": 6,
+    "cold_job_minutes": 44.85
+  },
+  "warm_cache_ci": {
+    "run": "https://github.com/zocs/FileInfra/actions/runs/53142938364/attempts/2",
+    "commit": "a9d985f071fcd013872b55b30608a482768b8297",
+    "required_jobs_passed": 8,
+    "macos_native_tests_passed": 6,
+    "macos_job_seconds": 2120.0,
+    "cache_hits": 3
+  }
 }

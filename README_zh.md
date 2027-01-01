@@ -66,7 +66,7 @@ F-Droid 元数据已准备，应用尚未上架。Flutter 不支持 Windows 32 �
     bash scripts/build_macos.sh x86_64
     bash scripts/build_ios.sh simulator
 
-构建脚本也支持 macOS aarch64 和无签名 iOS device。其他入口：[原生核心](scripts/build_dufs.sh)、[Linux](scripts/build_linux.sh)、[Android Docker](scripts/docker_build_android.sh)。Android 正式版需要原有密钥；FILEINFRA_UNSIGNED_RELEASE=1 用于明确的无签名构建。
+构建脚本也支持 macOS aarch64 和未签名 iOS IPA。其他入口：[原生核心](scripts/build_dufs.sh)、[Linux](scripts/build_linux.sh)、[Android Docker](scripts/docker_build_android.sh)。Android 正式版需要原有密钥；FILEINFRA_UNSIGNED_RELEASE=1 用于明确的无签名构建。
 
 验证记录：[macOS](MACOS_VERIFICATION.md) · [iOS](IOS_VERIFICATION.md) · [变更审查](REVIEW_REPORT.md) · [四小时稳定性](STABILITY_VERIFICATION.md) · [发布清单](RELEASE_CHECKLIST.md)。CI 构建各平台产物，必要检查通过后才发布。[报告问题](https://github.com/zocs/FileInfra/issues)。
 

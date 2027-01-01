@@ -2,13 +2,13 @@
 
 ## 当前项目
 
-- 0.5.17+62 已正式发布：两轮审查修复和版权署名已提交，分支 CI 9/9、标签 CI 10/10 成功；21 个附件下载与哈希校验通过。F-Droid 配方固定到独立源码提交 061a737c06077870418837842d0f44b391e64c75。
+- 0.5.17+62 已正式发布：两轮审查修复和版权署名已提交，分支 CI 9/9、标签 CI 10/10 成功；新增未签名 iOS IPA 后，22 个附件和 21 个程序包校验值已核验，原程序包哈希不变。F-Droid 配方固定到独立源码提交 061a737c06077870418837842d0f44b391e64c75。
 
 - 工作目录：`/Users/zocs/Devs/FileInfra`，日常开发使用 `main`。
 - 最新正式版本：[v0.5.17](https://github.com/zocs/FileInfra/releases/tag/v0.5.17)，`0.5.17+62`。
 - v0.5.14、v0.5.15、v0.5.16、v0.5.17 均已发布。发布标签保持原提交，不删除或重建旧标签；下次修改应用需提高版本号和 build number。
 - PR #1、#2 已合并。另有 `/Users/zocs/Devs/FileInfra-ios` 工作树，分支 `work/ios-simulator`；它不是最新开发入口，使用前先检查状态并同步 `main`。
-- 本次 CI、发布与本地验证均已结束；发布证据见 verification/published-v0.5.17.json。
+- 原发布 CI 已通过；新的 iOS 打包和 macOS 优化 CI 53142938364 的八项必需任务全部通过，macOS 缓存重跑也通过。发布证据见 verification/published-v0.5.17.json。
 
 ## 已完成与验证
 
@@ -16,9 +16,9 @@
 - iOS 改为静态链接 Rust FFI，模拟器前台文件传输、工具剪贴板、启停及端口释放通过。
 - 关于页面已实现 StoreKit 消耗型赞助；Apple CI 实际验证三个商品和重复购买。GitHub macOS 包隐藏购买入口。正式 App Store 配置尚未完成，细节只放在开发文档。
 - v0.5.15 新增工具页地址旁的浏览器按钮；v0.5.16 改为 24px 地球图标，保留“打开工具页”提示。使用实际地址和端口打开默认浏览器，失败时提示；复制地址和二维码行为保留。
-- 最新本地分析无问题，179 项 Flutter 测试通过。地球图标相关按钮／布局测试 32 项通过。真实 macOS 浏览器唤起测试通过。
+- 最新本地分析无问题，195 项 Flutter 测试通过。地球图标相关按钮／布局测试 32 项通过。真实 macOS 浏览器唤起测试通过。
 - [v0.5.16 标签 CI](https://github.com/zocs/FileInfra/actions/runs/50088132220) 10/10 成功，包括五项原生 macOS 测试、一项 StoreKit 测试和 Release。
-- 已下载全部 21 个正式附件，大小与 GitHub SHA-256 一致，20 个安装包的 checksums.txt 检查通过。
+- v0.5.17 已核验 22 个正式附件，大小与 GitHub SHA-256 一致，21 个程序包的 checksums.txt 检查通过。
 - 原生稳定性测试实际运行 14,520.03 秒，485 次循环，0 失败，描述符各次采样为 7。测试范围和库来源见 [稳定性报告](STABILITY_VERIFICATION.md)。
 
 ## 文档与措辞约定
@@ -51,3 +51,16 @@
 - `gh` 曾出现 EOF，可用 `GODEBUG=tlsmlkem=0,http2client=0` 重试。CI 网络故障先看实际错误，再重跑失败任务。
 - 本地日志／安装包位于忽略的 `build/`；长期证据见 [发布清单](RELEASE_CHECKLIST.md)、[代码审查](REVIEW_REPORT.md)、[iOS 验证](IOS_VERIFICATION.md) 和 `verification/published-v0.5.16.json`。
 - 远端已有两项独立 inout 签名工作流提交 `93f3431`、`95c6d54`，已保留；本会话未修改或发布这些独立产物。
+
+## iOS IPA 与 macOS 构建优化（2027-01-01）
+
+- 构建改进提交 a9d985f 已推送 main；CI：https://github.com/zocs/FileInfra/actions/runs/53142938364。
+- v0.5.17 新增未签名 ARM64 IPA，由原已验证的设备 ZIP 重新封装，二进制内容不变。发布说明提供 IPA 直链及 Sideloadly/AltStore 签名安装说明；勿再笼统写无法安装。原标签保持不变。
+- 本地 iPhone 17 Pro/iOS 26.5 集成测试再次通过，包括认证文件操作、剪贴板、三次启停和端口立即重绑定；正常应用也已编译、安装、启动并检查中文引导界面。
+- macOS 合并两个架构作业，复用一次 universal Flutter 构建，保留逐架构 Rust 核心与签名/权限/ZIP 检查；六项原生测试合并为一次 Debug 构建，Release 窗口和 FFI 检查保留。新增工具链感知的编译产物缓存。
+- 本地相关 26 项测试通过；脚本全集 46 项（5 项环境条件跳过），包装全集 35 项（17 项平台条件跳过）通过。
+- 最新本地 CocoaPods 位于 /Users/zocs/.gem/ruby/2.6.0/bin，运行时 RUBYOPT=-rlogger；原 Podfile.lock 已恢复，未提交工具版本变化。完整 Xcode 的 xcrun 环境 wrapper 位于 /tmp/fileinfra-xcode-bin。
+
+- 优化 CI 两轮已完成：首次八项必需任务全通过，macOS 同源码缓存重跑也全通过。两轮均实际执行六项原生测试；三个缓存命中已从日志确认。
+- macOS 完整作业从 57 分 22 秒降到首次 44 分 51 秒、缓存重跑 35 分 20 秒；两架构打包从 18 分 30 秒降到缓存 11 分 15 秒。剩余最长日志等待在 ibtool/MainMenu.xib 调用之后（982 秒），不宣称缓存消除所有 Xcode 构建步骤。
+- 验证证据已更新 verification/published-v0.5.17.json，并新增 verification/macos-build-2027-01-01.json；正式标签及原程序包未替换。

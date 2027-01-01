@@ -4,7 +4,7 @@
 
 Reviewed the current application, service lifecycle, Android integration and build scripts. Fixed startup authentication changing during persistence, out-of-order credential saves, custom permission conflicts, exit preference persistence, active log paths, stalled WebSocket shutdown and stale session messages, Android aggregate/abbreviated release signing checks, and Docker unsigned-option forwarding. Added the selected copyright attribution to About, LICENSE and the READMEs.
 
-Local validation before release preparation: Flutter analysis has no issues; all 195 tests passed after installing Node dependencies, including the real browser regression. Script tests passed with platform/tool skips. Four real Gradle fixture tests covering eleven invocations passed using temporary JDK 17 and Gradle 8.14; the fixture checks task resolution and signing selection, not actual APK signatures. Tests reproduced the authentication/save races and the stalled-client/late-message failures before the fixes. Preflight CI passed all nine required jobs; tag CI passed all ten jobs. All 21 published assets were downloaded and verified against GitHub sizes/digests and the twenty package checksums; APK signatures, Apple versions/architectures/signatures and Intel native transfers/restarts passed. See verification/published-v0.5.17.json.
+Local validation before release preparation: Flutter analysis has no issues; all 195 tests passed after installing Node dependencies, including the real browser regression. Script tests passed with platform/tool skips. Four real Gradle fixture tests covering eleven invocations passed using temporary JDK 17 and Gradle 8.14; the fixture checks task resolution and signing selection, not actual APK signatures. Tests reproduced the authentication/save races and the stalled-client/late-message failures before the fixes. Preflight CI passed all nine required jobs; tag CI passed all ten jobs. All 21 original published assets were downloaded and verified against GitHub sizes/digests and the twenty package checksums; APK signatures, Apple versions/architectures/signatures and Intel native transfers/restarts passed. See verification/published-v0.5.17.json.
 
 ## Apple-platform change review
 
@@ -117,3 +117,26 @@ Physical iPhone transfers, screen lock/background behavior, persisted access
 to external Files providers, native Apple Silicon execution and signed Mac
 App Store sandbox behavior remain unverified. iOS is experimental and
 foreground-only operation is the tested scope.
+
+## Build and packaging follow-up (2027-01-01)
+
+The iOS device output now includes a standard unsigned IPA. Packaging validates
+its iPhoneOS metadata, executable, Payload structure and archive integrity,
+rejects simulator/signed root bundles and preserves framework symlinks. Four
+boundary tests passed. The newly built CI IPA was downloaded and verified for
+ARM64, iOS 15+, 0.5.17+62 and native FFI exports. The published IPA instead
+retains the original v0.5.17 app executable via repackaging.
+
+macOS builds previously compiled the universal app in two architecture jobs
+and built native tests in separate Release/Debug DerivedData trees. Packaging
+now builds the universal app once, compiles each native core and verifies both
+archives. Six native tests share one Debug build; actual Release entitlements,
+FFI and window startup remain separately audited. Fourteen macOS packaging
+boundary tests and two native-test command/result guards passed.
+
+Full CI and the macOS cache rerun passed; all six native cases executed with
+zero failures in each run. The original macOS job took 57 min 22 s, the first
+optimized run 44 min 51 s, and the cache rerun 35 min 20 s. Timestamped evidence
+and the remaining Xcode resource-compilation wait are in PERFORMANCE.md and
+verification/macos-build-2027-01-01.json. Published asset/checksum/link evidence
+is in verification/published-v0.5.17.json.

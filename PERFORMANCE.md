@@ -119,5 +119,27 @@ are checked from actual signed entitlements; architecture, signatures, ZIP
 round trips, Intel FFI and GUI checks remain required. Flutter, compiled Cargo,
 Pods and Xcode build outputs are cached with compiler/toolchain-aware keys.
 
-The first optimized run starts without the new compiled-output cache. Actual
-CI timings will be recorded after completion; no warm-cache speedup is assumed.
+Measured complete macOS job times (including setup, checks and cache overhead):
+
+| Condition | Job time | Change from baseline |
+|---|---:|---:|
+| v0.5.17 original ARM64 job | 57 min 22 s | baseline |
+| Optimized first run, empty new caches | 44 min 51 s | 22% shorter |
+| Same-source rerun, three cache hits | 35 min 20 s | 38% shorter |
+
+The first run's two-architecture packaging took 18 min 30 s and native
+validation 19 min 53 s. The cached rerun took 11 min 15 s and 18 min 27 s,
+respectively. All six native tests passed in both runs; actual XCTest execution
+was 49.828 s / 51.714 s. Cache hits for Flutter SDK, Pub packages and compiled
+outputs were confirmed from logs, rather than inferred from job success.
+
+The longest remaining log gap was 982 s immediately after the cached native
+build invoked ibtool for MainMenu.xib. The Xcode build still has a substantial
+resource-compilation wait; compiled caches do not remove every step. These
+are one observed run per condition on hosted Intel runners, with identical
+source for the two optimized runs; future source/toolchain changes can require
+more compilation.
+
+Evidence: [cold CI](https://github.com/zocs/FileInfra/actions/runs/53142938364/attempts/1),
+[cached CI](https://github.com/zocs/FileInfra/actions/runs/53142938364/attempts/2),
+[recorded durations](verification/macos-build-2027-01-01.json).
