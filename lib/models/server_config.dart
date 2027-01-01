@@ -14,6 +14,7 @@ class ServerConfig {
   static const _authStorageKey = 'server_auth';
   static const _macosPortMigrationKey = 'macos_default_port_migrated';
   static const _iosPortMigrationKey = 'ios_default_port_migrated';
+  Future<void> _saveTransition = Future<void>.value();
 
   /// Apple platforms share 5010; macOS Control Center commonly occupies 5000.
   static int get defaultPort =>
@@ -245,10 +246,23 @@ class ServerConfig {
   /// 抛错，绝不能让它阻断整个 save（否则首次设置向导点「开始使用」时
   /// onSetupDone 不执行，UI 卡在向导，但 SharedPreferences 已写入成功 ——
   /// 表现为“重启后才进首页”）。凭据写不进去按无凭据处理，不升级为异常。
-  Future<void> save() async {
+  Future<void> save() {
+    // Every UI edit can save while an earlier keyring write is pending. Keep
+    // each snapshot intact and order writes so old credentials cannot return
+    // after the user changes or disables authentication.
+    final settings = jsonEncode(toJson());
+    final credentials = auth;
+    final operation = _saveTransition.then(
+      (_) => _saveSnapshot(settings, credentials),
+    );
+    _saveTransition = operation.catchError((Object _) {});
+    return operation;
+  }
+
+  Future<void> _saveSnapshot(String settings, String? credentials) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('server_config', jsonEncode(toJson()));
-    if (auth == null || auth!.isEmpty) {
+    await prefs.setString('server_config', settings);
+    if (credentials == null || credentials.isEmpty) {
       try {
         await _secureStorage.delete(key: _authStorageKey);
       } catch (e) {
@@ -257,7 +271,7 @@ class ServerConfig {
       return;
     }
     try {
-      await _secureStorage.write(key: _authStorageKey, value: auth!);
+      await _secureStorage.write(key: _authStorageKey, value: credentials);
     } catch (e) {
       debugPrint('secure storage write failed: $e');
     }

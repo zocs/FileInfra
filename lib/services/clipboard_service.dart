@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:qr/qr.dart';
 
@@ -10,7 +11,7 @@ import 'package:qr/qr.dart';
 ///
 /// 默认端口 = dufs 端口 + [portOffset]，dufs 因自动+1 变化时剪贴板也
 /// 跟随+1；若自身端口被占用，独立再+1 最多 [maxBump] 步。
-/// 零第三方依赖，纯 dart:io 实现。
+/// HTTP/WebSocket 使用 dart:io，二维码在本地生成。
 class ClipboardService {
   /// 剪贴板端口与 dufs 端口之间的固定差值。
   /// 默认 dufs 5000 → 剪贴板 7000。避开浏览器黑名单端口（如 6000=X11）。
@@ -20,7 +21,7 @@ class ClipboardService {
   static const int maxBump = 9;
 
   HttpServer? _server;
-  final Set<WebSocket> _clients = {};
+  final Map<WebSocket, Socket> _clients = {};
   String? _text;
   int _updatedAt = 0;
   bool _running = false;
@@ -54,6 +55,7 @@ class ClipboardService {
       try {
         _server = await HttpServer.bind(InternetAddress.anyIPv4, port);
         _running = true;
+        lastError = null;
         debugPrint('ClipboardService: bound on port $port (dufs $dufsPort)');
         _server!.listen(
           _handleRequest,
@@ -165,19 +167,28 @@ class ClipboardService {
     _running = false;
     final server = _server;
     _server = null;
-    final clients = _clients.toList();
+    final clients = _clients.entries.toList();
     _clients.clear();
     _text = null;
     _updatedAt = 0;
-    for (final c in clients) {
-      try {
-        await c.close();
-      } catch (_) {}
-    }
-    try {
-      await server?.close(force: true);
-    } catch (_) {}
+    await Future.wait([
+      if (server != null)
+        server.close(force: true).then<void>((_) {}).catchError((Object _) {}),
+      for (final client in clients) _closeClient(client.key, client.value),
+    ]);
     debugPrint('ClipboardService: stopped');
+  }
+
+  Future<void> _closeClient(WebSocket client, Socket socket) async {
+    try {
+      await client
+          .close(WebSocketStatus.goingAway)
+          .timeout(const Duration(milliseconds: 200));
+    } catch (_) {
+      // A peer can stop reading while broadcasts are still queued.
+    } finally {
+      socket.destroy();
+    }
   }
 
   /// 当前共享文本（供 Android 原生侧拉取剪贴板用）。
@@ -188,7 +199,7 @@ class ClipboardService {
     _text = text;
     _updatedAt = DateTime.now().millisecondsSinceEpoch;
     final msg = _buildClipboardMsg();
-    for (final c in _clients) {
+    for (final c in _clients.keys) {
       if (c.readyState == WebSocket.open) {
         c.add(msg);
       }
@@ -253,18 +264,37 @@ class ClipboardService {
 
   Future<void> _upgradeToWs(HttpRequest req) async {
     final server = _server;
-    WebSocket? ws;
+    Socket? socket;
+    late WebSocket ws;
     try {
-      ws = await WebSocketTransformer.upgrade(req);
+      // Keep the detached socket so shutdown can discard queued output when a
+      // peer stops reading. WebSocket.close alone can wait indefinitely. The
+      // request was already validated by isUpgradeRequest and the Origin gate.
+      final key = req.headers.value('Sec-WebSocket-Key')!;
+      const guid = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+      final accept = base64Encode(sha1.convert(utf8.encode('$key$guid')).bytes);
+      req.response
+        ..statusCode = HttpStatus.switchingProtocols
+        ..headers.set(HttpHeaders.connectionHeader, 'Upgrade')
+        ..headers.set(HttpHeaders.upgradeHeader, 'websocket')
+        ..headers.set('Sec-WebSocket-Accept', accept)
+        ..contentLength = 0;
+      socket = await req.response.detachSocket();
+      if (!_running || !identical(server, _server)) {
+        socket.destroy();
+        return;
+      }
+      ws = WebSocket.fromUpgradedSocket(
+        socket,
+        serverSide: true,
+        compression: CompressionOptions.compressionOff,
+      );
     } catch (e) {
+      socket?.destroy();
       debugPrint('ClipboardService: WS upgrade failed: $e');
       return;
     }
-    if (!_running || !identical(server, _server)) {
-      await ws.close(WebSocketStatus.goingAway);
-      return;
-    }
-    _clients.add(ws);
+    _clients[ws] = socket;
     debugPrint(
       'ClipboardService: WS client connected (total=${_clients.length})',
     );
@@ -274,11 +304,12 @@ class ClipboardService {
 
     ws.listen(
       (data) {
+        if (!_running || !identical(server, _server)) return;
         // 二进制帧时 data 是 List<int>，仅处理文本帧，避免强转抛 TypeError
         if (data is String) {
           if (data.length > maxClipboardBodyBytes ||
               utf8.encode(data).length > maxClipboardBodyBytes) {
-            ws!.close(WebSocketStatus.messageTooBig, 'message too large');
+            ws.close(WebSocketStatus.messageTooBig, 'message too large');
             return;
           }
           final msg = _parseClientMsg(data);
@@ -288,13 +319,13 @@ class ClipboardService {
         }
       },
       onDone: () {
-        _clients.remove(ws);
+        _clients.remove(ws)?.destroy();
         debugPrint(
           'ClipboardService: WS client disconnected (remaining=${_clients.length})',
         );
       },
       onError: (e) {
-        _clients.remove(ws);
+        _clients.remove(ws)?.destroy();
         debugPrint('ClipboardService: WS client error: $e');
       },
     );

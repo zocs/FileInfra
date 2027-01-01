@@ -40,6 +40,48 @@ void main() {
     binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
   });
 
+  test(
+    'startup uses a snapshot of the selected path and permissions',
+    () async {
+      final root = await Directory.systemTemp.createTemp('fi-start-snapshot-');
+      final requested = Completer<void>();
+      final reply = Completer<String>();
+      final core = ArgumentRecordingCore();
+      final service = DufsService(ffi: core);
+      binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (_) {
+        requested.complete();
+        return reply.future;
+      });
+      final probe = await ServerSocket.bind(InternetAddress.anyIPv4, 0);
+      final port = probe.port;
+      await probe.close();
+      final config = ServerConfig(
+        path: root.path,
+        port: port,
+        readonly: false,
+        allowSearch: true,
+        auth: 'original:password',
+      );
+      try {
+        final starting = service.startServer(config);
+        await requested.future;
+        config.path = '${root.path}/pending-share';
+        config.applyReadonly();
+        config.auth = 'pending:password';
+        reply.complete(root.path);
+        await starting;
+        expect(core.arguments!.last, root.path);
+        expect(core.arguments, contains('--allow-search'));
+        expect(core.arguments, contains('original:password@/:rw'));
+        expect(core.arguments, isNot(contains('pending:password@/:rw')));
+      } finally {
+        await service.stopServer();
+        service.dispose();
+        await root.delete(recursive: true);
+      }
+    },
+  );
+
   test('unwritable transfer log does not block native startup', () async {
     final root = await Directory.systemTemp.createTemp('fi-ios-log-fallback-');
     final blocked = File('${root.path}/not-a-directory');

@@ -156,6 +156,14 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                Text(
+                  kCopyright,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 12),
                 if (_supportAvailable)
                   OutlinedButton.icon(
                     icon: const Icon(Icons.coffee_outlined),
@@ -189,8 +197,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         context: context,
                         applicationName: 'FileInfra',
                         applicationVersion: 'v$appVersion',
-                        applicationLegalese:
-                            'Copyright (c) 2026 zocs\nMIT License',
+                        applicationLegalese: '$kCopyright\nMIT License',
                       ),
                     ),
                   ],

@@ -87,6 +87,7 @@ void main() {
     // 首选端口被占，应退到 +1
     expect(svc.isRunning, isTrue);
     expect(svc.port, dufsPort + ClipboardService.portOffset + 1);
+    expect(svc.lastError, isNull);
 
     await svc.stop();
     await blocker.close(force: true);

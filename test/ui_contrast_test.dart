@@ -1,4 +1,5 @@
 import 'package:file_infra/app.dart' show presetColors;
+import 'package:file_infra/constants.dart';
 import 'package:file_infra/l10n/app_localizations.dart';
 import 'package:file_infra/models/server_config.dart';
 import 'package:file_infra/pages/home_page.dart';
@@ -75,6 +76,7 @@ void main() {
           scheme.surface,
         );
         _expectContrast('v0.0.0', aboutBackground);
+        _expectContrast(kCopyright, aboutBackground);
         _expectContrast('github.com/zocs/fileinfra', aboutBackground);
         final helpBackground = Color.alphaBlend(
           scheme.surfaceContainerHighest.withValues(alpha: 0.5),

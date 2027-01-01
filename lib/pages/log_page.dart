@@ -13,7 +13,12 @@ import '../services/dufs_service.dart';
 
 class LogPage extends StatelessWidget {
   final ServerConfig config;
-  const LogPage({super.key, required this.config});
+  final Future<String?> Function(String) openFile;
+  const LogPage({
+    super.key,
+    required this.config,
+    this.openFile = openLocalFile,
+  });
 
   AppLocalizations get l10n => AppLocalizations(config.language);
 
@@ -264,12 +269,13 @@ class LogPage extends StatelessWidget {
   /// 点击记录 → 用系统关联程序打开对应的本地文件
   Future<void> _openEntry(BuildContext context, TransferLog entry) async {
     final messenger = ScaffoldMessenger.of(context);
-    final target = resolveTarget(entry.path, config.path);
+    final root = context.read<DufsService>().activePath;
+    final target = resolveTarget(entry.path, root ?? '');
     if (target == null) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.t('log.fileGone'))));
       return;
     }
-    final failure = await openLocalFile(target);
+    final failure = await openFile(target);
     if (failure == null) return;
     final String text;
     switch (failure) {
@@ -295,8 +301,9 @@ class LogPage extends StatelessWidget {
   static Future<String?> openLocalFile(String path) async {
     if (Platform.isAndroid) {
       try {
-        final r = await const MethodChannel(kMethodChannel)
-            .invokeMethod<String>('openFile', {'path': path});
+        final r = await const MethodChannel(
+          kMethodChannel,
+        ).invokeMethod<String>('openFile', {'path': path});
         switch (r) {
           case 'done':
             return null;

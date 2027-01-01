@@ -70,4 +70,4 @@ F-Droid 元数据已准备，应用尚未上架。Flutter 不支持 Windows 32 �
 
 验证记录：[macOS](MACOS_VERIFICATION.md) · [iOS](IOS_VERIFICATION.md) · [变更审查](REVIEW_REPORT.md) · [四小时稳定性](STABILITY_VERIFICATION.md) · [发布清单](RELEASE_CHECKLIST.md)。CI 构建各平台产物，必要检查通过后才发布。[报告问题](https://github.com/zocs/FileInfra/issues)。
 
-MIT © zocs。感谢 [dufs](https://github.com/sigoden/dufs) 的贡献者。
+MIT · Copyright © 2026–2027 Zachary Jiang。感谢 [dufs](https://github.com/sigoden/dufs) 的贡献者。

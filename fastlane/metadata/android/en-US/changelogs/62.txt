@@ -1,0 +1,1 @@
+Fix startup authentication and password persistence, custom search/archive permissions, remembered exit actions, and log file paths after changing directories. Stop stalled tools connections promptly, improve transfer statistics updates, and add copyright attribution to About.

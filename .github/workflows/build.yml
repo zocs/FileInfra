@@ -119,6 +119,8 @@ jobs:
       - name: Android notification and activity regressions
         working-directory: android
         run: ./gradlew :app:testDebugUnitTest --console=plain
+      - name: Android release signing guard regressions
+        run: FILEINFRA_TEST_GRADLE="$PWD/android/gradlew" python3 scripts/tests/android_release_guard_test.py -v
       - name: Resolve and check NDK version
         run: |
           NDK_DIR=$(find "$ANDROID_HOME/ndk" -maxdepth 1 -type d -name '[0-9]*' | sort -V | tail -1)

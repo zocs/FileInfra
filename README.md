@@ -70,4 +70,4 @@ Build scripts also support macOS aarch64 and unsigned iOS device apps. Other tar
 
 Verification: [macOS](MACOS_VERIFICATION.md) · [iOS](IOS_VERIFICATION.md) · [change review](REVIEW_REPORT.md) · [4-hour stability](STABILITY_VERIFICATION.md) · [release checklist](RELEASE_CHECKLIST.md). CI builds all targets; releases wait for required checks. [Report bugs](https://github.com/zocs/FileInfra/issues).
 
-MIT © zocs. Thanks to the [dufs](https://github.com/sigoden/dufs) contributors.
+MIT · Copyright © 2026–2027 Zachary Jiang. Thanks to the [dufs](https://github.com/sigoden/dufs) contributors.

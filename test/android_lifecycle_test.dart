@@ -102,6 +102,7 @@ void main() {
     () async {
       await service.restoreFromService();
       expect(service.isRunning, isTrue);
+      expect(service.activePath, temporary.path);
       expect(service.clipboardUrl, isNotNull);
       expect(addressUpdates.single['clipboardAddress'], service.clipboardUrl);
       final client = HttpClient();
@@ -135,6 +136,7 @@ void main() {
       nativeInfo['isRunning'] = false;
       await nativeStopped(1);
       expect(service.isRunning, isFalse);
+      expect(service.activePath, isNull);
       expect(service.clipboardUrl, isNull);
       await closed.future.timeout(const Duration(seconds: 2));
       await expectToolsClosed(url);
@@ -144,11 +146,13 @@ void main() {
   test('a delayed stop callback cannot close a newer native run', () async {
     await service.restoreFromService();
     nativeInfo['generation'] = 2;
+    nativeInfo['path'] = '${temporary.path}/new-share';
     await service.restoreFromService();
     final url = service.clipboardUrl;
     expect(url, isNotNull);
     await nativeStopped(1);
     expect(service.isRunning, isTrue);
+    expect(service.activePath, '${temporary.path}/new-share');
     expect(service.clipboardUrl, url);
     await nativeStopped(2);
     expect(service.isRunning, isFalse);

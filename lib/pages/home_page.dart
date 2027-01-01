@@ -158,14 +158,15 @@ class _HomePageState extends State<HomePage>
     if (result == null) return;
     final actionResult = result['action'] as String;
     final dontAsk = result['dontAsk'] as bool;
+    if (dontAsk) {
+      _config.closeAction = actionResult;
+      await _config.save();
+    }
+    if (!mounted) return;
     if (actionResult == 'tray') {
       windowManager.hide();
     } else {
       await _exitApp(service);
-    }
-    if (dontAsk) {
-      _config.closeAction = actionResult;
-      await _config.save();
     }
   }
 
@@ -667,7 +668,10 @@ class _HomePageState extends State<HomePage>
         'icon': Icons.search,
         'disabled': singleFile,
         'onChanged': (v) async {
-          setState(() => _config.allowSearch = v);
+          setState(() {
+            _config.allowSearch = v;
+            if (v) _config.readonly = false;
+          });
           await _saveConfig();
         },
       },
@@ -677,7 +681,10 @@ class _HomePageState extends State<HomePage>
         'icon': Icons.folder_zip,
         'disabled': false,
         'onChanged': (v) async {
-          setState(() => _config.allowArchive = v);
+          setState(() {
+            _config.allowArchive = v;
+            if (v) _config.readonly = false;
+          });
           await _saveConfig();
         },
       },
@@ -809,7 +816,11 @@ class _HomePageState extends State<HomePage>
                     stopping: true,
                   );
                 } else {
-                  if (_enableAuth && _config.auth == null) {
+                  // Capture the checked input before saving: advanced controls
+                  // remain editable while persistence is pending.
+                  final snapshot = ServerConfig.fromJson(_config.toJson())
+                    ..auth = _buildAuth();
+                  if (_enableAuth && snapshot.auth == null) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text(l10n.t('home.authRequired'))),
                     );
@@ -817,7 +828,7 @@ class _HomePageState extends State<HomePage>
                   }
                   await _runServerTransition(() async {
                     await _saveConfig();
-                    await service.startServer(_config);
+                    await service.startServer(snapshot);
                   }, stopping: false);
                 }
               },

@@ -1,4 +1,12 @@
-# Apple-platform change review
+# Code review records
+
+## 0.5.17 review and fixes (2027-01-01)
+
+Reviewed the current application, service lifecycle, Android integration and build scripts. Fixed startup authentication changing during persistence, out-of-order credential saves, custom permission conflicts, exit preference persistence, active log paths, stalled WebSocket shutdown and stale session messages, Android aggregate/abbreviated release signing checks, and Docker unsigned-option forwarding. Added the selected copyright attribution to About, LICENSE and the READMEs.
+
+Local validation before release preparation: Flutter analysis has no issues; 194 tests passed and one browser test skipped pending Node dependencies. Script tests passed with platform/tool skips. Four real Gradle fixture tests covering eleven invocations passed using temporary JDK 17 and Gradle 8.14; the fixture checks task resolution and signing selection, not actual APK signatures. Tests reproduced the authentication/save races and the stalled-client/late-message failures before the fixes. Full cross-platform release CI and packaged verification will be recorded after completion.
+
+## Apple-platform change review
 
 Reviewed on 2026-12-16 against `main` and release candidate `d457277`.
 The scope is all changed first-party code, build configuration, tests and

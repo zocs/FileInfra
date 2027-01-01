@@ -6,3 +6,4 @@ library;
 
 const String kReverseDomain = 'cc.merr.fileinfra';
 const String kMethodChannel = '$kReverseDomain/native';
+const String kCopyright = 'Copyright © 2026–2027 Zachary Jiang';

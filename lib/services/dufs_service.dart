@@ -133,6 +133,7 @@ class DufsService extends ChangeNotifier {
 
   /// 实际绑定的端口（可能因冲突自动 +1，与 ServerConfig.port 解耦）
   int _activePort = 0;
+  String? _activePath;
 
   /// 传输日志（最新的在前）
   final List<TransferLog> _transferLogs = [];
@@ -165,6 +166,9 @@ class DufsService extends ChangeNotifier {
   /// the port to find a free one. UI should prefer this for URLs while
   /// keeping ServerConfig.port as the user's stored preference.
   int get activePort => _activePort;
+
+  /// The file or directory used by this run, independent of pending UI edits.
+  String? get activePath => _activePath;
   int get totalRequests => _totalRequests;
   String? get lastActivity => _lastActivity;
 
@@ -410,7 +414,9 @@ class DufsService extends ChangeNotifier {
     _isStarting = true;
     final generation = ++_startGeneration;
     try {
-      await _startServerLocked(config, generation);
+      final snapshot = ServerConfig.fromJson(config.toJson())
+        ..auth = config.auth;
+      await _startServerLocked(snapshot, generation);
     } finally {
       _isStarting = false;
     }
@@ -575,6 +581,7 @@ class DufsService extends ChangeNotifier {
       }
 
       if (_disposed || generation != _startGeneration) return;
+      _activePath = config.path;
       _isRunning = true;
       final gen = generation;
       // 立即通知 UI 翻转（「启动服务」→「停止服务」），让用户感知服务已启动。
@@ -656,6 +663,7 @@ class DufsService extends ChangeNotifier {
       _error = 'Start failed: $e';
       _isRunning = false;
       _activePort = 0;
+      _activePath = null;
       await _stopTools();
       _notifyState();
       _log('failed: $e');
@@ -1074,6 +1082,7 @@ class DufsService extends ChangeNotifier {
     _nativeGeneration = null;
     _serverUrl = null;
     _activePort = 0;
+    _activePath = null;
     _totalRequests = 0;
     _lastActivity = null;
     _lastActivityAt = null;
@@ -1140,6 +1149,7 @@ class DufsService extends ChangeNotifier {
         }
         _nativeGeneration = nativeGeneration;
         _activePort = port;
+        _activePath = info['path'] as String?;
         if (!sameRun &&
             !await _prepareLogFile(
               generation,

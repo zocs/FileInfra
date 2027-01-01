@@ -4,6 +4,26 @@
 
 ## [Unreleased]
 
+## [v0.5.17](https://github.com/zocs/FileInfra/releases/tag/v0.5.17) (2027-01-01)
+
+**中文：**
+
+- 🔒 启动前校验实际用户名和密码，固定本次启动配置；不完整的凭据或保存期间的编辑不会导致匿名启动。配置保存按顺序执行，避免旧密码覆盖更新或关闭认证的操作。
+- 🐛 修复自定义搜索／归档权限与只读预设冲突，以及“退出并不再询问”无法保存的问题。传输日志使用实际分享路径，运行中改选目录不会打开错误的同名文件。
+- 🐛 工具页客户端停止读取时，连接关闭超时后释放底层 socket；拒绝旧会话的延迟消息，成功切换工具端口后清除旧错误提示。
+- 📦 Android Release 始终使用正式签名或明确的无签名模式；签名检查覆盖汇总和缩写任务，Docker 构建正确转发无签名开关。
+- ⚡ 传输统计更新不再重复刷新整个首页和二维码，构建复用独立缓存。
+- 📖 关于页面加入 Copyright © 2026–2027 Zachary Jiang，许可证与中英文 README 同步署名。
+
+**English:**
+
+- 🔒 Validate the entered username and password and capture the startup configuration before saving. Incomplete credentials or edits during persistence cannot start an anonymous share. Saves run in order so old passwords cannot overwrite updates or disabling authentication.
+- 🐛 Fix custom search/archive permissions conflicting with the readonly preset and persist the remembered exit action before quitting. Transfer logs use the active share path after pending directory edits.
+- 🐛 Release stalled tools connections after a bounded shutdown, reject delayed messages from an old session, and clear stale errors after successfully choosing another tools port.
+- 📦 Require release signing or explicit unsigned mode for aggregate and abbreviated Android tasks; forward the unsigned option into Docker builds.
+- ⚡ Update transfer statistics without rebuilding the whole home page and QR code; reuse separate build caches.
+- 📖 Add Copyright © 2026–2027 Zachary Jiang to About and align the license and bilingual READMEs.
+
 ## [v0.5.16](https://github.com/zocs/FileInfra/releases/tag/v0.5.16) (2026-12-17)
 
 - 工具页打开按钮改用更直观的地球图标，保留“打开工具页”提示和默认浏览器打开行为。
