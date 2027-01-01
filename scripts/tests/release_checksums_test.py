@@ -65,6 +65,14 @@ class ReleaseChecksumTest(unittest.TestCase):
         self.assertEqual(len(lines), 1)
         self.assertTrue(lines[0].endswith("  " + package.name), lines)
 
+    def test_unsigned_ipa_is_included_in_the_download_checksums(self):
+        package = self.artifact("ios/FileInfra-1.2.3-ios-arm64.ipa")
+        result = self.generate()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        lines = (self.artifacts / "checksums.txt").read_text().splitlines()
+        self.assertEqual(len(lines), 1)
+        self.assertTrue(lines[0].endswith("  " + package.name), lines)
+
 
 if __name__ == "__main__":
     unittest.main()

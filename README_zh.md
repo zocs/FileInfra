@@ -39,7 +39,7 @@
 | Android | 通用或分架构 .apk | Android 7+；更新时保持同一种 APK 类型 |
 | Linux x64 / ARM64 | .AppImage、.deb、.tar.gz | 需要桌面库；旧系统选择 x64 compat 版 |
 | macOS Intel / Apple Silicon | macos-x64.zip / macos-arm64.zip | macOS 13+；首次打开请参阅下方说明 |
-| iOS | 无签名开发应用 | iOS 15+；模拟器前台分享已验证，真机待测试 |
+| iOS | [未签名 IPA](https://github.com/zocs/FileInfra/releases/latest) | iOS 15+；使用 [Sideloadly](https://sideloadly.io/) 或 [AltStore](https://altstore.io/) 签名安装；模拟器前台分享已验证，真机待测试 |
 
 F-Droid 元数据已准备，应用尚未上架。Flutter 不支持 Windows 32 位 x86 GUI。
 

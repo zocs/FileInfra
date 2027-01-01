@@ -7,7 +7,10 @@ cd "$(dirname "$SCRIPT_DIR")"
 case "${1:-device}" in
   device)
     bash "$SCRIPT_DIR/build_dufs.sh" ios-arm64
-    flutter build ios --release --no-codesign ;;
+    flutter build ios --release --no-codesign
+    version=$(awk '/^version:/ {split($2, parts, "+"); print parts[1]; exit}' pubspec.yaml)
+    python3 "$SCRIPT_DIR/package_ios.py" build/ios/iphoneos/Runner.app \
+      "build/ios/output/FileInfra-$version-ios-arm64.ipa" ;;
   simulator)
     case "$(uname -m)" in
       arm64) target=ios-simulator-arm64 ;;

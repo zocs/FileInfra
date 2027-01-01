@@ -13,7 +13,9 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ARCH=${1:-aarch64}
-VERSION=$(grep '^version:' pubspec.yaml | head -1 | awk '{print $2}' | awk -F'+' '{print $1}')
+APP_VERSION=$(grep '^version:' pubspec.yaml | head -1 | awk '{print $2}')
+VERSION=${APP_VERSION%%+*}
+BUILD_NUMBER=${APP_VERSION##*+}
 APP_NAME="FileInfra"
 
 # Architecture mapping. Unknown values are rejected instead of silently
@@ -39,11 +41,22 @@ DUFS_LIB="assets/dufs/libdufs-${DUFS_PLATFORM}.dylib"
 echo "Compiling dufs shared library for ${DUFS_PLATFORM}..."
 bash "${SCRIPT_DIR}/build_dufs.sh" "$DUFS_PLATFORM"
 
-# Build Flutter macOS (release = universal arm64 + x86_64 binary)
-flutter build macos --release
-
 BUILD_DIR="build/macos/Build/Products/Release"
 OUTPUT_DIR="build/macos/output"
+# Reuse only the fresh universal app from the first architecture in this CI job.
+# Default invocations always rebuild; an explicit second-package operation
+# validates the version/build before reusing the app.
+if [ "${FILEINFRA_MACOS_REUSE_FLUTTER_BUILD:-0}" = 1 ]; then
+  python3 - "$BUILD_DIR/$APP_NAME.app" "$VERSION" "$BUILD_NUMBER" << 'PY'
+import pathlib, plistlib, sys
+app = pathlib.Path(sys.argv[1])
+info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
+if info.get('CFBundleShortVersionString') != sys.argv[2] or str(info.get('CFBundleVersion')) != sys.argv[3]:
+    raise SystemExit('ERROR: reused Flutter app does not match the requested version/build')
+PY
+else
+  flutter build macos --release
+fi
 mkdir -p "$OUTPUT_DIR"
 ARCHIVE_PATH="${OUTPUT_DIR}/${ARCHIVE_NAME}.zip"
 # A failed signing/verification attempt must not leave a previous archive
@@ -119,11 +132,19 @@ verify_signed_bundle() {
   # Deep verification alone does not prove that a copied library was added
   # to the resource seal. Check the exact entry audited in v0.5.12.
   python3 - "$bundle" << 'PY'
-import pathlib, plistlib, sys
+import pathlib, plistlib, subprocess, sys
 bundle = pathlib.Path(sys.argv[1])
 seal = plistlib.loads((bundle / 'Contents/_CodeSignature/CodeResources').read_bytes())
 if not any('MacOS/libdufs.dylib' in seal.get(section, {}) for section in ('files', 'files2')):
     raise SystemExit('ERROR: libdufs.dylib is not sealed in the app signature')
+entitlements = plistlib.loads(subprocess.check_output(
+    ['codesign', '--display', '--entitlements', ':-', str(bundle)]))
+if entitlements.get('com.apple.security.files.user-selected.read-write') is not True:
+    raise SystemExit('ERROR: release app lacks signed file-picker permission')
+if entitlements.get('com.apple.security.app-sandbox') is not False:
+    raise SystemExit('ERROR: release app must use the configured unsandboxed permissions')
+if entitlements.get('com.apple.security.cs.allow-jit', False) or entitlements.get('com.apple.security.get-task-allow', False):
+    raise SystemExit('ERROR: release app must not retain debug signing permissions')
 PY
 }
 

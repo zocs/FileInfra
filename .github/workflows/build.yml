@@ -415,97 +415,57 @@ jobs:
           name: linux-x64-compat
           path: /tmp/compat-out/*
 
-  build-macos-arm64:
-    name: macOS ARM64
-    # Both ARM64 hosted pools failed allocation. Apple's SDK and Rust can
-    # cross-compile this package on Intel; native ARM64 device testing remains
-    # separate from architecture/signature checks and the host FFI test.
+  build-macos:
+    name: macOS x64 + ARM64
     runs-on: macos-26-intel
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/build/native-cargo
     steps:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
-      - name: Cache cargo
+          cache: true
+      - name: Identify Apple compiler
+        id: macos_compiler_info
+        run: echo "version=$(xcodebuild -version | shasum -a 256 | cut -c1-12)" >> "$GITHUB_OUTPUT"
+      - name: Cache compiled macOS builds
         uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-          key: cargo-aarch64-apple-darwin-${{ hashFiles('scripts/build_dufs.sh') }}
+            build/native-cargo
+            build/macos
+            .dart_tool/flutter_build
+            macos/Pods
+          key: macos-compiled-v1-${{ env.FLUTTER_VERSION }}-${{ env.RUST_VERSION }}-${{ steps.macos_compiler_info.outputs.version }}-${{ hashFiles('pubspec.yaml', 'pubspec.lock', 'lib/**', 'macos/Runner/**', 'macos/RunnerTests/**', 'macos/Runner.xcodeproj/**', 'macos/Podfile*', 'scripts/build_dufs.sh', 'scripts/dufs-ffi/lib.rs') }}
           restore-keys: |
-            cargo-aarch64-apple-darwin-
+            macos-compiled-v1-${{ env.FLUTTER_VERSION }}-${{ env.RUST_VERSION }}-${{ steps.macos_compiler_info.outputs.version }}-
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: ${{ env.RUST_VERSION }}
-          targets: aarch64-apple-darwin
-      - name: Build and package
-        run: bash scripts/build_macos.sh aarch64
-      - name: Verify native core on Intel host
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - name: Build universal app and package both architectures
         run: |
-          bash scripts/build_dufs.sh macos-x86_64
-          python3 scripts/verify_dufs_ffi.py assets/dufs/libdufs-macos-x86_64.dylib
-      - name: Verify native macOS controls and capabilities
+          bash scripts/build_macos.sh aarch64
+          FILEINFRA_MACOS_REUSE_FLUTTER_BUILD=1 bash scripts/build_macos.sh x86_64
+      - name: Verify released Intel native FFI and window
+        run: |
+          python3 scripts/verify_dufs_ffi.py build/macos/output/FileInfra.app/Contents/MacOS/libdufs.dylib
+          xcrun swift scripts/verify_macos_gui.swift build/macos/output/FileInfra.app
+      - name: Verify all macOS native capabilities and StoreKit
         timeout-minutes: 30
-        run: |
-          xcodebuild test -workspace macos/Runner.xcworkspace -scheme Runner \
-            -configuration Release -destination "platform=macOS,arch=$(uname -m)" \
-            -derivedDataPath build/macos/native-tests -resultBundlePath build/macos/native-tests.xcresult \
-            -parallel-testing-enabled NO \
-            -only-testing:RunnerTests "ARCHS=$(uname -m)" ONLY_ACTIVE_ARCH=YES \
-            -skip-testing:RunnerTests/RunnerTests/testStoreKitConsumablesCanBePurchasedRepeatedly
-          xcrun xcresulttool get test-results summary --path build/macos/native-tests.xcresult > build/macos/native-tests-summary.json
-          python3 -c 'import json; r=json.load(open("build/macos/native-tests-summary.json")); assert r["passedTests"] == 5 and r["failedTests"] == 0, r'
-      - name: Verify local StoreKit consumable purchases
-        timeout-minutes: 30
-        run: |
-          xcodebuild test -workspace macos/Runner.xcworkspace -scheme Runner \
-            -configuration Debug -destination "platform=macOS,arch=$(uname -m)" \
-            -derivedDataPath build/macos/storekit-tests -resultBundlePath build/macos/storekit-tests.xcresult \
-            -parallel-testing-enabled NO \
-            -only-testing:RunnerTests/RunnerTests/testStoreKitConsumablesCanBePurchasedRepeatedly "ARCHS=$(uname -m)" ONLY_ACTIVE_ARCH=YES
-          xcrun xcresulttool get test-results summary --path build/macos/storekit-tests.xcresult > build/macos/storekit-tests-summary.json
-          python3 -c 'import json; r=json.load(open("build/macos/storekit-tests-summary.json")); assert r["passedTests"] == 1 and r["failedTests"] == 0, r'
+        run: bash scripts/verify_macos_native.sh
       - uses: actions/upload-artifact@v7
         with:
           name: macos-arm64
-          # zip only: the staged FileInfra.app next to it is the same bundle
-          # unpacked (thousands of files) and the release never uses it.
-          path: build/macos/output/*.zip
-
-  build-macos-x64:
-    name: macOS x64 (Intel)
-    # Validate Intel builds directly and avoid the overloaded ARM64 pool.
-    # The Flutter app remains universal; every Mach-O must have x86_64.
-    runs-on: macos-26-intel
-    steps:
-      - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-      - name: Cache cargo
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-          key: cargo-x86_64-apple-darwin-${{ hashFiles('scripts/build_dufs.sh') }}
-          restore-keys: |
-            cargo-x86_64-apple-darwin-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: ${{ env.RUST_VERSION }}
-          targets: x86_64-apple-darwin
-      - name: Build and package
-        run: bash scripts/build_macos.sh x86_64
-      - name: Verify macOS Intel native FFI
-        run: python3 scripts/verify_dufs_ffi.py build/macos/output/FileInfra.app/Contents/MacOS/libdufs.dylib
+          path: build/macos/output/*-macos-arm64.zip
       - uses: actions/upload-artifact@v7
         with:
           name: macos-x64
-          path: build/macos/output/*.zip
+          path: build/macos/output/*-macos-x64.zip
 
   build-ios:
     name: iOS
@@ -540,16 +500,19 @@ jobs:
           mkdir -p build/ios/output
           APP_NAME="FileInfra"
           VERSION=$(grep 'version:' pubspec.yaml | head -1 | awk '{print $2}' | awk -F'+' '{print $1}')
+          python3 scripts/package_ios.py build/ios/iphoneos/Runner.app "build/ios/output/${APP_NAME}-${VERSION}-ios-arm64.ipa"
           cp -r build/ios/iphoneos/Runner.app "build/ios/output/${APP_NAME}-${VERSION}-ios-arm64.app"
           cd build/ios/output && zip -r -y "${APP_NAME}-${VERSION}-ios-arm64.zip" "${APP_NAME}-${VERSION}-ios-arm64.app"
       - uses: actions/upload-artifact@v7
         with:
           name: ios
-          path: build/ios/output/*.zip
+          path: |
+            build/ios/output/*.ipa
+            build/ios/output/*.zip
 
   release:
     name: Release
-    needs: [lint, build-android, build-windows, build-linux-x64, build-linux-arm64, build-linux-compat, build-macos-arm64, build-macos-x64, build-ios]
+    needs: [lint, build-android, build-windows, build-linux-x64, build-linux-arm64, build-linux-compat, build-macos, build-ios]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     steps:
@@ -608,6 +571,7 @@ jobs:
             artifacts/**/*-macos-arm64.zip
             artifacts/**/*-macos-x64.zip
             artifacts/**/*-ios-arm64.zip
+            artifacts/**/*-ios-arm64.ipa
             artifacts/**/*.exe
             artifacts/**/*.dmg
           generate_release_notes: true

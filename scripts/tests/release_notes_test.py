@@ -25,6 +25,7 @@ def package_names(version):
                   f'FileInfra-{version}-macos-arm64.zip',
                   f'FileInfra-{version}-macos-x64.zip',
                   f'FileInfra-{version}-ios-arm64.zip'})
+    names.add(f'FileInfra-{version}-ios-arm64.ipa')
     return names
 
 
@@ -49,7 +50,7 @@ class ReleaseNotesTest(unittest.TestCase):
                 expected = {f'https://github.com/{repository}/releases/download/v{version}/{name}'
                             for name in package_names(version)}
                 self.assertEqual(set(links), expected)
-                self.assertEqual(len(links), 42)
+                self.assertEqual(len(links), 44)
                 self.assertNotIn('{version}', body)
                 self.assertNotIn('{download}', body)
                 self.assertIn('## 安装说明', body)

@@ -10,6 +10,7 @@ from pathlib import Path
 PATTERNS = (
     "*.AppImage", "*.deb", "*.rpm", "*.tar.gz", "*.apk", "*.exe", "*.dmg",
     "*-windows-x64.zip", "*-macos-arm64.zip", "*-macos-x64.zip", "*-ios-arm64.zip",
+    "*-ios-arm64.ipa",
 )
 
 

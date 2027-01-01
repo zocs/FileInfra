@@ -39,7 +39,7 @@ Both devices need a route to each other: the same Wi-Fi, a hotspot or your own V
 | Android | universal or per-ABI .apk | Android 7+; keep the same APK variant when updating |
 | Linux x64 / ARM64 | .AppImage, .deb, .tar.gz | Desktop libraries required; x64 compat targets older systems |
 | macOS Intel / Apple Silicon | macos-x64.zip / macos-arm64.zip | macOS 13+; see the first-launch instructions below |
-| iOS | unsigned development app | iOS 15+; simulator foreground sharing verified; device testing pending |
+| iOS | [Unsigned IPA](https://github.com/zocs/FileInfra/releases/latest) | iOS 15+; sign and install with [Sideloadly](https://sideloadly.io/) or [AltStore](https://altstore.io/); simulator foreground sharing verified; device testing pending |
 
 F-Droid metadata is prepared; the app is not listed yet. Flutter does not support Windows 32-bit x86.
 

@@ -84,3 +84,27 @@ provisioning profile before installation on an iPhone.
 
 The simulator verifies foreground native operation, not production readiness
 or unrestricted iOS background execution.
+
+## 0.5.17 verification on 2027-01-01
+
+The local iPhone 17 Pro simulator (iOS 26.5, Xcode 26.6, Intel host)
+passed integration_test/ios_server_test.dart: authenticated GET/PUT/MOVE/COPY/
+DELETE, clipboard POST/GET, three start/stop cycles and immediate port rebind.
+The simulator build completed with an Xcode build time of 33.8 seconds.
+
+scripts/build_ios.sh device now creates an unsigned ARM64 IPA via
+scripts/package_ios.py, in addition to the development app ZIP. The packager
+checks iPhoneOS metadata, the executable, unsigned input, Payload layout and
+archive integrity, and preserves framework symlinks. Simulator apps are
+rejected: they are tested locally and cannot substitute for a device IPA.
+
+The v0.5.17 IPA is repackaged from the verified, published v0.5.17 device app;
+it contains the same executable and has not been rebuilt from newer sources.
+Sign and install it using [Sideloadly](https://sideloadly.io/) or
+[AltStore](https://altstore.io/). Physical-device installation and background
+operation remain pending.
+
+When the system selects CommandLineTools, set full Xcode for the build. If
+native hooks discard DEVELOPER_DIR, a PATH wrapper around /usr/bin/xcrun
+that exports the full Xcode DEVELOPER_DIR also works without changing the
+system selection. CocoaPods must be installed before building.

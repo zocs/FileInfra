@@ -103,3 +103,21 @@ thread counts. Capture release-mode frame timings during transfers and startup
 before moving FFI work off the UI isolate; any such change must serialize native
 start/stop and preserve cancellation. Compare complete Docker cold, unchanged,
 and one-file-edit builds on a Docker-capable host.
+
+## macOS CI compilation optimization (2027-01-01)
+
+The v0.5.17 tag CI (run 53129539421) measured 12.83 minutes for ARM64 build/
+packaging, 1.67 minutes for Intel core verification, 18.77 minutes for Release
+native tests, and 22.53 minutes for separate Debug StoreKit tests. The Intel
+packaging job separately took 17.50 minutes. These are step durations, not
+summed wall time across parallel jobs.
+
+The new workflow builds the universal Flutter app once and packages both
+architectures with separately compiled Rust libraries. All six native tests
+share one Debug build and DerivedData directory. Packaged Release permissions
+are checked from actual signed entitlements; architecture, signatures, ZIP
+round trips, Intel FFI and GUI checks remain required. Flutter, compiled Cargo,
+Pods and Xcode build outputs are cached with compiler/toolchain-aware keys.
+
+The first optimized run starts without the new compiled-output cache. Actual
+CI timings will be recorded after completion; no warm-cache speedup is assumed.

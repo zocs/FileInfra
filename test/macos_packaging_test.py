@@ -112,6 +112,11 @@ elif '--verify' in args:
         manifest.pop('MacOS/libdufs.dylib', None)
     if seal['files2'] != manifest:
         sys.exit('staged or archived content is not sealed')
+elif '--display' in args:
+    entitlements = plistlib.loads((target / 'Contents/_CodeSignature/FixtureEntitlements.plist').read_bytes())
+    if os.environ.get('FI_SIGNING_FAULT') == 'missing-file-picker':
+        entitlements.pop('com.apple.security.files.user-selected.read-write', None)
+    sys.stdout.buffer.write(plistlib.dumps(entitlements))
 else:
     sys.exit('unexpected codesign operation')
 '''
@@ -144,7 +149,7 @@ printf '%s\\n' "$1" >> "$FI_NATIVE_BUILD_LOG"
 cp "$FI_NATIVE_OUTPUTS/libdufs-$1.dylib" "assets/dufs/libdufs-$1.dylib"
 ''', True)
         write(self.root / "pubspec.yaml", "version: 0.5.12+57\n")
-        write(self.root / "bin/flutter", "#!/bin/bash\n[[ \"$*\" == 'build macos --release' ]]\n", True)
+        write(self.root / "bin/flutter", "#!/bin/bash\n[[ \"$FI_REJECT_FLUTTER_REBUILD\" != 1 ]] || exit 72\n[[ \"$*\" == 'build macos --release' ]]\n", True)
         write(self.root / "bin/lipo", f"#!/bin/bash\nexec '{LIPO}' \"$@\"\n", True)
         write(self.root / "bin/codesign", SIGNING_BOUNDARY, True)
         write(self.root / "bin/zip", f'''#!/usr/bin/env python3
@@ -166,6 +171,9 @@ if os.environ.get('FI_SIGNING_FAULT') == 'archive':
                         FI_NATIVE_OUTPUTS=str(self.native_outputs),
                         FI_NATIVE_BUILD_LOG=str(self.native_build_log))
         macho(self.app / "Contents/MacOS/FileInfra", ("x86_64", "arm64"))
+        (self.app / "Contents/Info.plist").write_bytes(plistlib.dumps({
+            'CFBundleShortVersionString': '0.5.12', 'CFBundleVersion': '57',
+        }))
         framework = self.app / "Contents/Frameworks/FlutterMacOS.framework"
         macho(framework / "Versions/A/FlutterMacOS", ("x86_64", "arm64"))
         write(framework / "Versions/A/Resources/Info.plist", "framework resource\n")
@@ -200,6 +208,24 @@ if os.environ.get('FI_SIGNING_FAULT') == 'archive':
         with zipfile.ZipFile(self.archive()) as archive:
             self.assertEqual(archive.read("FileInfra.app/Contents/MacOS/libdufs.dylib"), expected)
         self.assertEqual(self.native_build_log.read_text(), "macos-arm64\n")
+
+    def test_second_architecture_reuses_the_fresh_universal_flutter_build(self):
+        self.package('aarch64')
+        self.env.update(FILEINFRA_MACOS_REUSE_FLUTTER_BUILD='1', FI_REJECT_FLUTTER_REBUILD='1')
+        self.package('x86_64')
+        with zipfile.ZipFile(self.archive('arm64')) as arm, zipfile.ZipFile(self.archive('x64')) as intel:
+            name = 'FileInfra.app/Contents/MacOS/FileInfra'
+            self.assertEqual(arm.read(name), intel.read(name))
+        self.assertEqual(self.native_build_log.read_text(), 'macos-arm64\nmacos-x86_64\n')
+
+    def test_reused_flutter_bundle_must_match_the_requested_version(self):
+        (self.app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
+            'CFBundleShortVersionString': '0.0.0', 'CFBundleVersion': '1',
+        }))
+        self.env['FILEINFRA_MACOS_REUSE_FLUTTER_BUILD'] = '1'
+        result = self.package('x86_64', check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.archive('x64').exists())
 
     def test_copied_library_is_resigned_and_sealed_in_staged_app_and_zip(self):
         self.package()
@@ -273,6 +299,12 @@ if os.environ.get('FI_SIGNING_FAULT') == 'archive':
         result = self.package(check=False)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("strict signature verification failed", result.stdout)
+        self.assertFalse(self.archive().exists())
+
+    def test_release_archive_requires_signed_file_picker_permission(self):
+        self.env['FI_SIGNING_FAULT'] = 'missing-file-picker'
+        result = self.package(check=False)
+        self.assertNotEqual(result.returncode, 0)
         self.assertFalse(self.archive().exists())
 
     def test_damaged_zip_is_detected_and_removed_after_extraction(self):
