@@ -2,13 +2,13 @@
 
 ## 当前项目
 
-- 当前正在发布 0.5.17+62：两轮代码审查的修复和版权署名已提交，完整 CI 与安装包验证待完成。F-Droid 配方固定到本次独立源码提交。
+- 0.5.17+62 已正式发布：两轮审查修复和版权署名已提交，分支 CI 9/9、标签 CI 10/10 成功；21 个附件下载与哈希校验通过。F-Droid 配方固定到独立源码提交 061a737c06077870418837842d0f44b391e64c75。
 
 - 工作目录：`/Users/zocs/Devs/FileInfra`，日常开发使用 `main`。
-- 最新正式版本：[v0.5.16](https://github.com/zocs/FileInfra/releases/tag/v0.5.16)，`0.5.16+61`。
-- v0.5.14、v0.5.15、v0.5.16 均已发布。发布标签保持原提交，不删除或重建旧标签；下次修改应用需提高版本号和 build number。
+- 最新正式版本：[v0.5.17](https://github.com/zocs/FileInfra/releases/tag/v0.5.17)，`0.5.17+62`。
+- v0.5.14、v0.5.15、v0.5.16、v0.5.17 均已发布。发布标签保持原提交，不删除或重建旧标签；下次修改应用需提高版本号和 build number。
 - PR #1、#2 已合并。另有 `/Users/zocs/Devs/FileInfra-ios` 工作树，分支 `work/ios-simulator`；它不是最新开发入口，使用前先检查状态并同步 `main`。
-- 历史稳定性与 Xcode 测试已结束；本次 0.5.17 的 CI 和发布仍在进行。
+- 本次 CI、发布与本地验证均已结束；发布证据见 verification/published-v0.5.17.json。
 
 ## 已完成与验证
 
@@ -23,6 +23,8 @@
 
 ## 文档与措辞约定
 
+- 发布说明的安装包介绍直接链接到对应平台的实际附件；公共模板按 tag 和仓库自动生成 URL，保持中英文一致。
+
 - v0.5.13–v0.5.16 的线上发布说明已修正；README、更新日志和公共模板已同步。最新文案提交为 `79c95fb`，本次交接文件另行提交。
 - 发布正文沿用旧版风格：先中文、后英文，简短列出新增／修复和使用变化，可用 🌐、🐛、🔧 等图标。
 - 不把测试报告、CI 过程、收款开通或商店配置状态塞进 README 和发布正文。必要安装说明使用简短附注。
@@ -32,7 +34,7 @@
 
 ## 下一步
 
-- 等待新的功能或修复需求；当前任务完成，不需要重复发布 v0.5.16。
+- 0.5.17 发布任务完成；下一次应用修改提高 patch 版本与 build number，不移动已有发布标签。
 - iOS 真机安装、外部 Files 权限重启后保留、切后台／锁屏仍待验证。
 - 原生 Apple Silicon 设备运行、Mac App Store 沙盒目录访问仍待验证。
 - 正式 App Store 商品、协议、签名和 Sandbox/TestFlight 测试见 [StoreKit 配置](STOREKIT_SETUP.md)。
@@ -40,7 +42,9 @@
 
 ## 本地环境与证据
 
-- macOS x86_64，完整 Xcode 位于 `/Users/zocs/Downloads/Xcode.app`。Flutter 3.47.0 位于 `/Users/zocs/.local/share/flutter-3.47.0`。
+本次使用临时 Flutter、Node、JDK/Gradle 和 Python/CMake 工具完成验证；以下保留历史环境记录，旧工具路径需使用前确认。
+
+- macOS x86_64，完整 Xcode 位于 `/Users/zocs/Downloads/Xcode.app`。本次临时 Flutter 3.47.0 位于 /tmp/fileinfra-repair-flutter/flutter；Node 22.24.0 位于 /tmp/node-v22.24.0-darwin-x64。
 - Node 位于 `/Users/zocs/.local/share/node-v22.24.0-darwin-x64/bin`；浏览器测试可设置 `FILEINFRA_CHROMIUM=/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge`。
 - Apple Rust 工具链独立目录：`RUSTUP_HOME=/Users/zocs/.local/share/fileinfra-ios-rustup`，`CARGO_HOME=/Users/zocs/.local/share/fileinfra-ios-cargo`。
 - CocoaPods 使用用户 Ruby；既有 TLS 兼容文件在 `build/ios/ruby-tls.rb`。只有网络故障时才需要使用，不关闭证书验证。

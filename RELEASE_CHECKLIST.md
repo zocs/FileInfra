@@ -1,11 +1,16 @@
 # Release Checklist — FileInfra
 
-## v0.5.17 发布准备（2027-01-01）
+## v0.5.17 正式发布（2027-01-01）
 
-- 版本为 0.5.17+62，修复两轮审查确认的分享、认证、配置保存、日志和 Android 构建问题，并加入选定版权署名。
-- 发布源码提交为 061a737c06077870418837842d0f44b391e64c75；F-Droid 配方固定到该独立源码提交，避免自引用。
-- 本地 Flutter 分析与 194 项测试通过；浏览器依赖正在补齐，随后运行完整发布检查。四项真实 Gradle 测试覆盖十一种任务调用并通过。
-- 完整分支 CI、标签 CI、安装包下载及哈希／签名校验待完成。旧发布标签保持不变。
+- 版本为 0.5.17+62，发布标签固定到 7405197d97b30378822b94d6c3941c5897e0fbd6，旧标签保持不变。
+- [分支 CI](https://github.com/zocs/FileInfra/actions/runs/53124929502) 9/9 成功；[标签 CI](https://github.com/zocs/FileInfra/actions/runs/53129539421) 10/10 成功，包括自动 Release。
+- [正式发布](https://github.com/zocs/FileInfra/releases/tag/v0.5.17) 已完成，发布时间为 2027-01-01 20:03:39 Asia/Shanghai。
+- 已下载全部 21 个附件，大小与 GitHub SHA-256 均匹配；checksums.txt 的 20 个安装包条目全部通过。
+- 中英文安装包清单均提供直接下载链接，21 个唯一链接与实际附件逐一匹配；后续发布模板同步，覆盖未来版本的工作流回归通过。
+- Android 四种 APK 的版本与 ABI 正确，全部通过实际 APK 签名验证并保持原证书；macOS 两种包版本、架构和签名正确，Intel 核心实际 GET/PUT/MOVE/COPY 与三次重启通过。
+- iOS ARM64 包版本和三个 FFI 导出正确；Windows ZIP 包含三个 VC++ 运行库和 x64 程序，Linux 压缩包的核心架构正确。
+- 本地分析与 195 项 Flutter 测试通过（含实际浏览器）；Python 打包回归通过，四项真实 Gradle 测试覆盖十一种调用并通过。F-Droid 预检 32 PASS、1 WARN、0 FAIL，未提交上架。
+- 详细结果见 verification/published-v0.5.17.json。iOS 真机／后台、Apple Silicon 原生执行及正式 App Store 配置仍属独立验证范围。
 
 ## v0.5.16 发布记录（2026-12-18）
 

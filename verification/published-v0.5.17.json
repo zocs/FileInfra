@@ -1,0 +1,209 @@
+{
+  "tag": "v0.5.17",
+  "source_commit": "7405197d97b30378822b94d6c3941c5897e0fbd6",
+  "published_at": "2027-01-01T12:03:39Z",
+  "url": "https://github.com/zocs/FileInfra/releases/tag/v0.5.17",
+  "ci_run": "https://github.com/zocs/FileInfra/actions/runs/53129539421",
+  "ci_jobs_passed": 10,
+  "assets": [
+    {
+      "name": "checksums.txt",
+      "size": 2055,
+      "digest": "sha256:9e6fd015083510b8bb81b8fed272eae6f35449284f22dd281e52b8ba2fabc86c"
+    },
+    {
+      "name": "fileinfra-0.5.17-android-arm64.apk",
+      "size": 11686338,
+      "digest": "sha256:9f8a308a2f98851ab3bba2913c991b4131d6e9700425a56f55da12d1c08b1ed4"
+    },
+    {
+      "name": "fileinfra-0.5.17-android-armv7.apk",
+      "size": 10922054,
+      "digest": "sha256:66d6a0fddba4744b7246f5df341818a0f3afe78de68de9bbaea936adfff9d444"
+    },
+    {
+      "name": "fileinfra-0.5.17-android-universal.apk",
+      "size": 31300102,
+      "digest": "sha256:94d465a12f62770c088ea94b9a4d8edec62148a1405b4ed524a7c2650ac41cf9"
+    },
+    {
+      "name": "fileinfra-0.5.17-android-x86_64.apk",
+      "size": 12013866,
+      "digest": "sha256:a858034ba8b9ffb13abc3a2926c8869e20a3b3a499f47a06f9251ec45af62f85"
+    },
+    {
+      "name": "fileinfra-0.5.17-compat-linux-x86_64.AppImage",
+      "size": 20040184,
+      "digest": "sha256:30e9627cf7820db25766142773d16170e5badab1bdced38a9d5f98043aa9ef1a"
+    },
+    {
+      "name": "fileinfra-0.5.17-compat-linux-x86_64.deb",
+      "size": 9314784,
+      "digest": "sha256:df539a685bc0fec524e6061b59bb2397ee54d3781a66df38dcd5c8ad8fa0c7b0"
+    },
+    {
+      "name": "fileinfra-0.5.17-compat-linux-x86_64.tar.gz",
+      "size": 12408639,
+      "digest": "sha256:bafa03ff24592af0bbf21c6e6081e497271ce526f49a5d80405f70aa53eed06f"
+    },
+    {
+      "name": "FileInfra-0.5.17-ios-arm64.zip",
+      "size": 10480285,
+      "digest": "sha256:146a17948d663e5649c5c78e6d25b4a94903e8cb1697f3a4b89c5c42ac45657d"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-aarch64.AppImage",
+      "size": 20838920,
+      "digest": "sha256:8b26c35b9edef0d84a9f57fd317bd745f00310ca17af7822ce50d08641fe7af8"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-aarch64.deb",
+      "size": 9725334,
+      "digest": "sha256:761392ebff0cd06603d0c3aa0c9b85ff99d4f132da4421c2a701ea22d60bc441"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-aarch64.rpm",
+      "size": 11825867,
+      "digest": "sha256:964f2ca342fa0c90ddce63ca087b8e442fed873f042369c438f33bf161217d47"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-aarch64.tar.gz",
+      "size": 11865812,
+      "digest": "sha256:bae74bd272fa7033f6093b78ab76574a675b3da27184fa3daa1669d4379acd9a"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-x86_64.AppImage",
+      "size": 23509496,
+      "digest": "sha256:64379c33c4d9bff38a4d746c29350e48d4024ed73ddac4833ed4f10c776eb820"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-x86_64.deb",
+      "size": 10108376,
+      "digest": "sha256:84bdf383ef8cbdfec3e79739b68f5d164641491b94188ab3b579034ce926424d"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-x86_64.rpm",
+      "size": 10115791,
+      "digest": "sha256:1c8c73db86e1f9b9679303a8928b0b5fda6a03419e476d814dd776e3784a898f"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-x86_64.tar.gz",
+      "size": 12406746,
+      "digest": "sha256:c3884538349b9c3815c09e18c5d02bf65f9d9fec60810ad66942e65da25f8413"
+    },
+    {
+      "name": "FileInfra-0.5.17-macos-arm64.zip",
+      "size": 21076827,
+      "digest": "sha256:906cb52c3c2b2599295ec18e6c2b7daef75ddda95680dedcac8bbcff5bc641ed"
+    },
+    {
+      "name": "FileInfra-0.5.17-macos-x64.zip",
+      "size": 21181827,
+      "digest": "sha256:05f6d1e04951a475aa9bb1a9883c5d09a983e2f1e5016fbebe9d2e8a767b532f"
+    },
+    {
+      "name": "fileinfra-0.5.17-windows-x64-setup.exe",
+      "size": 11939135,
+      "digest": "sha256:fc28c2467d47e4ce5d0abad840f3595dc40d72d6766927b61cc81fdf3b2cb0e8"
+    },
+    {
+      "name": "fileinfra-0.5.17-windows-x64.zip",
+      "size": 16174747,
+      "digest": "sha256:b41af717d40ca7fd88ad84879ffc000f5475eef78f0765771c1587c1bd44a5b5"
+    }
+  ],
+  "downloaded_assets_verified": true,
+  "checksums_verified": 20,
+  "packages": [
+    {
+      "name": "fileinfra-0.5.17-android-arm64.apk",
+      "version": "0.5.17",
+      "build": 2062,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "signature_verified": true,
+      "certificate_sha256": "e4db9054ff7070e4bee3387e928e1388facfec0526da10e4510282e9d26aed6a"
+    },
+    {
+      "name": "fileinfra-0.5.17-android-armv7.apk",
+      "version": "0.5.17",
+      "build": 1062,
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "signature_verified": true,
+      "certificate_sha256": "e4db9054ff7070e4bee3387e928e1388facfec0526da10e4510282e9d26aed6a"
+    },
+    {
+      "name": "fileinfra-0.5.17-android-universal.apk",
+      "version": "0.5.17",
+      "build": 62,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64"
+      ],
+      "signature_verified": true,
+      "certificate_sha256": "e4db9054ff7070e4bee3387e928e1388facfec0526da10e4510282e9d26aed6a"
+    },
+    {
+      "name": "fileinfra-0.5.17-android-x86_64.apk",
+      "version": "0.5.17",
+      "build": 4062,
+      "abis": [
+        "x86_64"
+      ],
+      "signature_verified": true,
+      "certificate_sha256": "e4db9054ff7070e4bee3387e928e1388facfec0526da10e4510282e9d26aed6a"
+    },
+    {
+      "name": "FileInfra-0.5.17-macos-x64.zip",
+      "version": "0.5.17",
+      "build": 62,
+      "architecture": "x86_64",
+      "signature_verified": true
+    },
+    {
+      "name": "FileInfra-0.5.17-macos-arm64.zip",
+      "version": "0.5.17",
+      "build": 62,
+      "architecture": "arm64",
+      "signature_verified": true
+    },
+    {
+      "name": "FileInfra-0.5.17-ios-arm64.zip",
+      "version": "0.5.17",
+      "build": 62,
+      "architecture": "arm64",
+      "minimum_os": "15.0",
+      "ffi_exports_verified": true
+    },
+    {
+      "name": "fileinfra-0.5.17-windows-x64.zip",
+      "architecture": "x86_64",
+      "bundled_runtime_dlls_verified": true
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-x86_64.tar.gz",
+      "native_architecture": "x86_64"
+    },
+    {
+      "name": "fileinfra-0.5.17-linux-aarch64.tar.gz",
+      "native_architecture": "aarch64"
+    },
+    {
+      "name": "fileinfra-0.5.17-compat-linux-x86_64.tar.gz",
+      "native_architecture": "x86_64"
+    }
+  ],
+  "macos_native_ffi": "Authenticated GET/PUT/MOVE/COPY and three restarts passed",
+  "preflight_ci_run": "https://github.com/zocs/FileInfra/actions/runs/53124929502",
+  "preflight_ci_jobs_passed": 9,
+  "local_flutter_tests_passed": 195,
+  "real_gradle_guard_tests_passed": 4,
+  "real_gradle_guard_invocations": 11,
+  "release_limits": "iOS device/background operation, native Apple Silicon execution and App Store configuration remain separate from these checks.",
+  "release_notes": "Bilingual package descriptions directly link to every platform download and checksums.",
+  "release_notes_asset_links_verified": 21
+}

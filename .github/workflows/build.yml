@@ -585,7 +585,7 @@ jobs:
               ' CHANGELOG.md | sed -e '/./,$!d'
             fi
             echo
-            cat .github/release_body_footer.md
+            python3 -c 'import os; from pathlib import Path; tag=os.environ["VERSION_TAG"]; base="https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/releases/download/"+tag; print(Path(".github/release_body_footer.md").read_text().replace("{download}",base).replace("{version}",tag.removeprefix("v")),end="")'
           } > release_body.md
           echo "----- release_body.md -----"
           cat release_body.md
