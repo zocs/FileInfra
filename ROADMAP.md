@@ -1,6 +1,8 @@
 # FileInfra Roadmap
 
-## Current Status (2026-12-18)
+## Current Status (2027-01-01)
+
+The next candidate is **0.5.17+62**, with sharing/authentication/configuration/logging fixes, bounded tools shutdown, Android signing guards and copyright attribution. Local application tests and real Gradle guard checks passed; cross-platform release CI and packaged verification are pending.
 
 Latest published release is [**v0.5.16**](https://github.com/zocs/FileInfra/releases/tag/v0.5.16), build **61**. The tools browser button now uses a 24px globe icon. Analysis and 179 local tests passed; tag CI passed all ten build/test/release jobs. All twenty packages plus checksums were downloaded and verified. Release pages for 0.5.13–0.5.16 now use concise bilingual updates and installation guidance; payment setup details are kept in development documentation. The shared template and both READMEs have been corrected. See [session handoff](SESSION_HANDOFF.md) for the next session and [release records](RELEASE_CHECKLIST.md) for evidence.
 
