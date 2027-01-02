@@ -1,4 +1,4 @@
-# 会话交接（2027-01-01）
+# 会话交接（2027-01-02）
 
 ## 当前项目
 
@@ -7,7 +7,7 @@
 - 工作目录：`/Users/zocs/Devs/FileInfra`，日常开发使用 `main`。
 - 最新正式版本：[v0.5.17](https://github.com/zocs/FileInfra/releases/tag/v0.5.17)，`0.5.17+62`。
 - v0.5.14、v0.5.15、v0.5.16、v0.5.17 均已发布。发布标签保持原提交，不删除或重建旧标签；下次修改应用需提高版本号和 build number。
-- PR #1、#2 已合并。另有 `/Users/zocs/Devs/FileInfra-ios` 工作树，分支 `work/ios-simulator`；它不是最新开发入口，使用前先检查状态并同步 `main`。
+- PR #1、#2 已合并。历史记录曾有 `/Users/zocs/Devs/FileInfra-ios` 工作树，分支 `work/ios-simulator`；当前 worktree list 未列出它，不应假定仍存在，使用前先检查状态并同步 `main`。
 - 原发布 CI 已通过；新的 iOS 打包和 macOS 优化 CI 53142938364 的八项必需任务全部通过，macOS 缓存重跑也通过。发布证据见 verification/published-v0.5.17.json。
 
 ## 已完成与验证
@@ -38,7 +38,7 @@
 - iOS 真机安装、外部 Files 权限重启后保留、切后台／锁屏仍待验证。
 - 原生 Apple Silicon 设备运行、Mac App Store 沙盒目录访问仍待验证。
 - 正式 App Store 商品、协议、签名和 Sandbox/TestFlight 测试见 [StoreKit 配置](STOREKIT_SETUP.md)。
-- F-Droid 只准备配方，暂未提交上架；v0.5.16 本地预检为 30 PASS、1 WARN、0 FAIL。
+- F-Droid 只准备配方，暂未提交上架；v0.5.17 本地预检为 32 PASS、1 WARN、0 FAIL。
 
 ## 本地环境与证据
 
@@ -49,7 +49,7 @@
 - Apple Rust 工具链独立目录：`RUSTUP_HOME=/Users/zocs/.local/share/fileinfra-ios-rustup`，`CARGO_HOME=/Users/zocs/.local/share/fileinfra-ios-cargo`。
 - CocoaPods 使用用户 Ruby；既有 TLS 兼容文件在 `build/ios/ruby-tls.rb`。只有网络故障时才需要使用，不关闭证书验证。
 - `gh` 曾出现 EOF，可用 `GODEBUG=tlsmlkem=0,http2client=0` 重试。CI 网络故障先看实际错误，再重跑失败任务。
-- 本地日志／安装包位于忽略的 `build/`；长期证据见 [发布清单](RELEASE_CHECKLIST.md)、[代码审查](REVIEW_REPORT.md)、[iOS 验证](IOS_VERIFICATION.md) 和 `verification/published-v0.5.16.json`。
+- 本地日志／安装包位于忽略的 `build/`；长期证据见 [发布清单](RELEASE_CHECKLIST.md)、[代码审查](REVIEW_REPORT.md)、[iOS 验证](IOS_VERIFICATION.md) 和 `verification/published-v0.5.17.json`。
 - 远端已有两项独立 inout 签名工作流提交 `93f3431`、`95c6d54`，已保留；本会话未修改或发布这些独立产物。
 
 ## iOS IPA 与 macOS 构建优化（2027-01-01）
@@ -64,3 +64,12 @@
 - 优化 CI 两轮已完成：首次八项必需任务全通过，macOS 同源码缓存重跑也全通过。两轮均实际执行六项原生测试；三个缓存命中已从日志确认。
 - macOS 完整作业从 57 分 22 秒降到首次 44 分 51 秒、缓存重跑 35 分 20 秒；两架构打包从 18 分 30 秒降到缓存 11 分 15 秒。剩余最长日志等待在 ibtool/MainMenu.xib 调用之后（982 秒），不宣称缓存消除所有 Xcode 构建步骤。
 - 验证证据已更新 verification/published-v0.5.17.json，并新增 verification/macos-build-2027-01-01.json；正式标签及原程序包未替换。
+
+## Gitee 与缓存维护（2027-01-02）
+
+- Gitee remote：https://gitee.com/zocs/FileInfra.git；v0.5.17 Release ID 1558891，全部 22 个附件下载大小/哈希与原发布一致，44 个双语直链已核验，无 emoji。API 令牌保存在 macOS 钥匙串，不写入仓库或日志。
+- 本机清理 2.88 GiB，Linux 宿主机约 1.35 GiB；保留 SDK、通用依赖缓存、Pods、最新 iOS 模拟器 0.5.17+62。旧 build/macos、测试缓存和临时发布副本已删除，下次需要重新生成/下载。
+- 原 Windows VM win10-2026-11-7 与克隆 win10-digitalvista-test-20270101 已检查，未发现 FileInfra/DufsHub 缓存，未删除其他项目；原 VM 恢复关闭，克隆保持运行。
+- 日志/收据归档：/Users/zocs/.local/share/fileinfra-verification/2027-01-02-cleanup。仓库收据见 verification/gitee-v0.5.17.json 和 verification/cache-cleanup-2027-01-02.json。
+- 历史 build/、/tmp/ 路径只代表当时位置，删除的程序包从正式 Release 重新下载；清理未重新运行应用测试/编译。
+- 构建方式保持现状，不新增 Docker 迁移。软著仅讨论了准备方向，尚未提交申请；Gitee 发布不等于软著登记。

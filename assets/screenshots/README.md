@@ -29,3 +29,7 @@ flutter drive --disable-dds \
 
 On this Flutter/host combination DDS stalled the driver connection;
 `--disable-dds` lets the driver connect to the VM service directly.
+
+## Current use (2027-01-02)
+
+These remain original 0.5.14 screenshots captured on 2026-12-16, not recaptured v0.5.17 images. The normal 0.5.17 simulator app was separately built, installed and visually checked; see [iOS verification](../../IOS_VERIFICATION.md). Cleanup retained that simulator app and these tracked images.

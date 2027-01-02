@@ -253,5 +253,18 @@
     "macos_native_tests_passed": 6,
     "macos_job_seconds": 2120.0,
     "cache_hits": 3
+  },
+  "gitee_release": {
+    "url": "https://gitee.com/zocs/FileInfra/releases/tag/v0.5.17",
+    "release_id": 1558891,
+    "downloaded_assets_verified": 22,
+    "package_checksums": 21,
+    "direct_package_links": 44,
+    "receipt": "verification/gitee-v0.5.17.json"
+  },
+  "local_artifact_cleanup": {
+    "date": "2027-01-02",
+    "temporary_downloads_removed_after_verification": true,
+    "receipt": "verification/cache-cleanup-2027-01-02.json"
   }
 }

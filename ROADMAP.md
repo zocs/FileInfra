@@ -1,10 +1,20 @@
 # FileInfra Roadmap
 
-## Current Status (2027-01-01)
+## Current Status (2027-01-02)
 
-Latest published release is [**v0.5.17**](https://github.com/zocs/FileInfra/releases/tag/v0.5.17), build **62**. It fixes startup authentication, credential save ordering, custom permissions, remembered exit actions and active log paths; tools shutdown releases stalled connections and rejects old-session writes. Android release tasks require signing authorization, and About shows Copyright © 2026–2027 Zachary Jiang. Local analysis and all 195 Flutter tests passed, including the real browser test. Preflight CI passed all nine required jobs and tag CI passed all ten jobs. All twenty packages plus checksums were downloaded and verified; Android signatures, Apple package versions/architectures, macOS signatures and Intel native transfers/restarts were checked. See [release records](RELEASE_CHECKLIST.md) and [verification](verification/published-v0.5.17.json).
+Latest published release is [**v0.5.17**](https://github.com/zocs/FileInfra/releases/tag/v0.5.17), build **62**. It fixes startup authentication, credential save ordering, custom permissions, remembered exit actions and active log paths; tools shutdown releases stalled connections and rejects old-session writes. Android release tasks require signing authorization, and About shows Copyright © 2026–2027 Zachary Jiang. Local analysis and all 195 Flutter tests passed, including the real browser test. Preflight CI passed all nine required jobs and tag CI passed all ten jobs. All twenty-one packages plus checksums were downloaded and verified; Android signatures, Apple package versions/architectures, macOS signatures and Intel native transfers/restarts were checked. See [release records](RELEASE_CHECKLIST.md) and [verification](verification/published-v0.5.17.json).
 
 Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64 compat targets glibc 2.27, while normal x64/ARM64 packages declare actual ELF dependencies. macOS targets 13.0 and uses ad-hoc signatures without Apple-verified developer signing. iOS is an experimental unsigned build. F-Droid preparation exists, but submission is postponed.
+
+### Distribution and maintenance
+
+- [x] Publish [Gitee v0.5.17](https://gitee.com/zocs/FileInfra/releases/tag/v0.5.17), verify all 22 downloads and 44 direct bilingual links.
+- [x] Generate unsigned device IPA and repeat local iOS simulator integration/UI checks; physical iPhone/background checks remain pending.
+- [x] Consolidate macOS architecture packaging and six native tests; full CI and cache rerun pass. Complete job times: 57:22 baseline, 44:51 first optimized run, 35:20 cached rerun.
+- [x] Clean obsolete local/Linux-host build outputs; inspect original/linked Windows VMs, finding no FileInfra cache.
+- [x] Retain current CI environments; no additional Docker migration.
+
+See [maintenance](DEVELOPMENT_MAINTENANCE.md) and the versioned publication/cleanup receipts.
 
 ### Apple-platform development
 
@@ -20,7 +30,7 @@ Windows distribution is x64; Flutter has no Windows 32-bit x86 target. Linux x64
 - [ ] Validate signed iPhone, external Files permissions after relaunch and background/screen-lock behavior.
 - [ ] Configure App Store Connect products, agreements and signing; validate Mac App Store sandbox/folder access.
 
-See [iOS verification](IOS_VERIFICATION.md), [review report](REVIEW_REPORT.md), [stability verification](STABILITY_VERIFICATION.md) and [StoreKit setup](STOREKIT_SETUP.md). The verified development branch is integrated into the 0.5.14 candidate.
+See [iOS verification](IOS_VERIFICATION.md), [review report](REVIEW_REPORT.md), [stability verification](STABILITY_VERIFICATION.md) and [StoreKit setup](STOREKIT_SETUP.md). Apple development was integrated into main and published from v0.5.14 onward; the current release is v0.5.17.
 
 ### v0.5.x Released
 - [x] **v0.5.1** (2026-08-22): full code review batch, Android quick-settings tile, notification enhancements

@@ -1,8 +1,18 @@
 # Changelog / 更新日志
 
-> Published versions / 已发布版本：[GitHub Releases](https://github.com/zocs/FileInfra/releases)。
+> Published versions / 已发布版本：[GitHub Releases](https://github.com/zocs/FileInfra/releases) · [Gitee Releases](https://gitee.com/zocs/FileInfra/releases)。
 
 ## [Unreleased]
+
+维护跟进 / Maintenance follow-up:
+
+- Gitee 发布 v0.5.17 全部 22 个附件，44 个双语下载直链已核验；发布标签和原程序包保持不变。
+- 构建脚本生成未签名 iOS IPA；macOS 复用一次 universal 构建，合并六项原生测试，完整 CI 和缓存重跑通过。
+- 清理过期本地/Linux 宿主机构建和重复下载，保留可复用工具链、依赖缓存及最新 iOS 模拟器应用；Windows 检查未发现对应项目缓存。
+- Publish the verified Gitee v0.5.17 mirror; package unsigned iOS IPA and consolidate macOS builds/tests. Full CI and cache rerun passed.
+- Remove obsolete local/Linux-host outputs and duplicate downloads; retain toolchains, dependencies and the latest iOS simulator app. Windows inspection found no matching cache.
+
+These are distribution/build/maintenance changes; published tags and original executables remain unchanged.
 
 ## [v0.5.17](https://github.com/zocs/FileInfra/releases/tag/v0.5.17) (2027-01-01)
 

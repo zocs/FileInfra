@@ -189,3 +189,7 @@ Reproduce the current two-architecture and native checks:
     bash scripts/verify_macos_native.sh
 
 CI: https://github.com/zocs/FileInfra/actions/runs/53142938364
+
+## Evidence retention after cleanup (2027-01-02)
+
+The same verified packages are available on [GitHub](https://github.com/zocs/FileInfra/releases/tag/v0.5.17) and [Gitee](https://gitee.com/zocs/FileInfra/releases/tag/v0.5.17). Temporary package/extraction directories and obsolete local Xcode outputs were removed; historical paths above describe evidence locations at the time, not guaranteed current files. SDKs, dependencies and latest iOS 0.5.17+62 simulator app remain. Rebuild removed outputs as needed. See [maintenance](DEVELOPMENT_MAINTENANCE.md) and [cleanup receipt](verification/cache-cleanup-2027-01-02.json).

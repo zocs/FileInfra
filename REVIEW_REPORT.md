@@ -140,3 +140,7 @@ optimized run 44 min 51 s, and the cache rerun 35 min 20 s. Timestamped evidence
 and the remaining Xcode resource-compilation wait are in PERFORMANCE.md and
 verification/macos-build-2027-01-01.json. Published asset/checksum/link evidence
 is in verification/published-v0.5.17.json.
+
+## Distribution and maintenance follow-up (2027-01-02)
+
+Gitee v0.5.17 contains the same 22 verified attachments as GitHub, with 44 direct bilingual links and no emoji. Tags and original executables were preserved. Obsolete outputs and duplicate downloads were cleaned; project source remained clean. Original/linked Windows VMs were inspected without finding FileInfra/DufsHub caches; other projects were preserved. This maintenance does not claim a new build/test result. Receipts: [Gitee](verification/gitee-v0.5.17.json), [cleanup](verification/cache-cleanup-2027-01-02.json).

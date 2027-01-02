@@ -165,3 +165,9 @@ Windows 32 位 x86 Flutter GUI 不受 SDK 支持，未提供此包。Android 16 
   cache rerun also passed. Release is skipped for main workflow_dispatch.
 - Physical iPhone installation/background operation and native Apple Silicon
   execution remain outside these checks. See the published verification receipt.
+
+## Gitee publication and cleanup (2027-01-02)
+
+[Gitee v0.5.17](https://gitee.com/zocs/FileInfra/releases/tag/v0.5.17), Release ID 1558891, contains 22 attachments. All downloads match original sizes/SHA-256; 44 bilingual links point to Gitee attachments, with no emoji. Main and the immutable tag matched GitHub at publication. Keychain credentials were used and excluded from evidence.
+
+Obsolete local/Linux-host outputs and temporary package copies were removed after verification. SDK/dependency caches, Pods and latest iOS simulator app remain. Windows VMs were inspected without finding matching project caches. See [Gitee receipt](verification/gitee-v0.5.17.json), [cleanup receipt](verification/cache-cleanup-2027-01-02.json) and [maintenance](DEVELOPMENT_MAINTENANCE.md).

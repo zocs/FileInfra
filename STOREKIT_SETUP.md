@@ -77,3 +77,7 @@ shipping. Local tests do not replace App Store review or sandbox testing.
 处理付款；FileInfra 不读取支付卡、银行或账单信息。正常文件分享不依赖
 购买，也不会因此联网请求价格。进入赞助页面后才查询商品。
 正式收款前需在 App Store Connect 配置商品并完成协议、税务、银行及审核。
+
+## Current verification and distribution (2027-01-02)
+
+All six native macOS tests, including the three consumables and repeat purchase, passed in both [optimized CI attempts](https://github.com/zocs/FileInfra/actions/runs/53142938364). Use the combined suite via scripts/verify_macos_native.sh; the single-test command above is for focused troubleshooting. GitHub/Gitee macOS packages use the same executables and hide purchases without an App Store receipt. Gitee publication and signing an unsigned IPA do not establish App Store readiness. Removed build outputs need regeneration; see [maintenance](DEVELOPMENT_MAINTENANCE.md).

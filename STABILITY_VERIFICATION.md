@@ -56,3 +56,7 @@ all twenty-one published attachments were downloaded and verified separately.
 这项验证覆盖原生核心循环，不等同于四小时 GUI 或真机连续传输。iOS 真机、
 外部 Files 权限、后台／锁屏、原生 Apple Silicon 执行及正式 App Store
 商品／签名／Sandbox/TestFlight 仍需验证。内购本地配置已在 Apple CI 通过。
+
+## Evidence retention (2027-01-02)
+
+The four-hour result remains the historical 2026-12-16 run; Gitee publication and cache cleanup do not constitute a new endurance run. Versioned [raw evidence](verification/native-endurance-2026-12-16.json) remains; temporary binary copies may need downloading again. See [maintenance](DEVELOPMENT_MAINTENANCE.md).

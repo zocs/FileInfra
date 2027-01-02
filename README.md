@@ -2,7 +2,7 @@
 
 **Share a folder. Open a browser. Transfer files.**
 
-[Download](https://github.com/zocs/FileInfra/releases) · [中文](README_zh.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
+[GitHub downloads](https://github.com/zocs/FileInfra/releases) · [Gitee downloads](https://gitee.com/zocs/FileInfra/releases) · [中文](README_zh.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
 
 Install FileInfra on one device; everyone else uploads and downloads through a browser. Transfers stay on your LAN or VPN. No account or cloud relay is required. Built with Flutter and [dufs](https://github.com/sigoden/dufs).
 
@@ -57,6 +57,8 @@ FileInfra uses **HTTP** and listens on all IPv4 interfaces. Use a trusted networ
 - Linux cannot launch: check GTK and EGL/GLES libraries; use x64 compat for older glibc. AppImage still needs system libraries. Try `--appimage-extract-and-run` if FUSE is unavailable.
 
 ## Development
+
+Build environments remain unchanged. See [development maintenance](DEVELOPMENT_MAINTENANCE.md) for verified build timings, cache retention and cleanup records.
 
 Use Flutter **3.47.0** and Rust **1.99.1**. Apple builds need full Xcode and CocoaPods.
 

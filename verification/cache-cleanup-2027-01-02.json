@@ -1,0 +1,100 @@
+{
+  "date": "2027-01-02T09:20:07.004093",
+  "removed": [
+    {
+      "path": "/Users/zocs/Devs/FileInfra/build/macos",
+      "allocated_bytes": 658206720
+    },
+    {
+      "path": "/Users/zocs/Devs/FileInfra/build/test_cache",
+      "allocated_bytes": 195330048
+    },
+    {
+      "path": "/Users/zocs/Devs/FileInfra/build/unit_test_assets",
+      "allocated_bytes": 2215936
+    },
+    {
+      "path": "/Users/zocs/Devs/FileInfra/.dart_tool/flutter_build",
+      "allocated_bytes": 199585792
+    },
+    {
+      "path": "/Users/zocs/Devs/FileInfra/build/review-2026-12-26/ruby-gems",
+      "allocated_bytes": 24190976
+    },
+    {
+      "path": "/Users/zocs/Devs/FileInfra/build/review-2026-12-26/gems",
+      "allocated_bytes": 3678208
+    },
+    {
+      "path": "/Users/zocs/Devs/FileInfra/build/review-2026-12-26/libdufs-two-workers.dylib",
+      "allocated_bytes": 3821568
+    },
+    {
+      "path": "/Users/zocs/Library/Developer/Xcode/DerivedData/Runner-coceqiqcqzhgfcayxtihemvrxtjq",
+      "allocated_bytes": 444174336
+    },
+    {
+      "path": "/tmp/fileinfra-0.5.17-candidate-android",
+      "allocated_bytes": 65933312
+    },
+    {
+      "path": "/tmp/fileinfra-0.5.17-candidate-macos",
+      "allocated_bytes": 74342400
+    },
+    {
+      "path": "/tmp/fileinfra-gitee-v0.5.17",
+      "allocated_bytes": 619048960
+    },
+    {
+      "path": "/tmp/fileinfra-ios-device-app",
+      "allocated_bytes": 26763264
+    },
+    {
+      "path": "/tmp/fileinfra-ios-unsigned",
+      "allocated_bytes": 10498048
+    },
+    {
+      "path": "/tmp/fileinfra-ipa-published-verify",
+      "allocated_bytes": 10489856
+    },
+    {
+      "path": "/tmp/fileinfra-optimized-ios-artifact",
+      "allocated_bytes": 20959232
+    },
+    {
+      "path": "/tmp/fileinfra-release-0.5.17",
+      "allocated_bytes": 409477120
+    },
+    {
+      "path": "/tmp/fileinfra-gradle-review/gradle.zip",
+      "allocated_bytes": 137392128
+    },
+    {
+      "path": "/tmp/fileinfra-gradle-review/jdk17.tar.gz",
+      "allocated_bytes": 180912128
+    },
+    {
+      "path": "/tmp/fileinfra-gradle-review/baseline",
+      "allocated_bytes": 40960
+    }
+  ],
+  "allocated_bytes_removed": 3087060992,
+  "free_before": 8279244800,
+  "free_after": 11372163072,
+  "preserved": "Flutter/Rust/Node/JDK/Gradle toolchains, Cargo/Gradle dependency caches, Pods, latest iOS simulator build, project source and verification records",
+  "windows_check": {
+    "original_vm": "win10-2026-11-7",
+    "linked_vm": "win10-digitalvista-test-20270101",
+    "directories_examined_targeted": 2763,
+    "matches": [],
+    "removed_bytes": 0,
+    "scope": "Checked user profile, C/V common workspace/build locations and project-named temp directories; skipped system/toolchain/other-project trees",
+    "original_vm_restore": "Verified shut off; pre-existing linked VM remains running"
+  },
+  "linux_host_removed_bytes": 1447349453,
+  "source_worktree_clean": true,
+  "preserved_ios_version": "0.5.17+62",
+  "final_free_bytes": 17263357952,
+  "linux_host_removed_bytes_approximate": true,
+  "note": "Allocated removal sizes and changing filesystem free space are separate measurements. No rebuild or application test was run after cleanup."
+}

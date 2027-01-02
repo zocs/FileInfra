@@ -110,3 +110,7 @@ When the system selects CommandLineTools, set full Xcode for the build. If
 native hooks discard DEVELOPER_DIR, a PATH wrapper around /usr/bin/xcrun
 that exports the full Xcode DEVELOPER_DIR also works without changing the
 system selection. CocoaPods must be installed before building.
+
+## Evidence retention after cleanup (2027-01-02)
+
+The same verified packages are available on [GitHub](https://github.com/zocs/FileInfra/releases/tag/v0.5.17) and [Gitee](https://gitee.com/zocs/FileInfra/releases/tag/v0.5.17). Temporary package/extraction directories and obsolete local Xcode outputs were removed; historical paths above describe evidence locations at the time, not guaranteed current files. SDKs, dependencies and latest iOS 0.5.17+62 simulator app remain. Rebuild removed outputs as needed. See [maintenance](DEVELOPMENT_MAINTENANCE.md) and [cleanup receipt](verification/cache-cleanup-2027-01-02.json).

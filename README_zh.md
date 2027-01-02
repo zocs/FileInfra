@@ -2,7 +2,7 @@
 
 **选择文件，启动分享，浏览器直接传输。**
 
-[下载](https://github.com/zocs/FileInfra/releases) · [English](README.md) · [更新日志](CHANGELOG.md) · [隐私政策](PRIVACY.md)
+[GitHub 下载](https://github.com/zocs/FileInfra/releases) · [Gitee 下载](https://gitee.com/zocs/FileInfra/releases) · [English](README.md) · [更新日志](CHANGELOG.md) · [隐私政策](PRIVACY.md)
 
 只需一台设备安装 FileInfra，其他设备用浏览器即可上传、下载。传输通过局域网或你配置的 VPN，无需账号，也不经过云端中转。使用 Flutter 与 [dufs](https://github.com/sigoden/dufs) 构建。
 
@@ -57,6 +57,8 @@ F-Droid 元数据已准备，应用尚未上架。Flutter 不支持 Windows 32 �
 - Linux 无法启动：检查 GTK、EGL/GLES 库；旧 glibc 系统使用 x64 compat 包。AppImage 仍依赖系统库，缺少 FUSE 可尝试 `--appimage-extract-and-run`。
 
 ## 开发
+
+构建环境保持现状。构建耗时、缓存保留和清理记录见[开发维护](DEVELOPMENT_MAINTENANCE.md)。
 
 使用 Flutter **3.47.0** 和 Rust **1.99.1**。Apple 平台需要完整 Xcode 和 CocoaPods。
 

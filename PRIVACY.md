@@ -1,6 +1,6 @@
 # Privacy Policy for FileInfra
 
-Last updated: 2026-12-16
+Last updated: 2027-01-02
 
 ## Overview
 
@@ -56,6 +56,10 @@ FileInfra uses the following open-source components:
 - [dufs](https://github.com/sigoden/dufs) (MIT License) - static file server
 
 No third-party analytics, advertising, or tracking services are used.
+
+## Software Downloads
+
+Official packages are hosted on GitHub Releases and Gitee Releases. These services process website/download requests under their own policies. Hosting packages there does not send files or clipboard content from FileInfra to either service; Gitee contains the same verified packages.
 
 ## Data Security
 

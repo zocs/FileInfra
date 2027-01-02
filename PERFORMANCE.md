@@ -143,3 +143,7 @@ more compilation.
 Evidence: [cold CI](https://github.com/zocs/FileInfra/actions/runs/53142938364/attempts/1),
 [cached CI](https://github.com/zocs/FileInfra/actions/runs/53142938364/attempts/2),
 [recorded durations](verification/macos-build-2027-01-01.json).
+
+## Cache maintenance (2027-01-02)
+
+Obsolete local macOS 0.5.16 outputs, test caches, duplicate release downloads and old Linux-host builds were removed. GitHub Actions caches, SDKs, dependency caches, Pods and latest iOS simulator build remain. These changes do not alter the measured CI timings. The next local macOS/test run must regenerate removed outputs. Historical binary paths may no longer exist; locally archived logs and versioned JSON retain evidence. See [maintenance](DEVELOPMENT_MAINTENANCE.md).
