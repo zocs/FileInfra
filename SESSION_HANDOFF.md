@@ -47,7 +47,7 @@
 - macOS x86_64，完整 Xcode 位于 `/Users/zocs/Downloads/Xcode.app`。本次临时 Flutter 3.47.0 位于 /tmp/fileinfra-repair-flutter/flutter；Node 22.24.0 位于 /tmp/node-v22.24.0-darwin-x64。
 - Node 位于 `/Users/zocs/.local/share/node-v22.24.0-darwin-x64/bin`；浏览器测试可设置 `FILEINFRA_CHROMIUM=/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge`。
 - Apple Rust 工具链独立目录：`RUSTUP_HOME=/Users/zocs/.local/share/fileinfra-ios-rustup`，`CARGO_HOME=/Users/zocs/.local/share/fileinfra-ios-cargo`。
-- CocoaPods 使用用户 Ruby；既有 TLS 兼容文件在 `build/ios/ruby-tls.rb`。只有网络故障时才需要使用，不关闭证书验证。
+- CocoaPods 使用用户 Ruby；当前命令路径为 /Users/zocs/.gem/ruby/2.6.0/bin，设置 RUBYOPT=-rlogger。旧 TLS 文件路径只属历史环境，使用前确认存在；不关闭证书验证。
 - `gh` 曾出现 EOF，可用 `GODEBUG=tlsmlkem=0,http2client=0` 重试。CI 网络故障先看实际错误，再重跑失败任务。
 - 本地日志／安装包位于忽略的 `build/`；长期证据见 [发布清单](RELEASE_CHECKLIST.md)、[代码审查](REVIEW_REPORT.md)、[iOS 验证](IOS_VERIFICATION.md) 和 `verification/published-v0.5.17.json`。
 - 远端已有两项独立 inout 签名工作流提交 `93f3431`、`95c6d54`，已保留；本会话未修改或发布这些独立产物。

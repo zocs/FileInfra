@@ -1,8 +1,9 @@
 # iOS development verification
 
-Developed and verified on `work/ios-simulator`, based on the 0.5.14 release
-candidate. The final code passed all required CI jobs and is integrated
-into the 0.5.14 candidate and main through merged PRs #2 and #1.
+Originally developed and verified on the 0.5.14 candidate branch. PRs #2
+and #1 integrated the code into main; it is included in published releases
+from 0.5.14 onward. Current 0.5.17 verification and 2027-01-02 maintenance
+follow-ups appear below.
 
 ## Implementation
 

@@ -12,7 +12,7 @@ Install FileInfra on one device; everyone else uploads and downloads through a b
 |:---:|:---:|:---:|
 | <img src="assets/screenshots/en/home.png" width="250" alt="FileInfra sharing files"> | <img src="assets/screenshots/en/qr.png" width="250" alt="Share QR code"> | <img src="assets/screenshots/en/settings.png" width="250" alt="FileInfra settings"> |
 
-Screenshots are from the current app on the iOS simulator. iOS remains experimental.
+Screenshots show FileInfra 0.5.14 on the iOS simulator. iOS remains experimental.
 
 ## Get started
 

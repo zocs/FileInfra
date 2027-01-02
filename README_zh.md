@@ -12,7 +12,7 @@
 |:---:|:---:|:---:|
 | <img src="assets/screenshots/zh/home.png" width="250" alt="FileInfra 文件分享"> | <img src="assets/screenshots/zh/qr.png" width="250" alt="分享二维码"> | <img src="assets/screenshots/zh/settings.png" width="250" alt="FileInfra 设置"> |
 
-截图来自当前应用在 iOS 模拟器中的实际运行。iOS 版仍属于实验性开发版本。
+截图来自 FileInfra 0.5.14 在 iOS 模拟器中的实际运行。iOS 版仍属于实验性开发版本。
 
 ## 开始使用
 
